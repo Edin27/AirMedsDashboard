@@ -6,52 +6,42 @@ import { DRONE_CONFIG } from './constants';
 export class DroneAnimator {
     constructor(droneId, flightPath, onPositionUpdate, onComplete) {
         this.droneId = droneId;
-        this.flightPath = flightPath; // Array of {lat, lng}
+        this.flightPath = flightPath;
         this.onPositionUpdate = onPositionUpdate;
+
         this.onComplete = onComplete;
-
         this.currentIndex = 0;
+        this.interval = null;
+        this.status = 'idle';
         this.isHovering = false;
-        this.animationInterval = null;
-        this.status = 'idle'; // idle, flying, delivering, returning, completed
-
-        // Validate flight path
-        if (!flightPath || flightPath.length === 0) {
-            console.error(`DroneAnimator: Invalid flight path for drone ${droneId}`);
-            throw new Error('Flight path is empty or undefined');
-        }
-
-        // Validate all points in flight path
-        for (let i = 0; i < flightPath.length; i++) {
-            const point = flightPath[i];
-            if (!point || typeof point.lat !== 'number' || typeof point.lng !== 'number') {
-                console.error(`Invalid point at index ${i}:`, point);
-                throw new Error(`Invalid coordinate at index ${i}`);
-            }
-        }
-
-        console.log(`DroneAnimator created for ${droneId} with ${flightPath.length} points`);
     }
+
+
+
 
     /**
      * Start the animation
      */
-    start() {
-        if (this.animationInterval) {
-            console.warn(`Animator for ${this.droneId} already running`);
-            return; // Already running
-        }
-
-        console.log(`Starting animation for ${this.droneId}`);
-        this.status = 'flying';
-        this.animate();
-    }
-
     /**
-     * Animation loop
+     * Start the animation with smart status detection
      */
-    animate() {
-        this.animationInterval = setInterval(() => {
+    start() {
+        if (!this.flightPath || this.flightPath.length === 0) return;
+
+        // Initialize
+        this.currentIndex = 0;
+        this.status = 'flying';
+        this.isHovering = false;
+
+        // Send initial position
+        this.onPositionUpdate({
+            droneId: this.droneId,
+            position: this.flightPath[0],
+            status: "flying",
+            progress: 0
+        });
+
+        this.interval = setInterval(() => {
             try {
                 // Check if we've reached the end
                 if (this.currentIndex >= this.flightPath.length - 1) {
@@ -74,11 +64,11 @@ export class DroneAnimator {
                     return;
                 }
 
-                // Check if next position is identical (hover/delivery point)
+                //Check if next position is identical (hover/delivery point)
                 if (this.isIdenticalPosition(currentPos, nextPos)) {
                     if (!this.isHovering) {
                         // Start hovering
-                        console.log(`Drone ${this.droneId} hovering at (${currentPos.lat}, ${currentPos.lng})`);
+                        console.log(`Drone ${this.droneId} hovering/delivering at (${currentPos.lat}, ${currentPos.lng})`);
                         this.isHovering = true;
                         this.status = 'delivering';
 
@@ -106,19 +96,19 @@ export class DroneAnimator {
                 this.currentIndex++;
 
                 // Determine status based on position in path
-                // Simple heuristic: if in last 30% of path, assume returning
                 const progressRatio = this.currentIndex / (this.flightPath.length - 1);
-                if (progressRatio > 0.7) {
+
+                const newPosition = this.flightPath[this.currentIndex];
+
+                if (newPosition.isReturn) {
                     this.status = 'returning';
                 } else {
                     this.status = 'flying';
                 }
 
-                const newPosition = this.flightPath[this.currentIndex];
-
-                // Log every 10th position to avoid spam
-                if (this.currentIndex % 10 === 0) {
-                    console.log(`Drone ${this.droneId} at index ${this.currentIndex}/${this.flightPath.length-1} (${Math.round(progressRatio * 100)}%)`);
+                // Log every 20th position to avoid spam
+                if (this.currentIndex % 20 === 0) {
+                    console.log(`Drone ${this.droneId} at ${Math.round(progressRatio * 100)}% - ${this.status}`);
                 }
 
                 this.onPositionUpdate({
@@ -133,8 +123,10 @@ export class DroneAnimator {
                 this.stop();
             }
 
-        }, DRONE_CONFIG.animationSpeed);
+        }, 120); // animation speed
     }
+
+
 
     /**
      * Check if two positions are identical (for hover detection)
@@ -159,11 +151,7 @@ export class DroneAnimator {
      * Stop the animation
      */
     stop() {
-        if (this.animationInterval) {
-            console.log(`Stopping animation for ${this.droneId}`);
-            clearInterval(this.animationInterval);
-            this.animationInterval = null;
-        }
+        if (this.interval) clearInterval(this.interval);
     }
 
     /**

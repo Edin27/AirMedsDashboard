@@ -5,7 +5,7 @@ import ActiveFlightsPanel from './ActiveFlightsPanels';
 import AlertsPanel from './AlertsPanel';
 import PredictionsPanel from './PredictionsPanel';
 import apiService from '../services/apiService';
-import { DroneAnimator } from '../utils/droneAnimator';
+import {DroneAnimator} from '../utils/droneAnimator';
 //import { generateWeatherAlert, generateDelayAlert } from './AlertsPanel';
 
 const Dashboard = () => {
@@ -72,6 +72,7 @@ const Dashboard = () => {
             //?. means only loop if dronePaths exists
             dronePath.deliveries?.forEach((delivery, idx) => {
                 console.log(`Delivery ${idx}: ${delivery.flightPath?.length || 0} points`);
+                const isReturnTrip = delivery.deliveryId === null;
 
                 delivery.flightPath?.forEach((coord, coordIdx) => {
                     // Validate coordinate has both lat and lng
@@ -83,7 +84,8 @@ const Dashboard = () => {
                     // Ensure proper format
                     fullFlightPath.push({
                         lat: Number(coord.lat),
-                        lng: Number(coord.lng)
+                        lng: Number(coord.lng),
+                        isReturn: isReturnTrip
                     });
                 });
             });
@@ -98,6 +100,7 @@ const Dashboard = () => {
             console.log(`End: [${fullFlightPath[fullFlightPath.length-1].lat}, ${fullFlightPath[fullFlightPath.length-1].lng}]`);
 
             // Initial drone state
+            // Initial drone state
             const initialDrone = {
                 droneId,
                 realDroneId: dronePath.droneId,
@@ -109,13 +112,21 @@ const Dashboard = () => {
 
             setActiveDrones(prev => [...prev, initialDrone]);
 
+
             // Create and start animator
             const animator = new DroneAnimator(
                 droneId,
                 fullFlightPath,
-                handleDronePositionUpdate,
-                handleDroneComplete
+                (posUpdate) => {
+                    handleDronePositionUpdate(posUpdate);
+                },
+                (id) => handleDroneComplete(id)
             );
+
+
+
+
+
 
             newAnimators[droneId] = animator;
 
@@ -207,7 +218,7 @@ const Dashboard = () => {
         return () => {
             Object.values(animators).forEach(animator => animator.stop());
         };
-    }, [animators]);
+    }, []);
 
     return (
         <div style={styles.dashboard}>
@@ -240,7 +251,12 @@ const Dashboard = () => {
                 </div>
 
                 <div style={styles.mapArea}>
-                    <MapView batches={batches} activeDrones={activeDrones} weatherEnabled={weatherEnabled} />
+                    <MapView
+                        batches={batches}
+                        activeDrones={activeDrones}
+                        weatherEnabled={weatherEnabled}
+                    />
+
                 </div>
 
                 <div style={styles.sidebar}>

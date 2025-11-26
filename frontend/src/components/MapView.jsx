@@ -34,8 +34,13 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
 
                 {/* Active drone markers */}
                 {activeDrones.map(drone => (
-                    <DroneMarker key={drone.droneId} drone={drone} />
+                    <DroneMarker
+                        key={drone.droneId}
+                        drone={drone}
+                    />
                 ))}
+
+
 
                 {/* Weather overlay*/}
                 {weatherEnabled && <WeatherOverlay bounds={mapBounds} enabled={weatherEnabled} />}
