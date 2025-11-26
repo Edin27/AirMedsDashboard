@@ -330,7 +330,7 @@ const styles = {
     infoTitle: {
         margin: '0 0 8px 0',
         fontSize: '14px',
-        fontWeight: '600',
+        fontWeight: '700',
         color: '#ffffff'
     },
     infoList: {

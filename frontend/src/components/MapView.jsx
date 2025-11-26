@@ -50,11 +50,11 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
                         <span>Batch 1</span>
                     </div>
                     <div style={styles.legendItem}>
-                        <div style={{...styles.legendColor, background: '#97D1F0'}} />
+                        <div style={{...styles.legendColor, background: '#415b9e'}} />
                         <span>Batch 2</span>
                     </div>
                     <div style={styles.legendItem}>
-                        <div style={{...styles.legendColor, background: '#B795F5'}} />
+                        <div style={{...styles.legendColor, background: '#63b069'}} />
                         <span>Batch 3</span>
                     </div>
                     <div style={styles.legendItem}>

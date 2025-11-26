@@ -23,13 +23,13 @@ export const DRONE_CONFIG = {
 export const PATH_CONFIG = {
     colors: [
         '#FF6B6B',
-        '#BB8FCE',
-        '#45B7D1',
+        '#415b9e',
+        '#63b069',
         '#FFA07A',
         '#98D8C8',
         '#F7DC6F',
         '#4ECDC4',
-        '#85C1E2',
+        '#FFC4F7',
     ],
     weight: 3,
     opacity: 0.7,
