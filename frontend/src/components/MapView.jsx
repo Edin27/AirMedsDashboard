@@ -7,14 +7,149 @@ import WeatherOverlay from './WeatherOverlay';
 
 /**
  * MapView
- * Main map component displaying all flight data
+ * Main map displaying all flight data
  */
 const MapView = ({ batches, activeDrones, weatherEnabled }) => {
+    const [mapBounds, setMapBounds] = useState(null);
 
+    return (
+        <div style={styles.mapContainer}>
+            <MapContainer
+                center={[EDINBURGH_CENTER.lat, EDINBURGH_CENTER.lng]}
+                zoom={MAP_CONFIG.defaultZoom}
+                style={styles.map}
+                maxZoom={MAP_CONFIG.maxZoom}
+                minZoom={MAP_CONFIG.minZoom}
+            >
+                <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+
+                {/* Map bounds tracker for weather overlay */}
+                <BoundsTracker onBoundsChange={setMapBounds} />
+
+                {/* Flight paths for all batches */}
+                <FlightPathLayer batches={batches} />
+
+                {/* Active drone markers */}
+                {activeDrones.map(drone => (
+                    <DroneMarker key={drone.droneId} drone={drone} />
+                ))}
+
+                {/* Weather overlay*/}
+                {weatherEnabled && <WeatherOverlay bounds={mapBounds} enabled={weatherEnabled} />}
+            </MapContainer>
+
+            {/* Map controls */}
+            <div style={styles.controls}>
+                <div style={styles.legend}>
+                    <div style={styles.legendTitle}>Legend</div>
+                    <div style={styles.legendItem}>
+                        <div style={{...styles.legendColor, background: '#FF6B6B'}} />
+                        <span>Batch 1</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <div style={{...styles.legendColor, background: '#97D1F0'}} />
+                        <span>Batch 2</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <div style={{...styles.legendColor, background: '#B795F5'}} />
+                        <span>Batch 3</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <span style={{fontSize: '20px'}}>✈️</span>
+                        <span>Flying</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <span style={{fontSize: '20px'}}>📦</span>
+                        <span>Delivering</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <span style={{fontSize: '20px'}}>🔙</span>
+                        <span>Returning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+
+/**
+ * Component to track map bounds changes
+ */
+const BoundsTracker = ({ onBoundsChange }) => {
+    const map = useMap();
+
+    React.useEffect(() => {
+        const updateBounds = () => {
+            const bounds = map.getBounds();
+            onBoundsChange({
+                north: bounds.getNorth(),
+                south: bounds.getSouth(),
+                east: bounds.getEast(),
+                west: bounds.getWest()
+            });
+        };
+
+        map.on('moveend', updateBounds);
+        updateBounds(); // Initial bounds
+
+        return () => {
+            map.off('moveend', updateBounds);
+        };
+    }, [map, onBoundsChange]);
+
+    return null;
 };
 
 const styles = {
-
+    mapContainer: {
+        position: 'relative',
+        height: '100%',
+        width: '100%',
+        borderRadius: '8px',
+        overflow: 'hidden',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+    },
+    map: {
+        height: '100%',
+        width: '100%'
+    },
+    controls: {
+        position: 'absolute',
+        top: '10px',
+        right: '10px',
+        zIndex: 1000
+    },
+    legend: {
+        background: 'white',
+        borderRadius: '8px',
+        padding: '12px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+        minWidth: '150px'
+    },
+    legendTitle: {
+        fontWeight: 'bold',
+        marginBottom: '8px',
+        fontSize: '14px',
+        borderBottom: '1px solid #DDD',
+        paddingBottom: '4px'
+    },
+    legendItem: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        marginBottom: '6px',
+        fontSize: '13px'
+    },
+    legendColor: {
+        width: '16px',
+        height: '16px',
+        borderRadius: '3px',
+        border: '1px solid #999'
+    }
 };
 
 export default MapView;
