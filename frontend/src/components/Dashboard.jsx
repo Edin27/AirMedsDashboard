@@ -260,8 +260,7 @@ const styles = {
         background: '#ECF0F1',
         fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' },
     header: {
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
+        background: 'linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%)',
         padding: '16px 24px',
         boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
         display: 'flex',
@@ -269,7 +268,10 @@ const styles = {
         alignItems: 'center' },
     title: { margin: 0,
         fontSize: '24px',
-        fontWeight: 'bold' },
+        fontWeight: 'bold',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        WebkitBackgroundClip: 'text',
+        WebkitTextFillColor: 'transparent' },
     headerControls: {
         display: 'flex',
         gap: '16px',
