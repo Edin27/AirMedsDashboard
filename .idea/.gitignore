@@ -6,3 +6,7 @@
 # Datasource local storage ignored files
 /dataSources/
 /dataSources.local.xml
+# Ignore ILP docker images
+ilp_submission_image.tar
+*.tar
+*.zip
