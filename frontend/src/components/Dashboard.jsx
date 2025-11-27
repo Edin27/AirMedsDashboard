@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import MapView from './MapView';
 import InputPanel from './InputPanel';
 import ActiveFlightsPanel from './ActiveFlightsPanels';
@@ -6,7 +6,8 @@ import AlertsPanel from './AlertsPanel';
 import PredictionsPanel from './PredictionsPanel';
 import apiService from '../services/apiService';
 import {DroneAnimator} from '../utils/droneAnimator';
-//import { generateWeatherAlert, generateDelayAlert } from './AlertsPanel';
+import weatherService from "../services/weatherService";
+
 
 const Dashboard = () => {
     //batches is the current delivery batch; setBatches is a function to add new batch
@@ -20,7 +21,9 @@ const Dashboard = () => {
     const [activeDroneIds, setActiveDroneIds] = useState(new Set());
     const [queuedBatches, setQueuedBatches] = useState([]);
     const [batchDroneStatus, setBatchDroneStatus] = useState({});
-
+    const activeDronesRef = useRef([]);
+    const [allDrones, setAllDrones] = useState([]);
+    const [availableDrones, setAvailableDrones] = useState([]);
 
 
     //async - Wait to get a response from backend
@@ -248,7 +251,7 @@ const Dashboard = () => {
 
 
 
-    //useCallback cache the result of a function so that it does not need to be recalculated.
+    //useCallback cache the result of a function so that it does not need to be recalculated
     const handleDronePositionUpdate = useCallback((update) => {
         console.log(`${update.droneId}: ${update.status} at [${update.position.lat.toFixed(6)}, ${update.position.lng.toFixed(6)}]`);
 
@@ -265,10 +268,7 @@ const Dashboard = () => {
         console.log(`Completed: ${droneId}`);
 
         setActiveDrones(prev =>
-            prev.map(drone =>
-                drone.droneId === droneId
-                    ? { ...drone, status: 'completed', progress: 100 }
-                    : drone
+            prev.filter(drone => drone.droneId !== droneId
             )
         );
 
@@ -313,7 +313,7 @@ const Dashboard = () => {
     };
 
     const addAlert = (alert) => {
-        setAlerts(prev => [alert, ...prev].slice(0, 10));
+        setAlerts(prev => [alert, ...prev]);
     };
 
     const handleClearAll = () => {
@@ -326,11 +326,86 @@ const Dashboard = () => {
     };
 
     useEffect(() => {
+        activeDronesRef.current = activeDrones;
+    }, [activeDrones]);
+
+    // Fetch all drones
+    useEffect(() => {
+        const fetchDrones = async () => {
+            try {
+                const response = await apiService.getAllDrones();
+                setAllDrones(response);
+            } catch (error) {
+                console.error('Failed to fetch drones:', error);
+            }
+        };
+
+        fetchDrones();
+    }, []);
+
+    // Update available drones whenever activeDroneIds changes
+    useEffect(() => {
+        const available = allDrones.filter(drone =>
+            !activeDroneIds.has(drone.id)
+        );
+        setAvailableDrones(available);
+    }, [allDrones, activeDroneIds]);
+
+
+    useEffect(() => {
         return () => {
             Object.values(animators).forEach(animator => animator.stop());
         };
     }, []);
 
+
+    // Weather hazard alerts for active drones
+    useEffect(() => {
+
+        const checkDroneWeather = async () => {
+            const drones = activeDronesRef.current;
+            if (drones.length === 0) return;
+
+            const positions = drones.map(d => ({
+                droneId: d.droneId,
+                lat: d.position.lat,
+                lng: d.position.lng
+            }));
+
+            const reports = await weatherService.getWeatherForDrones(positions);
+
+            reports.forEach(w => {
+                console.log("Weather report:", w);
+
+                const WIND_THRESHOLD_MPH = 25;
+                const RAIN_THRESHOLD_MM = 1.5;
+
+                if (w.wind >= WIND_THRESHOLD_MPH) {
+                    addAlert({
+                        severity: "warning",
+                        title: "High Wind Hazard",
+                        message: `Drone ${w.droneId} in ${w.wind.toFixed(1)} mph wind`,
+                        timestamp: new Date()
+                    });
+                }
+
+                if (w.rain >= RAIN_THRESHOLD_MM) {
+                    addAlert({
+                        severity: "warning",
+                        title: "Heavy Rain Hazard",
+                        message: `Drone ${w.droneId} in ${w.rain.toFixed(1)} mm precipitation`,
+                        timestamp: new Date()
+                    });
+                }
+            });
+        };
+
+        const id = setInterval(checkDroneWeather, 10000); // run every 10s during flight
+        return () => clearInterval(id);
+
+    }, []);
+
+    
     return (
         <div style={styles.dashboard}>
             <header style={styles.header}>
@@ -371,7 +446,9 @@ const Dashboard = () => {
                 </div>
 
                 <div style={styles.sidebar}>
-                    <AlertsPanel alerts={alerts} />
+                    <AlertsPanel alerts={alerts} onDismissAlert={(index) => {
+                        setAlerts(prev => prev.filter((_, i) => i !== index));
+                    }}/>
                     <PredictionsPanel activeDrones={activeDrones} predictions={null} />
                 </div>
             </div>

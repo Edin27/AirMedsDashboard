@@ -45,7 +45,7 @@ export const RESTRICTED_ZONE_CONFIG = {
 // TODO: Weather overlay configuration
 export const WEATHER_CONFIG = {
     apiKey: 'YOUR_OPENWEATHERMAP_API_KEY', // ← Add your API key here
-    refreshInterval: 300000, // 5 minutes
+    refreshInterval: 600000, // 5 minutes
     layerOpacity: 0.4,
 };
 

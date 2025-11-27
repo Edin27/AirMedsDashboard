@@ -100,7 +100,7 @@ const InputPanel = ({ onAddBatch, isProcessing }) => {
 
     return (
         <div style={styles.panel}>
-            <h3 style={styles.header}>📦 Add Medical Dispatches</h3>
+            <h3 style={styles.header}>Add Medical Dispatches</h3>
 
             <div style={styles.inputGroup}>
                 <label style={styles.label}>
