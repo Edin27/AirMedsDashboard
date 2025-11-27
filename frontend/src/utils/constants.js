@@ -67,6 +67,6 @@ export const STATUS_COLORS = {
     idle: '#95A5A6',
     flying: '#3498DB',
     delivering: '#F39C12',
-    returning: '#9B59B6',
+    returning: '#CEACF2',
     unavailable: '#E74C3C',
 };

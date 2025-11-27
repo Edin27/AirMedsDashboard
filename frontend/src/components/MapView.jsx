@@ -62,6 +62,10 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
                         <span style={{fontSize: '20px'}}>🔙</span>
                         <span>Returning</span>
                     </div>
+                    <div style={styles.legendItem}>
+                        <span style={{fontSize: '20px'}}>✅</span>
+                        <span>Completed</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -141,7 +145,7 @@ const styles = {
         width: '16px',
         height: '16px',
         borderRadius: '3px',
-        border: '1px solid #999'
+        border: '1px solid #E3E3E3'
     }
 };
 
