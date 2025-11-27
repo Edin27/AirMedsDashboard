@@ -32,6 +32,16 @@ class ApiService {
         }
     }
 
+    async getRestrictedAreas() {
+        try {
+            const response = await fetch(`${API_BASE_URL}/restrictedAreas`);
+            return response.json();
+        } catch (error) {
+            console.error('Error retrieving all restricted areas:', error);
+            throw error;
+        }
+    }
+
 
     /**
      * Query available drones for given dispatch records

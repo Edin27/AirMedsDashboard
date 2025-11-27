@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
-import { EDINBURGH_CENTER, MAP_CONFIG } from '../utils/constants';
+import {EDINBURGH_CENTER, MAP_CONFIG, RESTRICTED_ZONE_CONFIG} from '../utils/constants';
 import FlightPathLayer from './FlightPath';
 import DroneMarker from './DroneMarker';
 import WeatherOverlay from './WeatherOverlay';
-
+import RestrictedAreas from "./RestrictedAreas";
 /**
  * MapView
  * Main map displaying all flight data
@@ -40,10 +40,9 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
                     />
                 ))}
 
-
-
                 {/* Weather overlay*/}
                 {weatherEnabled && <WeatherOverlay bounds={mapBounds} enabled={weatherEnabled} />}
+                <RestrictedAreas />
             </MapContainer>
 
             {/* Map controls */}
@@ -65,6 +64,15 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
                     <div style={styles.legendItem}>
                         <span style={{fontSize: '20px'}}>✅</span>
                         <span>Completed</span>
+                    </div>
+                    <div style={styles.legendItem}>
+                        <div style={{
+                            ...styles.legendColor,
+                            background: RESTRICTED_ZONE_CONFIG.fillColor,
+                            opacity: RESTRICTED_ZONE_CONFIG.fillOpacity,
+                            border: '2px dashed #85082D'
+                        }}></div>
+                        <span>No-Fly Zone</span>
                     </div>
                 </div>
             </div>

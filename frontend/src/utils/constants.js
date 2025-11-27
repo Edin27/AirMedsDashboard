@@ -38,7 +38,7 @@ export const PATH_CONFIG = {
 export const RESTRICTED_ZONE_CONFIG = {
     color: '#85082D',
     fillColor: '#85082D',
-    fillOpacity: 0.2,
+    fillOpacity: 0.5,
     weight: 2,
 };
 
