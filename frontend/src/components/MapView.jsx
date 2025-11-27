@@ -150,10 +150,14 @@ const styles = {
         fontSize: '13px'
     },
     legendColor: {
-        width: '16px',
-        height: '16px',
+        width: '20px',
+        height: '20px',
         borderRadius: '3px',
-        border: '1px solid #E3E3E3'
+        border: '1px solid #E3E3E3',
+        flexShrink: 0,
+        marginLeft: 3,
+        marginRight: 5
+
     }
 };
 
