@@ -1,0 +1,12 @@
+uk\ac\ed\acp\cw2\controller\IsInRegionControllerTest.class
+uk\ac\ed\acp\cw2\integration\IsInRegionIntegrationTest.class
+uk\ac\ed\acp\cw2\integration\DistanceToIntegrationTest.class
+uk\ac\ed\acp\cw2\integration\NextPositionIntegrationTest.class
+uk\ac\ed\acp\cw2\controller\DistanceToControllerTest.class
+uk\ac\ed\acp\cw2\integration\IsCloseToIntegrationTest.class
+uk\ac\ed\acp\cw2\controller\IsCloseToControllerTest.class
+uk\ac\ed\acp\cw2\controller\NextPositionControllerTest.class
+uk\ac\ed\acp\cw2\integration\UidIntegrationTest.class
+uk\ac\ed\acp\cw2\AcpCw2ApplicationTests.class
+uk\ac\ed\acp\cw2\controller\UidControllerTest.class
+uk\ac\ed\acp\cw2\service\GeometricServiceTest.class
