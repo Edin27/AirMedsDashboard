@@ -51,18 +51,6 @@ const MapView = ({ batches, activeDrones, weatherEnabled }) => {
                 <div style={styles.legend}>
                     <div style={styles.legendTitle}>Legend</div>
                     <div style={styles.legendItem}>
-                        <div style={{...styles.legendColor, background: '#FF6B6B'}} />
-                        <span>Batch 1</span>
-                    </div>
-                    <div style={styles.legendItem}>
-                        <div style={{...styles.legendColor, background: '#415b9e'}} />
-                        <span>Batch 2</span>
-                    </div>
-                    <div style={styles.legendItem}>
-                        <div style={{...styles.legendColor, background: '#63b069'}} />
-                        <span>Batch 3</span>
-                    </div>
-                    <div style={styles.legendItem}>
                         <span style={{fontSize: '20px'}}>✈️</span>
                         <span>Flying</span>
                     </div>

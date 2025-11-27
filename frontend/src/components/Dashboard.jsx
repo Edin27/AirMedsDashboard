@@ -17,6 +17,11 @@ const Dashboard = () => {
     const [isProcessing, setIsProcessing] = useState(false);
     const [weatherEnabled, setWeatherEnabled] = useState(false);
     const [nextBatchId, setNextBatchId] = useState(1);
+    const [activeDroneIds, setActiveDroneIds] = useState(new Set());
+    const [queuedBatches, setQueuedBatches] = useState([]);
+    const [batchDroneStatus, setBatchDroneStatus] = useState({});
+
+
 
     //async - Wait to get a response from backend
     const handleAddBatch = async (medDispatchRecs) => {
@@ -61,45 +66,74 @@ const Dashboard = () => {
     };
 
     const startBatchAnimations = (batch) => {
+        const batchDroneIds = batch.dronePaths.map(dp => dp.droneId);
+
+        // Check which drones are busy
+        const busyDrones = batchDroneIds.filter(id => activeDroneIds.has(id));
+        const availableDrones = batchDroneIds.filter(id => !activeDroneIds.has(id));
+
+        // Initialize batch status tracking
+        const droneStatus = {};
+        batchDroneIds.forEach(id => {
+            droneStatus[id] = activeDroneIds.has(id) ? 'pending' : 'started';
+        });
+
+        setBatchDroneStatus(prev => ({
+            ...prev,
+            [batch.batchId]: droneStatus
+        }));
+
+        if (busyDrones.length > 0) {
+            console.warn(`Batch ${batch.batchId}: Drones ${busyDrones.join(', ')} are busy`);
+            console.log(`Batch ${batch.batchId}: Starting available drones ${availableDrones.join(', ')} immediately`);
+
+            // Add to queue for pending drones
+            setQueuedBatches(prev => [...prev, batch]);
+        }
+
+        // Start the available drones immediately
+        if (availableDrones.length > 0) {
+            startDronesForBatch(batch, availableDrones);
+        }
+    };
+
+    const startDronesForBatch = (batch, droneIdsToStart) => {
         const newAnimators = {};
 
-        batch.dronePaths?.forEach(dronePath => {
+        console.log(`Starting drones ${droneIdsToStart.join(', ')} for batch ${batch.batchId}`);
+
+        // Mark these drones as active
+        setActiveDroneIds(prev => {
+            const newSet = new Set(prev);
+            droneIdsToStart.forEach(id => newSet.add(id));
+            return newSet;
+        });
+
+        // Filter to only start the specified drones
+        const dronesToAnimate = batch.dronePaths.filter(dp =>
+            droneIdsToStart.includes(dp.droneId)
+        );
+
+        dronesToAnimate.forEach(dronePath => {
             const droneId = `${batch.batchId}-${dronePath.droneId}`;
-            console.log(`Setting up drone ${droneId}`);
 
-            // Build complete flight path
+            // Build flight path (your existing code)
             const fullFlightPath = [];
-            //?. means only loop if dronePaths exists
-            dronePath.deliveries?.forEach((delivery, idx) => {
-                console.log(`Delivery ${idx}: ${delivery.flightPath?.length || 0} points`);
+            dronePath.deliveries?.forEach((delivery) => {
                 const isReturnTrip = delivery.deliveryId === null;
-
-                delivery.flightPath?.forEach((coord, coordIdx) => {
-                    // Validate coordinate has both lat and lng
-                    if (!coord || typeof coord.lat !== 'number' || typeof coord.lng !== 'number') {
-                        console.warn(`Invalid coordinate at ${coordIdx}:`, coord);
-                        return;
+                delivery.flightPath?.forEach((coord) => {
+                    if (coord && typeof coord.lat === 'number' && typeof coord.lng === 'number') {
+                        fullFlightPath.push({
+                            lat: Number(coord.lat),
+                            lng: Number(coord.lng),
+                            isReturn: isReturnTrip
+                        });
                     }
-
-                    // Ensure proper format
-                    fullFlightPath.push({
-                        lat: Number(coord.lat),
-                        lng: Number(coord.lng),
-                        isReturn: isReturnTrip
-                    });
                 });
             });
 
-            if (fullFlightPath.length === 0) {
-                console.error(`No valid path for drone ${droneId}`);
-                return;
-            }
+            if (fullFlightPath.length === 0) return;
 
-            console.log(`Drone ${droneId}: ${fullFlightPath.length} waypoints`);
-            console.log(`Start: [${fullFlightPath[0].lat}, ${fullFlightPath[0].lng}]`);
-            console.log(`End: [${fullFlightPath[fullFlightPath.length-1].lat}, ${fullFlightPath[fullFlightPath.length-1].lng}]`);
-
-            // Initial drone state
             // Initial drone state
             const initialDrone = {
                 droneId,
@@ -112,32 +146,107 @@ const Dashboard = () => {
 
             setActiveDrones(prev => [...prev, initialDrone]);
 
-
-            // Create and start animator
+            // Create animator
             const animator = new DroneAnimator(
                 droneId,
                 fullFlightPath,
-                (posUpdate) => {
-                    handleDronePositionUpdate(posUpdate);
-                },
-                (id) => handleDroneComplete(id)
+                (posUpdate) => handleDronePositionUpdate(posUpdate)
             );
 
+            animator.onComplete = () => {
+                console.log(`Drone ${dronePath.droneId} finished batch ${batch.batchId}`);
 
+                // Mark drone as available
+                setActiveDroneIds(prev => {
+                    const newSet = new Set(prev);
+                    newSet.delete(dronePath.droneId);
+                    return newSet;
+                });
 
+                // Check if this drone can start pending batches
+                checkQueuedBatchesForDrone(dronePath.droneId);
 
-
+                handleDroneComplete(droneId);
+            };
 
             newAnimators[droneId] = animator;
 
             setTimeout(() => {
-                console.log(`Starting animation for ${droneId}`);
                 animator.start();
             }, 500);
         });
 
         setAnimators(prev => ({ ...prev, ...newAnimators }));
     };
+
+    const checkQueuedBatchesForDrone = (freedDroneId) => {
+        console.log(`Checking queued batches for freed Drone ${freedDroneId}`);
+
+        // Use functional updates to get current state
+        setBatchDroneStatus(currentBatchStatus => {
+            setQueuedBatches(currentQueue => {
+                const stillQueued = [];
+
+                for (const batch of currentQueue) {
+                    const batchDroneIds = batch.dronePaths.map(dp => dp.droneId);
+
+                    // Does this batch need the freed drone?
+                    if (!batchDroneIds.includes(freedDroneId)) {
+                        stillQueued.push(batch);
+                        continue;
+                    }
+
+                    // Check if this drone has already started this batch (using current state)
+                    const status = currentBatchStatus[batch.batchId]?.[freedDroneId];
+                    if (status === 'started') {
+                        console.log(`Drone ${freedDroneId} already started Batch ${batch.batchId}`);
+                        stillQueued.push(batch);
+                        continue;
+                    }
+
+                    // Start ONLY this drone for this batch!
+                    console.log(`Starting Drone ${freedDroneId} for queued Batch ${batch.batchId}`);
+                    startDronesForBatch(batch, [freedDroneId]);
+
+                    // Update status (will happen in next render)
+                    setBatchDroneStatus(prevStatus => ({
+                        ...prevStatus,
+                        [batch.batchId]: {
+                            ...prevStatus[batch.batchId],
+                            [freedDroneId]: 'started'
+                        }
+                    }));
+
+                    // Check if all drones have now started
+                    const updatedStatus = {
+                        ...currentBatchStatus[batch.batchId],
+                        [freedDroneId]: 'started'
+                    };
+
+                    const allStarted = batchDroneIds.every(id =>
+                        updatedStatus[id] === 'started'
+                    );
+
+                    if (!allStarted) {
+                        // Keep in queue for other pending drones
+                        console.log(`Batch ${batch.batchId} still has pending drones:`,
+                            batchDroneIds.filter(id => updatedStatus[id] !== 'started'));
+                        stillQueued.push(batch);
+                    } else {
+                        console.log(`All drones started for Batch ${batch.batchId}`);
+                        // Batch complete, don't add to stillQueued
+                    }
+                }
+
+                return stillQueued;
+            });
+
+            return currentBatchStatus; // Return unchanged
+        });
+    };
+
+
+
 
     //useCallback cache the result of a function so that it does not need to be recalculated.
     const handleDronePositionUpdate = useCallback((update) => {
@@ -179,6 +288,8 @@ const Dashboard = () => {
             return newAnimators;
         });
     }, []);
+
+
 
     const handleRemoveBatch = (batchId) => {
         Object.keys(animators).forEach(droneId => {

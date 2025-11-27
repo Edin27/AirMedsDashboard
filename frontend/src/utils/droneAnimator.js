@@ -9,7 +9,7 @@ export class DroneAnimator {
         this.flightPath = flightPath;
         this.onPositionUpdate = onPositionUpdate;
 
-        this.onComplete = onComplete;
+        this.onComplete = null;
         this.currentIndex = 0;
         this.interval = null;
         this.status = 'idle';
