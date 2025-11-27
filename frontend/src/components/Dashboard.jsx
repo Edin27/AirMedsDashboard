@@ -267,8 +267,12 @@ const Dashboard = () => {
     const handleDroneComplete = useCallback((droneId) => {
         console.log(`Completed: ${droneId}`);
 
+        // mark as completed to show the checkmark
         setActiveDrones(prev =>
-            prev.filter(drone => drone.droneId !== droneId
+            prev.map(drone =>
+                drone.droneId === droneId
+                    ? { ...drone, status: 'completed', progress: 100 }
+                    : drone
             )
         );
 
@@ -278,6 +282,13 @@ const Dashboard = () => {
             message: `Drone ${droneId.split('-')[1]} finished`,
             timestamp: new Date()
         });
+
+        //remove from activeDrones to show as available
+        setTimeout(() => {
+            setActiveDrones(prev =>
+                prev.filter(drone => drone.droneId !== droneId)
+            );
+        }, 2000);// 2 sec
 
         setAnimators(prev => {
             const newAnimators = { ...prev };
@@ -449,7 +460,10 @@ const Dashboard = () => {
                     <AlertsPanel alerts={alerts} onDismissAlert={(index) => {
                         setAlerts(prev => prev.filter((_, i) => i !== index));
                     }}/>
-                    <PredictionsPanel activeDrones={activeDrones} predictions={null} />
+                    <PredictionsPanel
+                        activeDrones={activeDrones}
+                        availableDrones={availableDrones}
+                        predictions={null} />
                 </div>
             </div>
         </div>
@@ -507,7 +521,7 @@ const styles = {
     sidebar: {
         display: 'flex',
         flexDirection: 'column',
-        gap: '16px',
+        gap: '0px',
         overflowY: 'auto',
         paddingRight: '8px' },
     mapArea: {

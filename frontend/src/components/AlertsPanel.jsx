@@ -63,15 +63,6 @@ function getAlertIcon(severity) {
     return icons[severity] || 'ℹ️';
 }
 
-/**
- * 🔮 FUTURE: Alert generation logic
- *
- * Call these functions from your monitoring loop to generate alerts:
- * - checkWeatherHazards(drone, weather)
- * - checkDelayThreshold(drone, eta)
- * - checkBatteryLevel(drone)
- * - checkRestrictedZoneProximity(drone, zones)
- */
 
 export function generateWeatherAlert(droneId, weatherCondition) {
     return {
@@ -111,7 +102,7 @@ const styles = {
         padding: '16px',
         boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
         marginBottom: '16px',
-        maxHeight: '400px',
+        height: '900px',
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column'

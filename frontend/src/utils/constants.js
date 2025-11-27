@@ -1,4 +1,4 @@
-// ILP Constants and Configuration
+// Constants and Configuration
 
 // Edinburgh city center coordinates (default map center)
 export const EDINBURGH_CENTER = {
@@ -19,16 +19,16 @@ export const DRONE_CONFIG = {
     iconSize: 30,
 };
 
-// Flight path visualization
+// Flight path visualisation
 export const PATH_CONFIG = {
     colors: [
-        '#FF6B6B',
+        '#FF005D',
         '#27E7F5',
         '#F527F2',
-        '#FFA07A',
-        '#98D8C8',
-        '#F7DC6F',
-        '#4ECDC4',
+        '#A2FF00',
+        '#1A592C',
+        '#FFE600',
+        '#1700FF',
     ],
     weight: 3,
     opacity: 0.7,
@@ -36,31 +36,18 @@ export const PATH_CONFIG = {
 
 // No-fly zones styling
 export const RESTRICTED_ZONE_CONFIG = {
-    color: '#FF0000',
-    fillColor: '#FF0000',
+    color: '#85082D',
+    fillColor: '#85082D',
     fillOpacity: 0.2,
     weight: 2,
 };
 
-// TODO: Weather overlay configuration
 export const WEATHER_CONFIG = {
     apiKey: 'YOUR_OPENWEATHERMAP_API_KEY', // ← Add your API key here
     refreshInterval: 600000, // 5 minutes
     layerOpacity: 0.4,
 };
 
-// TODO: Alert thresholds
-export const ALERT_THRESHOLDS = {
-    highWind: 15, // m/s
-    heavyRain: 10, // mm/h
-    maxDelayMinutes: 10,
-};
-
-// TODO: Prediction configuration
-export const PREDICTION_CONFIG = {
-    windSlowdownFactor: 0.15, // 15% slower in high wind
-    baseSpeed: 0.00015, // degrees per step
-};
 
 // Drone status colors
 export const STATUS_COLORS = {

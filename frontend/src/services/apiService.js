@@ -1,7 +1,5 @@
-// File: src/services/apiService.js
 import axios from 'axios';
 
-// Change this line:
 const API_BASE_URL = '/api/v1';
 
 /**
@@ -10,7 +8,6 @@ const API_BASE_URL = '/api/v1';
 class ApiService {
     /**
      * Calculate delivery path for a list of medical dispatch records
-     * POST /api/v1/calcDeliveryPath
      */
     async calculateDeliveryPath(medDispatchRecs) {
         try {
@@ -25,26 +22,19 @@ class ApiService {
         }
     }
 
-    /**
-     * Calculate delivery path as GeoJSON
-     * POST /api/v1/calcDeliveryPathAsGeoJson
-     */
-    async calculateDeliveryPathAsGeoJson(medDispatchRecs) {
+    async getAllDrones() {
         try {
-            const response = await axios.post(
-                `${API_BASE_URL}/calcDeliveryPathAsGeoJson`,
-                medDispatchRecs
-            );
-            return response.data;
+            const response = await fetch(`${API_BASE_URL}/drones`);
+            return response.json();
         } catch (error) {
-            console.error('Error calculating GeoJSON path:', error);
+            console.error('Error retrieving all drones:', error);
             throw error;
         }
     }
 
+
     /**
      * Query available drones for given dispatch records
-     * POST /api/v1/queryAvailableDrones
      */
     async queryAvailableDrones(medDispatchRecs) {
         try {
@@ -61,7 +51,6 @@ class ApiService {
 
     /**
      * Get all drones with cooling capability
-     * GET /api/v1/dronesWithCooling/{state}
      */
     async getDronesWithCooling(state = true) {
         try {
@@ -77,7 +66,6 @@ class ApiService {
 
     /**
      * Get drone details by ID
-     * GET /api/v1/droneDetails/{id}
      */
     async getDroneDetails(droneId) {
         try {
@@ -88,31 +76,6 @@ class ApiService {
         } catch (error) {
             console.error('Error fetching drone details:', error);
             throw error;
-        }
-    }
-
-    /**
-     * Parse and validate MedDispatchRec JSON input
-     */
-    validateMedDispatchRecs(jsonString) {
-        try {
-            const data = JSON.parse(jsonString);
-            const records = Array.isArray(data) ? data : [data];
-
-            // Validate according to backend DTO structure
-            records.forEach((rec, index) => {
-                if (!rec.id) {
-                    throw new Error(`Record ${index} missing id`);
-                }
-                if (!rec.requirements || !rec.requirements.capacity) {
-                    throw new Error(`Record ${index} missing requirements.capacity`);
-                }
-                // Date, time, cooling, heating, maxCost are optional
-            });
-
-            return records;
-        } catch (error) {
-            throw new Error(`Invalid JSON: ${error.message}`);
         }
     }
 }

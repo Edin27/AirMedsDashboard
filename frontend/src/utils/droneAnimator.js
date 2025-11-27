@@ -4,20 +4,16 @@ import { DRONE_CONFIG } from './constants';
  * Handle real-time drone movement animation along flight paths
  */
 export class DroneAnimator {
-    constructor(droneId, flightPath, onPositionUpdate, onComplete) {
+    constructor(droneId, flightPath, onPositionUpdate) {
         this.droneId = droneId;
         this.flightPath = flightPath;
         this.onPositionUpdate = onPositionUpdate;
-
         this.onComplete = null;
         this.currentIndex = 0;
         this.interval = null;
         this.status = 'idle';
         this.isHovering = false;
     }
-
-
-
 
     /**
      * Start the animation
@@ -203,49 +199,4 @@ export class DroneAnimator {
             isRunning: this.animationInterval !== null
         };
     }
-}
-
-/**
- * FUTURE: Enhanced animator with speed variations based on weather
- */
-export class WeatherAwareDroneAnimator extends DroneAnimator {
-    constructor(droneId, flightPath, onPositionUpdate, onComplete, weatherService) {
-        super(droneId, flightPath, onPositionUpdate, onComplete);
-        this.weatherService = weatherService;
-    }
-    // TODO: Implement when weather service is ready
-}
-
-/**
- * TODO: Calculate estimated time of arrival
- */
-export function calculateETA(flightPath, currentIndex, weatherData = null) {
-    if (!flightPath || currentIndex >= flightPath.length) {
-        return 0;
-    }
-
-    const remainingSteps = flightPath.length - currentIndex;
-    let baseTime = remainingSteps * DRONE_CONFIG.animationSpeed;
-
-    // TODO: Add weather-based delay calculations
-    if (weatherData) {
-        // const windDelay = calculateWindDelay(flightPath, weatherData);
-        // baseTime += windDelay;
-    }
-
-    return baseTime;
-}
-
-/**
- * TODO: Calculate drone availability time
- */
-export function calculateAvailability(droneId, flightPath, currentIndex) {
-    const eta = calculateETA(flightPath, currentIndex);
-    const availableAt = new Date(Date.now() + eta);
-
-    return {
-        droneId,
-        estimatedReturnTime: availableAt,
-        minutesUntilAvailable: Math.ceil(eta / 60000)
-    };
 }

@@ -4,14 +4,14 @@ import React from 'react';
  * PredictionsPanel
  * Placeholder for ETA and availability predictions
  */
-const PredictionsPanel = ({ activeDrones, predictions }) => {
+const PredictionsPanel = ({ activeDrones, availableDrones}) => {
     return (
         <div style={styles.panel}>
             <h3 style={styles.header}>Current Status</h3>
 
-            {/* ETA Section */}
+            {/* Flight progress Section */}
             <div style={styles.section}>
-                <h4 style={styles.sectionTitle}>Estimated Arrivals</h4>
+                <h4 style={styles.sectionTitle}>Flight Progress</h4>
                 {activeDrones && activeDrones.length > 0 ? (
                     <div style={styles.list}>
                         {activeDrones.map(drone => (
@@ -28,7 +28,7 @@ const PredictionsPanel = ({ activeDrones, predictions }) => {
                                         }} />
                                     </div>
                                     <div style={styles.itemDetails}>
-                                        {/* 🔮 FUTURE: Show actual ETA calculation */}
+                                        {/* Show actual ETA calculation */}
                                         <span>Progress: {Math.round(drone.progress)}%</span>
                                         {/* <span>ETA: {predictions?.eta || 'Calculating...'}</span> */}
                                     </div>
@@ -40,14 +40,45 @@ const PredictionsPanel = ({ activeDrones, predictions }) => {
                     <p style={styles.emptyState}>No active flights</p>
                 )}
             </div>
-
-            {/* TODO: Availability Section */}
+            {/* Availability Section */}
             <div style={styles.section}>
                 <h4 style={styles.sectionTitle}>Drone Availability</h4>
-                <p style={styles.emptyState}>
-                    {/* TODO: Show when each drone will be available for next dispatch */}
-                    Coming soon...
-                </p>
+                <div style={styles.availabilitySection}>
+                    {!availableDrones || availableDrones.length === 0 ? (
+                        <p style={styles.emptyState}>All drones currently in use</p>
+                    ) : (
+                        availableDrones.map(drone => (
+                            <div key={drone.id} style={styles.availableDroneCard}>
+                                <div style={styles.droneHeader}>
+                                    <span style={styles.droneName}>{drone.name || `Drone ${drone.id}`}</span>
+                                    <span style={styles.availableBadge}>Available</span>
+                                </div>
+                                <div style={styles.droneDetails}>
+                                    <div style={styles.detailRow}>
+                                        <span>Capacity:</span>
+                                        <span>{drone.capability?.capacity || 0}</span>
+                                    </div>
+                                    <div style={styles.detailRow}>
+                                        <span>Max Moves:</span>
+                                        <span>{drone.capability?.maxMoves || 0}</span>
+                                    </div>
+                                    <div style={styles.detailRow}>
+                                        <span>Cost/Move:</span>
+                                        <span>£{drone.capability?.costPerMove?.toFixed(2) || 0}</span>
+                                    </div>
+                                    <div style={styles.capabilityRow}>
+                                        {drone.capability?.cooling && (
+                                            <span style={styles.capabilityBadge}>❄️ Cooling</span>
+                                        )}
+                                        {drone.capability?.heating && (
+                                            <span style={styles.capabilityBadge}>🔥 Heating</span>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
             </div>
         </div>
     );
@@ -137,6 +168,60 @@ const styles = {
         color: '#95A5A6',
         padding: '16px',
         fontSize: '13px'
+    },
+    availabilitySection: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px'
+    },
+    availableDroneCard: {
+        background: '#F8F9FA',
+        borderRadius: '6px',
+        padding: '12px',
+        border: '1px solid #E0E0E0'
+    },
+    droneHeader: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: '8px'
+    },
+    droneName: {
+        fontWeight: 'bold',
+        fontSize: '14px'
+    },
+    availableBadge: {
+        background: '#27AE60',
+        color: 'white',
+        padding: '2px 8px',
+        borderRadius: '4px',
+        fontSize: '11px',
+        fontWeight: 'bold'
+    },
+    droneDetails: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '6px',
+        fontSize: '12px'
+    },
+    detailRow: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        color: '#555'
+    },
+    capabilityRow: {
+        display: 'flex',
+        gap: '4px',
+        marginTop: '4px',
+        flexWrap: 'wrap'
+    },
+    capabilityBadge: {
+        display: 'inline-block',
+        background: '#E3F2FD',
+        color: '#1976D2',
+        padding: '2px 6px',
+        borderRadius: '3px',
+        fontSize: '11px'
     }
 };
 
