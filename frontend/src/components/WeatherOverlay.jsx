@@ -34,7 +34,7 @@ const WeatherOverlay = ({ bounds, enabled = false }) => {
         <>
             {weatherGrid.map((cell, index) => {
                 const cellColor = getWeatherColor(cell);
-                const GRID_STEP = 0.02;
+                const GRID_STEP = 0.015;
                 const half = GRID_STEP / 2;
 
                 const cellBounds = [
@@ -79,13 +79,13 @@ const WeatherOverlay = ({ bounds, enabled = false }) => {
  * Get color based on weather severity
  */
 function getWeatherColor(cell) {
-    // Prioritize most severe condition
-    if (cell.windSpeed >= 25) return '#E74C3C'; // Red - High wind
-    if (cell.precipitation >= 4) return '#3498DB'; // Blue - Heavy precipitation
-    if (cell.windSpeed >= 15) return '#F39C12'; // Orange - Moderate wind
-    if (cell.precipitation >= 1.5) return '#5DADE9'; // Light blue - Moderate precipitation
+    // Prioritise most severe condition
+    if (cell.windSpeed >= 19) return '#E74C3C'; // Strong wind
+    if (cell.precipitation >= 2.5) return '#3498DB'; // Heavy precipitation
+    if (cell.windSpeed >= 10 && cell.windSpeed < 19) return '#F39C12'; // Moderate wind
+    if (cell.precipitation > 0 && cell.precipitation < 2.5) return '#5DADE9'; // Checks if any rain at all
 
-    return '#95A5A6'; // Gray - Normal
+    return '#95A5A6'; //Normal
 }
 
 export default WeatherOverlay;

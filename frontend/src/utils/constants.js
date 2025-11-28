@@ -44,7 +44,7 @@ export const RESTRICTED_ZONE_CONFIG = {
 
 export const WEATHER_CONFIG = {
     apiKey: 'YOUR_OPENWEATHERMAP_API_KEY', // ← Add your API key here
-    refreshInterval: 600000, // 5 minutes
+    refreshInterval: 1200000, // 10 minutes
     layerOpacity: 0.4,
 };
 

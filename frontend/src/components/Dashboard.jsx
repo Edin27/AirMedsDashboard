@@ -388,22 +388,22 @@ const Dashboard = () => {
             reports.forEach(w => {
                 console.log("Weather report:", w);
 
-                const WIND_THRESHOLD_MPH = 25;
-                const RAIN_THRESHOLD_MM = 1.5;
+                const WIND_THRESHOLD_MPH = 19;
+                const RAIN_THRESHOLD_MM = 0;
 
                 if (w.wind >= WIND_THRESHOLD_MPH) {
                     addAlert({
                         severity: "warning",
-                        title: "High Wind Hazard",
+                        title: "Strong Wind Hazard",
                         message: `Drone ${w.droneId} in ${w.wind.toFixed(1)} mph wind`,
                         timestamp: new Date()
                     });
                 }
 
-                if (w.rain >= RAIN_THRESHOLD_MM) {
+                if (w.rain > RAIN_THRESHOLD_MM) {
                     addAlert({
                         severity: "warning",
-                        title: "Heavy Rain Hazard",
+                        title: "Rain Hazard",
                         message: `Drone ${w.droneId} in ${w.rain.toFixed(1)} mm precipitation`,
                         timestamp: new Date()
                     });
@@ -420,7 +420,7 @@ const Dashboard = () => {
     return (
         <div style={styles.dashboard}>
             <header style={styles.header}>
-                <h1 style={styles.title}>AirMed Dashboard</h1>
+                <h1 style={styles.title}>AirMeds Dashboard</h1>
                 <div style={styles.headerControls}>
                     <label style={styles.toggleLabel}>
                         <input
