@@ -1,10 +1,10 @@
 import React from 'react';
 
 /**
- * PredictionsPanel
+ * CurrentStatusPanel
  * Placeholder for ETA and availability predictions
  */
-const PredictionsPanel = ({ activeDrones, availableDrones}) => {
+const CurrentStatusPanel = ({ activeDrones, availableDrones}) => {
     return (
         <div style={styles.panel}>
             <h3 style={styles.header}>Current Status</h3>
@@ -225,4 +225,4 @@ const styles = {
     }
 };
 
-export default PredictionsPanel;
+export default CurrentStatusPanel;

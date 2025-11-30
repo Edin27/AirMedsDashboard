@@ -16,10 +16,7 @@ export class DroneAnimator {
     }
 
     /**
-     * Start the animation
-     */
-    /**
-     * Start the animation with smart status detection
+     * Start the animation with status detection
      */
     start() {
         if (!this.flightPath || this.flightPath.length === 0) return;
@@ -39,7 +36,7 @@ export class DroneAnimator {
 
         this.interval = setInterval(() => {
             try {
-                // Check if we've reached the end
+                // Check if reached the end
                 if (this.currentIndex >= this.flightPath.length - 1) {
                     console.log(`Drone ${this.droneId} reached end of path`);
                     this.stop();
@@ -119,7 +116,7 @@ export class DroneAnimator {
                 this.stop();
             }
 
-        }, 120); // animation speed
+        }, 550); // time to complete 1 step
     }
 
 
@@ -148,41 +145,6 @@ export class DroneAnimator {
      */
     stop() {
         if (this.interval) clearInterval(this.interval);
-    }
-
-    /**
-     * Pause the animation
-     */
-    pause() {
-        console.log(`Pausing animation for ${this.droneId}`);
-        this.stop();
-    }
-
-    /**
-     * Resume the animation
-     */
-    resume() {
-        if (!this.animationInterval) {
-            console.log(`Resuming animation for ${this.droneId}`);
-            this.animate();
-        }
-    }
-
-    /**
-     * Get current position
-     */
-    getCurrentPosition() {
-        if (this.currentIndex >= 0 && this.currentIndex < this.flightPath.length) {
-            return this.flightPath[this.currentIndex];
-        }
-        return null;
-    }
-
-    /**
-     * Get remaining path
-     */
-    getRemainingPath() {
-        return this.flightPath.slice(this.currentIndex);
     }
 
     /**

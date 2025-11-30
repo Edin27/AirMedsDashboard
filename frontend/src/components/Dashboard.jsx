@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import MapView from './MapView';
 import InputPanel from './InputPanel';
-import ActiveFlightsPanel from './ActiveFlightsPanels';
+import ActiveFlightsPanel from './ActiveFlightsPanel';
 import AlertsPanel from './AlertsPanel';
-import PredictionsPanel from './PredictionsPanel';
+import CurrentStatusPanel from './CurrentStatusPanel';
 import apiService from '../services/apiService';
 import {DroneAnimator} from '../utils/droneAnimator';
 import weatherService from "../services/weatherService";
@@ -207,7 +207,7 @@ const Dashboard = () => {
                         continue;
                     }
 
-                    // Start ONLY this drone for this batch!
+                    // Start only this drone for this batch
                     console.log(`Starting Drone ${freedDroneId} for queued Batch ${batch.batchId}`);
                     startDronesForBatch(batch, [freedDroneId]);
 
@@ -389,7 +389,7 @@ const Dashboard = () => {
                 console.log("Weather report:", w);
 
                 const WIND_THRESHOLD_MPH = 19;
-                const RAIN_THRESHOLD_MM = 0;
+                const PRECIPITATION_THRESHOLD_MM = 0;
 
                 if (w.wind >= WIND_THRESHOLD_MPH) {
                     addAlert({
@@ -400,10 +400,10 @@ const Dashboard = () => {
                     });
                 }
 
-                if (w.rain > RAIN_THRESHOLD_MM) {
+                if (w.rain > PRECIPITATION_THRESHOLD_MM) {
                     addAlert({
                         severity: "warning",
-                        title: "Rain Hazard",
+                        title: "Precipitation Hazard",
                         message: `Drone ${w.droneId} in ${w.rain.toFixed(1)} mm precipitation`,
                         timestamp: new Date()
                     });
@@ -460,7 +460,7 @@ const Dashboard = () => {
                     <AlertsPanel alerts={alerts} onDismissAlert={(index) => {
                         setAlerts(prev => prev.filter((_, i) => i !== index));
                     }}/>
-                    <PredictionsPanel
+                    <CurrentStatusPanel
                         activeDrones={activeDrones}
                         availableDrones={availableDrones}
                         predictions={null} />

@@ -170,7 +170,7 @@ const InputPanel = ({ onAddBatch, isProcessing }) => {
 const EXAMPLE_JSON = `[
   {
     "id": 1,
-    "date": "2025-12-23",
+    "date": "2025-12-30",
     "time": "14:30",
     "requirements": {
       "capacity": 0.75,
@@ -185,7 +185,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 2,
-    "date": "2025-12-23",
+    "date": "2025-12-30",
     "time": "14:30",
     "requirements": {
       "capacity": 0.15,
@@ -200,7 +200,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 3,
-    "date": "2025-12-22",
+    "date": "2025-12-30",
     "time": "14:30",
     "requirements": {
       "capacity": 0.85,
@@ -215,7 +215,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 4,
-    "date": "2025-12-23",
+    "date": "2025-12-30",
     "time": "14:30",
     "requirements": {
       "capacity": 0.65,

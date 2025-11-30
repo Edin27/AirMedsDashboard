@@ -33,7 +33,7 @@ class WeatherService {
     // Build a coarse grid over Edinburgh only
     buildGrid() {
         const pts = [];
-        const step = 0.015; // ~1.5 km grid
+        const step = 0.015;
 
         for (let lat = EDINBURGH_BOUNDS.south; lat <= EDINBURGH_BOUNDS.north; lat += step) {
             for (let lng = EDINBURGH_BOUNDS.west; lng <= EDINBURGH_BOUNDS.east; lng += step) {
