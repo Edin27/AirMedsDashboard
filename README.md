@@ -16,7 +16,7 @@ The dashboard provides real-time visualization and monitoring capabilities for d
 - **Interactive Map Interface**: Leaflet.js-based visualization of Edinburgh with restricted zones
 
 ## Dashboard Demo
-- Detailed explanation of the inspiration and implementation of the dashboard: `dashboard_explanation.pdf`
+- Detailed explanation of the inspiration and implementation of the dashboard: [Dashboard System Explanation (PDF)](dashboard_explanation.pdf)
 - Video demonstrating how to use the dashboard: https://www.youtube.com/watch?v=EuAMxyuHcWk
 
 ## Technology Stack
