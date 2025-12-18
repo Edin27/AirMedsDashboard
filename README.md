@@ -115,13 +115,13 @@ This is the easiest and most consistent way to run the application.
 ### Step 2: Navigate to Project Directory
 
 ```bash
-cd /path/to/ILP3
+cd /path/to/AirMedsDashboard
 ```
 
 ### Step 3: Build and Run with Docker Compose
 
 ```bash
-docker-compose up
+docker-compose up --build
 ```
 
 This command will:
