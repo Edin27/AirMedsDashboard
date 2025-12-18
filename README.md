@@ -4,11 +4,6 @@
 
 This project is a **Real-Time Drone Operations Dashboard for Medical Emergency Dispatch** - a React-based frontend integrated with a Spring Boot backend to visualize and manage drone delivery operations across Edinburgh. The system serves as an operational tool for dispatch operators managing medical drone deliveries.
 
-**Student:** Jessie  
-**Course:** Informatics Large Practical (ILP)  
-**University:** University of Edinburgh  
-**Academic Year:** 2025/2026
-
 ## Project Description
 
 The dashboard provides real-time visualization and monitoring capabilities for drone-based medical delivery systems, featuring:
@@ -19,6 +14,10 @@ The dashboard provides real-time visualization and monitoring capabilities for d
 - **Safety Management**: Weather-based safety alerts and restricted airspace visualization
 - **Smart Batch Management**: Individual drones can start new assignments immediately upon completion
 - **Interactive Map Interface**: Leaflet.js-based visualization of Edinburgh with restricted zones
+
+## Dashboard Demo
+- Detailed explanation of the inspiration and implementation of the dashboard: `dashboard_explanation.pdf`
+- Video demonstrating how to use the dashboard: https://www.youtube.com/watch?v=EuAMxyuHcWk
 
 ## Technology Stack
 
