@@ -7,6 +7,7 @@ import CurrentStatusPanel from './CurrentStatusPanel';
 import apiService from '../services/apiService';
 import {DroneAnimator} from '../utils/droneAnimator';
 import weatherService from "../services/weatherService";
+import {WEATHER_THRESHOLD} from "../utils/constants";
 
 
 const Dashboard = () => {
@@ -388,10 +389,10 @@ const Dashboard = () => {
             reports.forEach(w => {
                 console.log("Weather report:", w);
 
-                const WIND_THRESHOLD_MPH = 19;
-                const PRECIPITATION_THRESHOLD_MM = 0;
+                //const WIND_THRESHOLD_MPH = 19;
+                //const PRECIPITATION_THRESHOLD_MM = 0;
 
-                if (w.wind >= WIND_THRESHOLD_MPH) {
+                if (w.wind >= WEATHER_THRESHOLD.windThresholdMph) {
                     addAlert({
                         severity: "warning",
                         title: "Strong Wind Hazard",
@@ -400,7 +401,7 @@ const Dashboard = () => {
                     });
                 }
 
-                if (w.rain > PRECIPITATION_THRESHOLD_MM) {
+                if (w.rain > WEATHER_THRESHOLD.precipitationThresholdMm) {
                     addAlert({
                         severity: "warning",
                         title: "Precipitation Hazard",

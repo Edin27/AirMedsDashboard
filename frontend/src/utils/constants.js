@@ -48,6 +48,10 @@ export const WEATHER_CONFIG = {
     layerOpacity: 0.4,
 };
 
+export const WEATHER_THRESHOLD= {
+    windThresholdMph: 19,
+    precipitationThresholdMm: 0
+}
 
 // Drone status colors
 export const STATUS_COLORS = {

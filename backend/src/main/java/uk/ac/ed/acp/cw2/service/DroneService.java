@@ -135,7 +135,7 @@ public class DroneService {
                 }
                 break;
             case "maxmoves":
-                double maxMoves = Double.parseDouble(attributeValue);
+                int maxMoves = Integer.parseInt(attributeValue);
                 for(Drone drone: drones){
                     if(drone.capability().maxMoves().equals(maxMoves)){
                         availableDrones.add(drone.id());
@@ -185,7 +185,7 @@ public class DroneService {
                 }
                 break;
             case "maxmoves":
-                double maxMoves = Double.parseDouble(attributeValue);
+                int maxMoves = Integer.parseInt(attributeValue);
                 for(Drone drone: drones){
                     if(drone.capability().maxMoves() > maxMoves){
                         availableDrones.add(drone.id());

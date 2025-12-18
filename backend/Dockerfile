@@ -14,6 +14,6 @@ EXPOSE 8080
 # Copy the built JAR file from the previous stage to the container
 # to make things smaller and faster, we are using a distroless image
 FROM gcr.io/distroless/java21-debian12
-COPY --from=build /app/target/IlpTutorial1*.jar ./app.jar
+COPY --from=build /app/target/*.jar ./app.jar
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

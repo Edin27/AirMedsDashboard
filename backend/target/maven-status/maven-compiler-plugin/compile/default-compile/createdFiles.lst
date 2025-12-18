@@ -11,6 +11,7 @@ uk\ac\ed\acp\cw2\model\LngLat.class
 uk\ac\ed\acp\cw2\dto\RestrictedAreaRequest$RestrictedAreaRequestBuilder.class
 uk\ac\ed\acp\cw2\dto\NextPositionRequest.class
 uk\ac\ed\acp\cw2\dto\IsInRegionRequest.class
+uk\ac\ed\acp\cw2\configuration\WebConfig.class
 uk\ac\ed\acp\cw2\model\Capability$CapabilityBuilder.class
 uk\ac\ed\acp\cw2\dto\Delivery$DeliveryBuilder.class
 uk\ac\ed\acp\cw2\dto\DronePath$DronePathBuilder.class

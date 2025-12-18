@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Rectangle, Popup } from 'react-leaflet';
 import weatherService from '../services/weatherService';
-import {WEATHER_CONFIG} from "../utils/constants";
+import {WEATHER_CONFIG, WEATHER_THRESHOLD} from "../utils/constants";
 
 /**
  * WeatherOverlay
@@ -61,7 +61,7 @@ const WeatherOverlay = ({ bounds, enabled = false }) => {
                                     <strong>Wind:</strong> {cell.windSpeed.toFixed(1)} mph
                                 </p>
                                 <p style={{ margin: '4px 0' }}>
-                                    <strong>Rain:</strong> {cell.precipitation.toFixed(1)} mm
+                                    <strong>Precipitation:</strong> {cell.precipitation.toFixed(1)} mm
                                 </p>
                                 <p style={{ margin: '4px 0' }}>
                                     <strong>Temp:</strong> {cell.temperature.toFixed(1)}°C
@@ -82,8 +82,8 @@ function getWeatherColor(cell) {
     // Prioritise most severe condition
     if (cell.windSpeed >= 19) return '#E74C3C'; // Strong wind
     if (cell.precipitation >= 2.5) return '#3498DB'; // Heavy precipitation
-    if (cell.windSpeed >= 10 && cell.windSpeed < 19) return '#F39C12'; // Moderate wind
-    if (cell.precipitation > 0 && cell.precipitation < 2.5) return '#5DADE9'; // Checks if any rain at all
+    if (cell.windSpeed >= 10) return '#F39C12'; // Moderate wind
+    if (cell.precipitation > 0) return '#5DADE9'; // Checks if any precipitation at all
 
     return '#95A5A6'; //Normal
 }

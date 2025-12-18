@@ -170,8 +170,7 @@ const InputPanel = ({ onAddBatch, isProcessing }) => {
 const EXAMPLE_JSON = `[
   {
     "id": 1,
-    "date": "2025-12-30",
-    "time": "14:30",
+    "time": "22:30",
     "requirements": {
       "capacity": 0.75,
       "cooling": false,
@@ -185,8 +184,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 2,
-    "date": "2025-12-30",
-    "time": "14:30",
+    "time": "22:30",
     "requirements": {
       "capacity": 0.15,
       "cooling": false,
@@ -200,8 +198,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 3,
-    "date": "2025-12-30",
-    "time": "14:30",
+    "time": "22:30",
     "requirements": {
       "capacity": 0.85,
       "cooling": false,
@@ -215,8 +212,7 @@ const EXAMPLE_JSON = `[
   },
   {
     "id": 4,
-    "date": "2025-12-30",
-    "time": "14:30",
+    "time": "22:30",
     "requirements": {
       "capacity": 0.65,
       "cooling": false,
@@ -224,8 +220,8 @@ const EXAMPLE_JSON = `[
       "maxCost": null
     },
     "delivery": {
-      "lng": -3.213,
-      "lat": 55.94
+      "lng": -3.191092,
+      "lat": 55.945230
     }
   }
 ]`;

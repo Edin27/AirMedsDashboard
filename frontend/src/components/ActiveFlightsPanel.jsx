@@ -52,13 +52,7 @@ const ActiveFlightsPanel = ({ batches, activeDrones, onRemoveBatch }) => {
                       {batch.dronePaths?.length || 0}
                     </span>
                                     </div>
-                                    <div style={styles.infoRow}>
-                                        <span style={styles.infoLabel}>Deliveries:</span>
-                                        <span style={styles.infoValue}>
-                      {batch.dronePaths?.reduce((sum, dp) =>
-                          sum + (dp.deliveries?.length || 0), 0) || 0}
-                    </span>
-                                    </div>
+
                                     <div style={styles.infoRow}>
                                         <span style={styles.infoLabel}>Total Cost:</span>
                                         <span style={styles.infoValue}>
