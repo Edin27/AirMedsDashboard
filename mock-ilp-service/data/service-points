@@ -1,0 +1,17 @@
+﻿[
+  {
+    "name": "Appleton Tower",
+    "id": 123,
+    "location": { "lng": -3.1867, "lat": 55.9445 }
+  },
+  {
+    "name": "King's Buildings",
+    "id": 124,
+    "location": { "lng": -3.1727, "lat": 55.9233 }
+  },
+  {
+    "name": "Western General Hospital",
+    "id": 125,
+    "location": { "lng": -3.2309, "lat": 55.9669 }
+  }
+]

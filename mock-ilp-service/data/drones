@@ -1,0 +1,41 @@
+﻿[
+  {
+    "name": "Drone 1",
+    "id": "1",
+    "capability": {
+      "cooling": true,
+      "heating": false,
+      "capacity": 15.5,
+      "maxMoves": 6000,
+      "costPerMove": 0.03,
+      "costInitial": 3.4,
+      "costFinal": 4.5
+    }
+  },
+  {
+    "name": "Drone 2",
+    "id": "2",
+    "capability": {
+      "cooling": false,
+      "heating": true,
+      "capacity": 10.0,
+      "maxMoves": 4000,
+      "costPerMove": 0.025,
+      "costInitial": 3.0,
+      "costFinal": 4.0
+    }
+  },
+  {
+    "name": "Drone 3",
+    "id": "3",
+    "capability": {
+      "cooling": true,
+      "heating": true,
+      "capacity": 20.0,
+      "maxMoves": 8000,
+      "costPerMove": 0.04,
+      "costInitial": 5.0,
+      "costFinal": 6.0
+    }
+  }
+]
