@@ -307,9 +307,16 @@ public class PathService {
         // can spin for (risk K5), not to cap legitimate long paths.
         int maxIterations = 50000;
         int iterations = 0;
+        boolean warnedNearLimit = false;
 
         while(!geometricService.isCloseTo(new LngLatPairRequest(current, destination)) && iterations < maxIterations){
             iterations++;
+
+            if (!warnedNearLimit && iterations >= (int) (maxIterations * 0.8)) {
+                log.warn("Pathfinding from {} to {} at {} iterations - over 80% of the {} limit",
+                        start, destination, iterations, maxIterations);
+                warnedNearLimit = true;
+            }
 
             String currentKey = positionKey(current);
             visited.add(currentKey);
@@ -361,6 +368,7 @@ public class PathService {
 
             if (bestNext == null){
                 log.warn("No path found from {} to {}", start, destination);
+                log.info("Pathfinding search ended after {} iterations", iterations);
                 return new ArrayList<>();
             }
 
@@ -370,9 +378,11 @@ public class PathService {
 
         if (iterations >= maxIterations){
             log.warn("Pathfinding exceeded max iterations");
+            log.info("Pathfinding search ended after {} iterations", iterations);
             return new ArrayList<>();
         }
 
+        log.info("Pathfinding search ended after {} iterations", iterations);
         return path;
     }
 
@@ -632,6 +642,8 @@ public class PathService {
     }
 
     public CalcDeliveryPathResponse calDeliveryPath(List<MedDispatchRec> medDispatchRecs){
+        long requestStartNanos = System.nanoTime();
+        long ilpWaitNanosBefore = ilpRepository.getTotalWaitNanos();
         log.info("Starting calcDeliveryPath with FAST algorithm");
 
         Map<LocalDate, List<MedDispatchRec>> groupByDate = groupByDate(medDispatchRecs);
@@ -700,6 +712,10 @@ public class PathService {
             }
         }
 
+        long totalElapsedMs = (System.nanoTime() - requestStartNanos) / 1_000_000;
+        long ilpWaitMs = (ilpRepository.getTotalWaitNanos() - ilpWaitNanosBefore) / 1_000_000;
+        log.info("calcDeliveryPath timing: dispatches={}, totalElapsedMs={}, ilpWaitMs={}",
+                medDispatchRecs.size(), totalElapsedMs, ilpWaitMs);
         log.info("calcDeliveryPath completed - Total cost: {}, Total moves: {}", totalCost, totalMoves);
         return new CalcDeliveryPathResponse(totalCost, totalMoves, dronePaths);
     }

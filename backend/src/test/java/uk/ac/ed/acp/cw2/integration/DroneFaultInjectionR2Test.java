@@ -17,9 +17,11 @@ import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.client.RestTemplate;
+import uk.ac.ed.acp.cw2.repository.IlpRepository;
 
 import java.io.IOException;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
@@ -63,6 +65,9 @@ public class DroneFaultInjectionR2Test {
     @Autowired
     private String ilpEndpoint;
 
+    @Autowired
+    private IlpRepository ilpRepository;
+
     private MockRestServiceServer mockServer;
 
     private static final String DISPATCH_BODY = """
@@ -91,6 +96,8 @@ public class DroneFaultInjectionR2Test {
     @Test
     @DisplayName("R2-I10a: ILP service returns 500 for /drones and /drones-for-service-points -> 200 with a defined (empty) result")
     void ilpServerError_returns200WithDefinedResult() throws Exception {
+        long failuresBefore = ilpRepository.getFailureCount();
+
         mockServer.expect(ExpectedCount.manyTimes(), requestTo(BASE_URL + "/drones-for-service-points"))
                 .andRespond(withServerError());
         mockServer.expect(ExpectedCount.manyTimes(), requestTo(BASE_URL + "/drones"))
@@ -100,11 +107,16 @@ public class DroneFaultInjectionR2Test {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(DISPATCH_BODY))
                 .andExpect(status().isOk());
+
+        assertTrue(ilpRepository.getFailureCount() > failuresBefore,
+                "Expected IlpRepository's failure count to go up after a server-error response (risk K4)");
     }
 
     @Test
     @DisplayName("R2-I10b: ILP service connection fails (simulated timeout/IOException) -> 200 with a defined (empty) result")
     void ilpConnectionFailure_returns200WithDefinedResult() throws Exception {
+        long failuresBefore = ilpRepository.getFailureCount();
+
         mockServer.expect(ExpectedCount.manyTimes(), requestTo(BASE_URL + "/drones-for-service-points"))
                 .andRespond(request -> { throw new IOException("simulated timeout"); });
         mockServer.expect(ExpectedCount.manyTimes(), requestTo(BASE_URL + "/drones"))
@@ -114,6 +126,9 @@ public class DroneFaultInjectionR2Test {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(DISPATCH_BODY))
                 .andExpect(status().isOk());
+
+        assertTrue(ilpRepository.getFailureCount() > failuresBefore,
+                "Expected IlpRepository's failure count to go up after a connection failure (risk K4)");
     }
 
     @Test

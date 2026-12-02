@@ -288,6 +288,8 @@ public class DroneService {
 
             // If this dispatch doesn't match any availability, drone is not available
             if (!matchFound) {
+                log.debug("Drone {} rejected: no availability window matches dispatch {} (date={}, time={})",
+                        droneAtServicePoint.id(), medDispatchRec.id(), medDate, medTime);
                 return null;
             }
         }
@@ -428,6 +430,8 @@ public class DroneService {
                 // Check if drone can handle the cost constraints
                 if (canDroneHandleMaxCost(medDispatchRecs, drone, servicePoint)) {
                     availableDroneIds.add(droneId);
+                } else {
+                    log.debug("Drone {} rejected: estimated cost per delivery exceeds maxCost", droneId);
                 }
             }
         }
@@ -449,7 +453,12 @@ public class DroneService {
                 Drone drone = droneOpt.get();
                 if(drone.capability() != null && drone.capability().capacity() >= totalCapacity){
                     availableDroneIds.add(droneId);
+                } else {
+                    log.debug("Drone {} rejected: capacity check failed (required {}, drone capability {})",
+                            droneId, totalCapacity, drone.capability() == null ? "null" : drone.capability().capacity());
                 }
+            } else {
+                log.debug("Drone {} rejected: drone details not found", droneId);
             }
         }
         return availableDroneIds;
@@ -492,6 +501,10 @@ public class DroneService {
                 // Drone must have cooling if required, and must have heating if required
                 if ((!reqCooling || droneHasCooling) && (!reqHeating || droneHasHeating)) {
                     availableDroneIds.add(droneId);
+                } else {
+                    log.debug("Drone {} rejected: cooling/heating mismatch (requires cooling={}, heating={}; "
+                                    + "drone has cooling={}, heating={})",
+                            droneId, reqCooling, reqHeating, droneHasCooling, droneHasHeating);
                 }
             }
         }

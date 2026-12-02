@@ -12,6 +12,7 @@ import uk.ac.ed.acp.cw2.dto.ServicePoint;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Repository layer for fetching data from the ILP REST service.
@@ -23,15 +24,30 @@ public class IlpRepository {
     private final String ilpEndPoint;
     private final RestTemplate restTemplate;
 
+    // Running count of failed ILP calls across all endpoints, and total time spent waiting on
+    // the ILP service - lets callers tell "service down" (count > 0) apart from "legitimately no
+    // data" (count == 0, empty list), and lets calcDeliveryPath report ILP wait time per request.
+    private final AtomicLong failureCount = new AtomicLong();
+    private final AtomicLong totalWaitNanos = new AtomicLong();
+
     @Autowired
     public IlpRepository(String ilpEndPoint, RestTemplate restTemplate) {
         this.ilpEndPoint = ilpEndPoint;
         this.restTemplate = restTemplate;
     }
 
+    public long getFailureCount() {
+        return failureCount.get();
+    }
+
+    public long getTotalWaitNanos() {
+        return totalWaitNanos.get();
+    }
+
     public List<Drone> getAllDrones() {
+        String url = ilpEndPoint + "/drones";
+        long start = System.nanoTime();
         try {
-            String url = ilpEndPoint + "/drones";
             log.info("Fetching drones info from : {}", url);
 
             Drone[] drones = restTemplate.getForObject(url, Drone[].class);
@@ -45,14 +61,18 @@ public class IlpRepository {
             return Arrays.asList(drones);
 
         } catch (RestClientException e) {
+            failureCount.incrementAndGet();
             log.warn("Error fetching drones info from : {}", ilpEndPoint, e);
             return List.of();
+        } finally {
+            totalWaitNanos.addAndGet(System.nanoTime() - start);
         }
     }
 
     public List<DronesForServicePoint> getDronesForServicePoint() {
+        String url = ilpEndPoint + "/drones-for-service-points";
+        long start = System.nanoTime();
         try {
-            String url = ilpEndPoint + "/drones-for-service-points";
             log.info("Fetching drones for service points from : {}", url);
 
             DronesForServicePoint[] dronesForServicePoints = restTemplate.getForObject(url, DronesForServicePoint[].class);
@@ -65,14 +85,18 @@ public class IlpRepository {
             return Arrays.asList(dronesForServicePoints);
 
         } catch (RestClientException e) {
+            failureCount.incrementAndGet();
             log.warn("Error fetching drones for service points from : {}", ilpEndPoint, e);
             return List.of();
+        } finally {
+            totalWaitNanos.addAndGet(System.nanoTime() - start);
         }
     }
 
     public List<ServicePoint> getServicePoints() {
+        String url = ilpEndPoint + "/service-points";
+        long start = System.nanoTime();
         try {
-            String url = ilpEndPoint + "/service-points";
             log.info("Fetching service points from : {}", url);
 
             ServicePoint[] servicePoints = restTemplate.getForObject(url, ServicePoint[].class);
@@ -85,14 +109,18 @@ public class IlpRepository {
             return Arrays.asList(servicePoints);
 
         } catch (RestClientException e) {
+            failureCount.incrementAndGet();
             log.warn("Error fetching service points from : {}", ilpEndPoint, e);
             return List.of();
+        } finally {
+            totalWaitNanos.addAndGet(System.nanoTime() - start);
         }
     }
 
     public List<RestrictedAreaRequest> getRestrictedAreas() {
+        String url = ilpEndPoint + "/restricted-areas";
+        long start = System.nanoTime();
         try {
-            String url = ilpEndPoint + "/restricted-areas";
             log.info("Fetching restricted areas from : {}", url);
 
             RestrictedAreaRequest[] restrictedAreas = restTemplate.getForObject(url, RestrictedAreaRequest[].class);
@@ -105,8 +133,11 @@ public class IlpRepository {
             return Arrays.asList(restrictedAreas);
 
         } catch (RestClientException e) {
+            failureCount.incrementAndGet();
             log.warn("Error fetching restricted areas from : {}", ilpEndPoint, e);
             return List.of();
+        } finally {
+            totalWaitNanos.addAndGet(System.nanoTime() - start);
         }
     }
 }

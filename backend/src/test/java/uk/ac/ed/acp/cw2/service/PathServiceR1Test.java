@@ -79,6 +79,34 @@ public class PathServiceR1Test {
         assertFalse(pathService.lineIntersect(from, to, v1, v2));
     }
 
+    // R1-U2/U3 cover the region's vertex (v1/v2) landing on the move's own line. These two cover
+    // the opposite touching case: the move's OWN endpoint (from/to) landing exactly on the
+    // region's edge, between its two vertices rather than at one of them. Added to close a JaCoCo
+    // branch-coverage gap on PathService.lineIntersect's abs(orient3)/abs(orient4) checks - risk K2
+    // in the LO2 risk register ("random tests never hit an exact vertex/edge, so coverage shows
+    // touching branches never run") predicted exactly this gap.
+    @Test
+    @DisplayName("R1-U10: segment's own start point sits exactly on an edge's border (not a vertex) -> true")
+    void lineIntersect_fromOnEdgeBorder() {
+        LngLat from = new LngLat(1.0, 0.0); // midpoint of the edge below
+        LngLat to = new LngLat(1.0, -1.0); // moves straight away from the edge
+        LngLat v1 = new LngLat(0.0, 0.0);
+        LngLat v2 = new LngLat(2.0, 0.0);
+
+        assertTrue(pathService.lineIntersect(from, to, v1, v2));
+    }
+
+    @Test
+    @DisplayName("R1-U11: segment's own end point sits exactly on an edge's border (not a vertex) -> true")
+    void lineIntersect_toOnEdgeBorder() {
+        LngLat from = new LngLat(1.0, -1.0); // starts away from the edge
+        LngLat to = new LngLat(1.0, 0.0); // ends exactly on the midpoint of the edge below
+        LngLat v1 = new LngLat(0.0, 0.0);
+        LngLat v2 = new LngLat(2.0, 0.0);
+
+        assertTrue(pathService.lineIntersect(from, to, v1, v2));
+    }
+
     // --- isValidMove: R1-U5 .. R1-U7 ---
 
     @Test
@@ -150,12 +178,12 @@ public class PathServiceR1Test {
 
         // LO2 only asks for "within the time limit" without naming a number for this unit-level
         // test (that strict 30s target is MQ1's, for the full calcDeliveryPath endpoint, tested at
-        // system level in R3-S9/R3-S10). Measured empirically: an unreachable destination like
-        // this one costs ~187s before findGreedyPath's 10,000,000-iteration safety cap kicks in -
-        // far slower than a first guess would suggest, and itself a real, worth-reporting data
-        // point for risk K5. The bound here is widened to fit that measured cost rather than an
-        // arbitrary guess; it still enforces "finishes, no exception, no endless loop" (FR14).
-        List<LngLat> path = assertTimeout(Duration.ofMinutes(5),
+        // system level in R3-S9/R3-S10). findGreedyPath's safety cap is 50,000 iterations (not the
+        // 10,000,000 an earlier draft assumed), so an unreachable destination like this one now
+        // finishes in well under a minute - the generous bound below just keeps this test from
+        // being flaky on a slow CI runner, while still enforcing "finishes, no exception, no
+        // endless loop" (FR14).
+        List<LngLat> path = assertTimeout(Duration.ofMinutes(1),
                 () -> pathService.findGreedyPath(start, destination, areas));
 
         assertTrue(path.isEmpty(), "Expected an empty path when the goal is unreachable inside a restricted area");

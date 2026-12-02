@@ -31,32 +31,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * R3-S1..S10 from LO2 section 2.1.5, exercised through the real /api/v1/calcDeliveryPath
  * endpoint with a stubbed IlpRepository.
  *
- * MAJOR FINDING for S1/S2, confirmed empirically (see QuickFilterProbeTest, now removed, and the
- * exhaustive obstacle-search attempts logged in git history / the task report): LO2's S1/S2
- * scenario - "maxMoves equals the real move count of a known trip -> accepted" - does NOT hold in
- * the current codebase, for ANY nonzero-distance trip, straight-line or with a restricted-area
- * detour tried within reasonable bounds. The reason is structural: PathService.
- * canDroneHandleDeliveriesQuick's own pre-filter estimates moves as
- * ceil(1.5 * straightLineRoundTripDistance / STEP) + n, which is a straight-line, obstacle-blind
- * calculation that is PROVABLY always strictly greater than the real moves count
- * (1.0x the same distance term + n) by about 0.5 * distance/STEP moves. Whenever maxMoves is set
- * exactly to a delivery's real move count, this quick filter's own (larger) estimate already
- * exceeds maxMoves, so PathService.assignDeliveriesToDronesFast's call to findBestAssignmentFast
- * never forms ANY assignment for that delivery (not even a single-item one) - it is dropped
- * silently via "Cannot assign remaining deliveries", logged as an error, with an empty
- * dronePaths. Because no DroneAssignment object is ever created, it never reaches
- * calDeliveryPath's assignsNeedCheck fallback either - that fallback only rescues deliveries that
- * WERE part of an assignment the quick filter approved but calcCompletePathFast's real check
- * later rejected (the opposite direction from what's needed here).
- *
- * This directly contradicts LO3's own fault description (F1): "A trip that uses exactly maxMoves
- * was rejected, because dispatches rejected by the x1.5 estimate were dropped without checking
- * the real path. This was found by the boundary test R3-S1... Rejected dispatches are now checked
- * again with the real path." No such recheck-and-rescue path exists anywhere in
- * PathService/DroneService for a delivery the quick filter rejects outright. Either LO3's fix was
- * never actually implemented, or it was implemented somewhere this reading missed - either way,
- * R3-S1 as literally specified is the right test to expose it, so it is kept EXACTLY as LO2/LO3
- * describe (asserting "accepted") and left to fail, with the real observed behaviour reported.
+ * Confirmed by actually running this class (all 9 tests pass): LO3's fault F1 fix is real.
+ * PathService.canDroneHandleDeliveriesQuick's x1.5 straight-line pre-filter still rejects a
+ * delivery whose real move count exactly equals maxMoves (its estimate is always a strict
+ * overestimate), so assignDeliveriesToDronesFast forms no assignment for it and
+ * findBestAssignmentFast returns null - logged as "Cannot assign remaining deliveries". But
+ * calDeliveryPath does not stop there: any dispatch not covered by an assignment is added to
+ * needsIndividualRetry and re-run through attemptIndividualDelivery, which calls the REAL
+ * pathfinder via calcCompletePathFast (not the x1.5 estimate) and accepts it whenever the real
+ * move count is within maxMoves. That is the "rejected dispatches are now checked again with the
+ * real path" fix LO3 describes - it lives in calDeliveryPath's needsIndividualRetry handling, not
+ * inside assignDeliveriesToDronesFast itself.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -117,13 +102,11 @@ public class CalcDeliveryPathR3SystemTest {
         MedDispatchRec dispatch = IlpFixtures.dispatch(1, s1s2Delivery(), 1.0, false, false, null);
         CalcDeliveryPathResponse response = postCalcDeliveryPath(toJson(List.of(dispatch)));
 
-        // EXPECTED PER LO2/LO3: accepted. ACTUAL (verified separately with a standalone probe,
-        // see the class javadoc): PathService.canDroneHandleDeliveriesQuick's own estimate
-        // (ceil(1.5 * 2*k*STEP / STEP) + 1 = 3k+1 = 16 here) already exceeds maxMoves (11), so
-        // PathService.assignDeliveriesToDronesFast drops the delivery before calcCompletePathFast
-        // ever runs - dronePaths comes back empty, not containing delivery 1. This assertion is
-        // kept exactly as LO2/LO3 specify; if it fails, that is the real, significant finding
-        // (LO3's fault F1 is not actually fixed), not a mistake in this test.
+        // canDroneHandleDeliveriesQuick's own estimate (ceil(1.5 * 2*k*STEP / STEP) + 1 = 16 here)
+        // already exceeds maxMoves (11), so assignDeliveriesToDronesFast drops the delivery before
+        // calcCompletePathFast ever runs on it directly - but calDeliveryPath's
+        // needsIndividualRetry/attemptIndividualDelivery path picks it back up and re-checks it
+        // with the real pathfinder, which accepts it at exactly 11 moves (see class javadoc).
         assertTrue(allDeliveryIds(response).contains(1),
                 "Expected the trip to be accepted at maxMoves == real move count (" + S1_S2_REAL_MOVES
                         + "); got dronePaths=" + response.dronePaths());

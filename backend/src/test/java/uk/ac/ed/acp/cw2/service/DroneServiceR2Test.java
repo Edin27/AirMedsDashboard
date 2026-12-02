@@ -1,5 +1,6 @@
 package uk.ac.ed.acp.cw2.service;
 
+import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import uk.ac.ed.acp.cw2.dto.Drone;
@@ -12,6 +13,7 @@ import uk.ac.ed.acp.cw2.testsupport.IlpFixtures;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
@@ -163,6 +165,137 @@ public class DroneServiceR2Test {
         List<String> result = service.queryAvailableDrones(List.of(dispatch));
 
         assertEquals(List.of("D1"), result, "A drone with no temperature control is fine when none is required");
+    }
+
+    // R2's category table (LO2 2.1.4) lists "outside" as a Time of day choice, alongside "inside
+    // window", "exactly at start" and "exactly at end" - but only the exact-boundary case (R2-I6)
+    // was ever implemented. These two close that gap, and also close a JaCoCo branch-coverage gap
+    // on availableDroneForMedByDateTime's time-window check (both halves of the !isBefore &&
+    // !isAfter condition previously only ever evaluated true).
+
+    @Test
+    @DisplayName("R2-I12: dispatch time before the drone's availability window starts -> drone not returned")
+    void timeBeforeWindowStart_excluded() {
+        Drone drone = IlpFixtures.drone("D1", 10.0, false, false, 1000, 1.0, 2.0, 2.0);
+        DroneAtServicePoint atSp = IlpFixtures.droneAtServicePoint("D1", List.of(IlpFixtures.mondayNineToFive()));
+
+        DroneService service = newServiceWith(List.of(drone), List.of(atSp));
+        LocalDate monday = LocalDate.of(2025, 1, 6);
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null, monday, LocalTime.of(8, 0));
+
+        List<String> result = service.queryAvailableDrones(List.of(dispatch));
+
+        assertTrue(result.isEmpty(), "08:00 is before the 09:00 window start, so the drone must be excluded");
+    }
+
+    @Test
+    @DisplayName("R2-I13: dispatch time after the drone's availability window ends -> drone not returned")
+    void timeAfterWindowEnd_excluded() {
+        Drone drone = IlpFixtures.drone("D1", 10.0, false, false, 1000, 1.0, 2.0, 2.0);
+        DroneAtServicePoint atSp = IlpFixtures.droneAtServicePoint("D1", List.of(IlpFixtures.mondayNineToFive()));
+
+        DroneService service = newServiceWith(List.of(drone), List.of(atSp));
+        LocalDate monday = LocalDate.of(2025, 1, 6);
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null, monday, LocalTime.of(18, 0));
+
+        List<String> result = service.queryAvailableDrones(List.of(dispatch));
+
+        assertTrue(result.isEmpty(), "18:00 is after the 17:00 window end, so the drone must be excluded");
+    }
+
+    // The six tests below call the filter methods directly rather than through
+    // queryAvailableDrones. Each targets a defensive branch (an ID the earlier pipeline stage
+    // already filtered out, or malformed ILP data) that the full pipeline can never actually reach
+    // in these tests, because every ID that survives one stage necessarily exists for the next
+    // (same mocked IlpRepository). Closes a JaCoCo branch-coverage gap on fulfillMaxCostMoveDrones,
+    // fulfillCapacityDroneId and fulfillCoolHeatDroneId.
+
+    @Test
+    @DisplayName("R2-I14: fulfillMaxCostMoveDrones defensively skips a service point ID not in getServicePoints()")
+    void fulfillMaxCostMoveDrones_unknownServicePoint_skipped() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of(IlpFixtures.drone("D1", 10.0, false, false, 1000, 1.0, 2.0, 2.0)));
+        when(repo.getServicePoints()).thenReturn(IlpFixtures.standardServicePoints()); // only SP id 1 exists
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+        List<Pair<Integer, List<String>>> input = List.of(Pair.of(999, List.of("D1"))); // SP 999 doesn't exist
+
+        Set<String> result = service.fulfillMaxCostMoveDrones(List.of(dispatch), input);
+
+        assertTrue(result.isEmpty(), "An unknown service point ID must be skipped, not crash");
+    }
+
+    @Test
+    @DisplayName("R2-I15: fulfillMaxCostMoveDrones defensively skips a drone ID not in getAllDrones()")
+    void fulfillMaxCostMoveDrones_unknownDrone_skipped() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of(IlpFixtures.drone("D1", 10.0, false, false, 1000, 1.0, 2.0, 2.0)));
+        when(repo.getServicePoints()).thenReturn(IlpFixtures.standardServicePoints()); // SP id 1 exists
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+        List<Pair<Integer, List<String>>> input = List.of(Pair.of(1, List.of("GHOST"))); // drone doesn't exist
+
+        Set<String> result = service.fulfillMaxCostMoveDrones(List.of(dispatch), input);
+
+        assertTrue(result.isEmpty(), "An unknown drone ID must be skipped, not crash");
+    }
+
+    @Test
+    @DisplayName("R2-I16: fulfillCapacityDroneId defensively excludes a drone ID not in getAllDrones()")
+    void fulfillCapacityDroneId_unknownDrone_excluded() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of());
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+
+        Set<String> result = service.fulfillCapacityDroneId(List.of(dispatch), Set.of("GHOST"));
+
+        assertTrue(result.isEmpty(), "A drone ID with no matching details must be excluded, not crash");
+    }
+
+    @Test
+    @DisplayName("R2-I17: fulfillCapacityDroneId defensively excludes a drone that exists but has missing capability data")
+    void fulfillCapacityDroneId_missingCapability_excluded() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of(IlpFixtures.droneWithMissingCapability("D1")));
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+
+        Set<String> result = service.fulfillCapacityDroneId(List.of(dispatch), Set.of("D1"));
+
+        assertTrue(result.isEmpty(), "A drone that exists but has no capability data must be excluded, not crash");
+    }
+
+    @Test
+    @DisplayName("R2-I18: fulfillCoolHeatDroneId defensively excludes a drone with missing capability data")
+    void fulfillCoolHeatDroneId_missingCapability_excluded() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of(IlpFixtures.droneWithMissingCapability("D1")));
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+
+        Set<String> result = service.fulfillCoolHeatDroneId(List.of(dispatch), Set.of("D1"));
+
+        assertTrue(result.isEmpty(), "A drone with missing capability data must be excluded, not crash");
+    }
+
+    @Test
+    @DisplayName("R2-I19: fulfillCoolHeatDroneId defensively excludes a drone ID not in getAllDrones()")
+    void fulfillCoolHeatDroneId_unknownDrone_excluded() {
+        IlpRepository repo = mock(IlpRepository.class);
+        when(repo.getAllDrones()).thenReturn(List.of());
+        DroneService service = new DroneService(repo, geometricService);
+
+        MedDispatchRec dispatch = IlpFixtures.dispatch(1, NEARBY_DELIVERY, 1.0, false, false, null);
+
+        Set<String> result = service.fulfillCoolHeatDroneId(List.of(dispatch), Set.of("GHOST"));
+
+        assertTrue(result.isEmpty(), "An unknown drone ID must be excluded, not crash");
     }
 
     /** Every day of the week, 00:00-23:59, so date/time is never the deciding factor. */
