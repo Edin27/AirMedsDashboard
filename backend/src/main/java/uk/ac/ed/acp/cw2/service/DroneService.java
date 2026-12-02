@@ -358,6 +358,11 @@ public class DroneService {
 
     public boolean canDroneHandleMaxCost(List<MedDispatchRec> medDispatchRecs, Drone drone, ServicePoint servicePoint) {
 
+        if (drone.capability() == null) {
+            log.warn("Drone {} has no capability data, cannot evaluate cost constraints", drone.id());
+            return false;
+        }
+
         List<LngLat> deliveryLocations = medDispatchRecs.stream()
                                         .map(MedDispatchRec::delivery)
                                         .toList();
@@ -442,7 +447,7 @@ public class DroneService {
             Optional<Drone> droneOpt = droneDetailsById(droneId);
             if(droneOpt.isPresent()){
                 Drone drone = droneOpt.get();
-                if(drone.capability().capacity() >= totalCapacity){
+                if(drone.capability() != null && drone.capability().capacity() >= totalCapacity){
                     availableDroneIds.add(droneId);
                 }
             }
@@ -479,7 +484,7 @@ public class DroneService {
 
         for (String droneId : droneIds) {
             Optional<Drone> droneOpt = droneDetailsById(droneId);
-            if (droneOpt.isPresent()) {
+            if (droneOpt.isPresent() && droneOpt.get().capability() != null) {
                 Drone drone = droneOpt.get();
                 boolean droneHasCooling = drone.capability().cooling().equals(Boolean.TRUE);
                 boolean droneHasHeating = drone.capability().heating().equals(Boolean.TRUE);

@@ -301,7 +301,11 @@ public class PathService {
 
         LngLat current = start;
         Set<String> visited = new HashSet<>();
-        int maxIterations = 10000000; // Safety limit
+        // Safety limit. Any reachable destination within the service area needs at most a
+        // few thousand moves even with heavy obstacle detours, so this is still a very
+        // generous ceiling - it exists to bound how long a genuinely unreachable destination
+        // can spin for (risk K5), not to cap legitimate long paths.
+        int maxIterations = 50000;
         int iterations = 0;
 
         while(!geometricService.isCloseTo(new LngLatPairRequest(current, destination)) && iterations < maxIterations){
@@ -542,6 +546,91 @@ public class PathService {
         return new DronePath(drone.id(), deliveryDTOs);
     }
 
+    private record IndividualDeliveryOutcome(boolean handled, DronePath dronePath, double cost, int moves) {
+        static IndividualDeliveryOutcome notHandled() {
+            return new IndividualDeliveryOutcome(false, null, 0.0, 0);
+        }
+    }
+
+    // Retries a single dispatch on its own, across every compatible drone/service point,
+    // using the real path calculation. Used both for dispatches a grouped trip couldn't
+    // fit and for dispatches the fast heuristic rejected before a trip ever formed.
+    private IndividualDeliveryOutcome attemptIndividualDelivery(MedDispatchRec medDispatchRec) {
+        List<MedDispatchRec> singleDeliveryList = Collections.singletonList(medDispatchRec);
+        List<String> compatibleDrones = droneService.queryAvailableDrones(singleDeliveryList);
+
+        if (compatibleDrones.isEmpty()) {
+            log.error("No compatible drones found for delivery ID: {}", medDispatchRec.id());
+            return IndividualDeliveryOutcome.notHandled();
+        }
+
+        for (String droneId : compatibleDrones) {
+            // Find all service points that have this drone
+            List<ServicePointWithDrone> servicePointsForDrone = findServicePointsWithDrone(droneId, medDispatchRec);
+
+            if (servicePointsForDrone.isEmpty()) {
+                log.warn("No service points found for drone ID: {}", droneId);
+                continue;
+            }
+
+            // Sort service points by distance from delivery location
+            LngLat deliveryLocation = medDispatchRec.delivery();
+            servicePointsForDrone.sort((sp1, sp2) -> {
+                double dist1 = calcDistance(
+                        new LngLat(sp1.servicePoint.location().lng(), sp1.servicePoint.location().lat()),
+                        deliveryLocation
+                );
+                double dist2 = calcDistance(
+                        new LngLat(sp2.servicePoint.location().lng(), sp2.servicePoint.location().lat()),
+                        deliveryLocation
+                );
+                return Double.compare(dist1, dist2);
+            });
+
+            // Try each service point with this drone
+            for (ServicePointWithDrone spWithDrone : servicePointsForDrone) {
+                ServicePoint servicePoint = spWithDrone.servicePoint;
+
+                // Get drone details
+                Optional<Drone> droneOpt = droneService.droneDetailsById(droneId);
+                if (!droneOpt.isPresent()) {
+                    log.warn("Drone details not found for ID: {}", droneId);
+                    continue;
+                }
+                Drone drone = droneOpt.get();
+
+                log.info("Trying delivery {} with drone {} from service point {}",
+                        medDispatchRec.id(), droneId, servicePoint.id());
+
+                // Create assignment and try actual path calculation
+                DroneAssignment singleDeliveryAssignment = new DroneAssignment(
+                        drone,
+                        servicePoint,
+                        singleDeliveryList
+                );
+
+                DroneAssignment completeAssignment = calcCompletePathFast(singleDeliveryAssignment);
+
+                if (completeAssignment != null) {
+                    log.info("Successfully handled delivery {} with drone {} from service point {}",
+                            medDispatchRec.id(), droneId, servicePoint.id());
+                    return new IndividualDeliveryOutcome(
+                            true,
+                            convertToDronePath(completeAssignment),
+                            completeAssignment.getTotalCost(),
+                            (int) ceil(completeAssignment.getTotalMoves())
+                    );
+                } else {
+                    log.warn("Failed to create path for delivery {} with drone {} from service point {}",
+                            medDispatchRec.id(), droneId, servicePoint.id());
+                }
+            }
+        }
+
+        log.error("Could not find any valid path for delivery ID: {}", medDispatchRec.id());
+        return IndividualDeliveryOutcome.notHandled();
+    }
+
     public CalcDeliveryPathResponse calDeliveryPath(List<MedDispatchRec> medDispatchRecs){
         log.info("Starting calcDeliveryPath with FAST algorithm");
 
@@ -549,13 +638,29 @@ public class PathService {
 
         List<DroneAssignment> allAssignments = new ArrayList<>();
 
-        List<DroneAssignment> assignsNeedCheck = new ArrayList<>();
+        // Dispatches that need to be retried on their own with the real path calculation,
+        // either because the fast x1.5 move/cost estimate rejected them before any trip
+        // ever formed, or because a trip they were grouped into failed the real check.
+        List<MedDispatchRec> needsIndividualRetry = new ArrayList<>();
 
         for(Map.Entry<LocalDate, List<MedDispatchRec>> entry : groupByDate.entrySet()){
             LocalDate date = entry.getKey();
             List<MedDispatchRec> dailyDeliveries = entry.getValue();
             List<DroneAssignment> dailyAssignments = assignDeliveriesToDronesFast(dailyDeliveries);
             allAssignments.addAll(dailyAssignments);
+
+            Set<Integer> assignedIds = new HashSet<>();
+            for (DroneAssignment assignment : dailyAssignments) {
+                for (MedDispatchRec rec : assignment.getMedDispatchRecs()) {
+                    assignedIds.add(rec.id());
+                }
+            }
+            for (MedDispatchRec medDispatchRec : dailyDeliveries) {
+                if (!assignedIds.contains(medDispatchRec.id())) {
+                    needsIndividualRetry.add(medDispatchRec);
+                }
+            }
+
             log.info("Created drone assignments for date: {}", date);
         }
 
@@ -568,9 +673,8 @@ public class PathService {
 
             DroneAssignment completeAssignment = calcCompletePathFast(assignment);
 
-            //*** Maybe need a way to handle totalMove > maxMoves cases
             if (completeAssignment == null){
-                assignsNeedCheck.add(assignment);
+                needsIndividualRetry.addAll(assignment.getMedDispatchRecs());
                 continue;
             }
 
@@ -581,102 +685,17 @@ public class PathService {
             dronePaths.add(dronePath);
         }
 
-        // If actual path exceeds
-        if(!assignsNeedCheck.isEmpty()){
-            log.info("Handling {} failed assignments with fallback to individual deliveries", assignsNeedCheck.size());
+        if(!needsIndividualRetry.isEmpty()){
+            log.info("Retrying {} deliveries individually", needsIndividualRetry.size());
 
-            for(DroneAssignment failedAssignment : assignsNeedCheck){
-                List<MedDispatchRec> deliveries = failedAssignment.getMedDispatchRecs();
+            for(MedDispatchRec medDispatchRec : needsIndividualRetry){
+                log.info("Attempting individual delivery for dispatch ID: {}", medDispatchRec.id());
 
-                for(MedDispatchRec medDispatchRec : deliveries){
-                    log.info("Attempting individual delivery for dispatch ID: {}", medDispatchRec.id());
-
-                    // Get compatible drones for this single delivery
-                    List<MedDispatchRec> singleDeliveryList = Collections.singletonList(medDispatchRec);
-                    List<String> compatibleDrones = droneService.queryAvailableDrones(singleDeliveryList);
-
-                    if(compatibleDrones.isEmpty()){
-                        log.error("No compatible drones found for delivery ID: {}", medDispatchRec.id());
-                        continue;
-                    }
-
-                    boolean deliveryHandled = false;
-
-                    // Try each compatible drone
-                    for(String droneId : compatibleDrones){
-                        if(deliveryHandled) break;
-
-                        // Find all service points that have this drone
-                        List<ServicePointWithDrone> servicePointsForDrone = findServicePointsWithDrone(droneId, medDispatchRec);
-
-                        if(servicePointsForDrone.isEmpty()){
-                            log.warn("No service points found for drone ID: {}", droneId);
-                            continue;
-                        }
-
-                        // Sort service points by distance from delivery location
-                        LngLat deliveryLocation = medDispatchRec.delivery();
-                        servicePointsForDrone.sort((sp1, sp2) -> {
-                            double dist1 = calcDistance(
-                                    new LngLat(sp1.servicePoint.location().lng(), sp1.servicePoint.location().lat()),
-                                    deliveryLocation
-                            );
-                            double dist2 = calcDistance(
-                                    new LngLat(sp2.servicePoint.location().lng(), sp2.servicePoint.location().lat()),
-                                    deliveryLocation
-                            );
-                            return Double.compare(dist1, dist2);
-                        });
-
-                        // Try each service point with this drone
-                        for(ServicePointWithDrone spWithDrone : servicePointsForDrone){
-                            if(deliveryHandled) break;
-
-                            ServicePoint servicePoint = spWithDrone.servicePoint;
-                            DroneAtServicePoint droneAtSP = spWithDrone.droneAtServicePoint;
-
-                            // Get drone details
-                            Optional<Drone> droneOpt = droneService.droneDetailsById(droneId);
-                            if(!droneOpt.isPresent()){
-                                log.warn("Drone details not found for ID: {}", droneId);
-                                continue;
-                            }
-                            Drone drone = droneOpt.get();
-
-                            log.info("Trying delivery {} with drone {} from service point {}",
-                                    medDispatchRec.id(), droneId, servicePoint.id());
-
-                            // Create assignment and try actual path calculation
-                            DroneAssignment singleDeliveryAssignment = new DroneAssignment(
-                                    drone,
-                                    servicePoint,
-                                    singleDeliveryList
-                            );
-
-                            DroneAssignment completeAssignment = calcCompletePathFast(singleDeliveryAssignment);
-
-                            if(completeAssignment != null){
-                                // Success! Add to results
-                                totalCost += completeAssignment.getTotalCost();
-                                totalMoves += (int) ceil(completeAssignment.getTotalMoves());
-
-                                DronePath dronePath = convertToDronePath(completeAssignment);
-
-                                dronePaths.add(dronePath);
-
-                                deliveryHandled = true;
-                                log.info("Successfully handled delivery {} with drone {} from service point {}",
-                                        medDispatchRec.id(), droneId, servicePoint.id());
-                            } else {
-                                log.warn("Failed to create path for delivery {} with drone {} from service point {}",
-                                        medDispatchRec.id(), droneId, servicePoint.id());
-                            }
-                        }
-                    }
-
-                    if(!deliveryHandled){
-                        log.error("Could not find any valid path for delivery ID: {}", medDispatchRec.id());
-                    }
+                IndividualDeliveryOutcome outcome = attemptIndividualDelivery(medDispatchRec);
+                if (outcome.handled()) {
+                    totalCost += outcome.cost();
+                    totalMoves += outcome.moves();
+                    dronePaths.add(outcome.dronePath());
                 }
             }
         }
