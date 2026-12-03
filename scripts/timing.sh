@@ -35,12 +35,17 @@ PY
 
 send_request() {
   local scenario="$1" dispatchCount="$2" runIndex="$3" body="$4"
-  local start end elapsedMs httpCode
-  start=$(date +%s%3N)
-  httpCode=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE_URL/api/v1/calcDeliveryPath" \
+  local response httpCode timeTotal elapsedMs
+  # Bracketing two separate `date` (wall-clock) reads around the request can go negative if the
+  # CI runner's system clock steps backward mid-request (NTP sync, VM clock correction) - this is
+  # what produced a negative elapsedMillis in a previous run. curl's own %{time_total} is measured
+  # internally by curl with a monotonic clock, entirely within the single curl process, so it
+  # can't be affected by a system wall-clock adjustment the way two separate `date` calls can.
+  response=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' -X POST "$BASE_URL/api/v1/calcDeliveryPath" \
       -H 'Content-Type: application/json' -d "$body")
-  end=$(date +%s%3N)
-  elapsedMs=$((end - start))
+  httpCode=$(awk '{print $1}' <<< "$response")
+  timeTotal=$(awk '{print $2}' <<< "$response")
+  elapsedMs=$(awk -v t="$timeTotal" 'BEGIN { printf "%.0f", t * 1000 }')
   echo "$scenario,$dispatchCount,$runIndex,$elapsedMs,$httpCode" >> "$OUT_CSV"
   echo "[$scenario] dispatches=$dispatchCount run=$runIndex -> ${elapsedMs}ms (HTTP $httpCode)"
 }
