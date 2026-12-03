@@ -2,6 +2,8 @@ package uk.ac.ed.acp.cw2.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,19 +63,18 @@ public class CalcDeliveryPathR1SystemTest {
     }
 
     /**
-     * R1-S1 is explicitly a MANUAL visual check in LO2 ("The generated paths will be displayed
-     * alongside actual restricted areas and manually inspected... provides a visual validation of
-     * the system's behaviour from a human perspective"). This test automates everything that CAN
+     * R1-S1 is explicitly a MANUAL visual check in LO2. This test automates everything that CAN
      * be automated (the request succeeds, the output is syntactically valid GeoJSON with the
-     * expected feature count) and writes the result to target/manual-check/r1-s1.geojson for a
-     * human to actually open in geojson.io alongside the restricted-area coordinates below - it
-     * does not and cannot automate the "does this look right" judgement itself.
+     * expected feature count), then writes a combined FeatureCollection - the endpoint's own
+     * flight-path feature plus the restricted area as a second feature - to
+     * target/manual-check/r1-s1.geojson, so a human can open that one file directly in geojson.io.
+     * It does not and cannot automate the "does this look right" judgement itself.
      */
     @Test
     @DisplayName("R1-S1: calcDeliveryPathAsGeoJson produces valid GeoJSON for manual visual inspection (MANUAL CHECK - see target/manual-check/r1-s1.geojson)")
     void geoJsonOutput_isWellFormed_andSavedForManualInspection() throws Exception {
-        LngLat delivery = new LngLat(-3.1930, 55.9460);
-        RestrictedAreaRequest area = IlpFixtures.rectangle("george-square-block", 1, -3.1960, 55.9455, -3.1940, 55.9465);
+        LngLat delivery = new LngLat(-3.196473, 55.946233);
+        RestrictedAreaRequest area = IlpFixtures.rectangle("george-square-block", 1, -3.195473, 55.945733, -3.193473, 55.946733);
         Drone drone = IlpFixtures.drone("D1", 100.0, false, false, 1000, 1.0, 1.0, 1.0);
         stub(List.of(drone), List.of(IlpFixtures.droneAtServicePoint("D1", everyDayAllHours())), List.of(area));
 
@@ -93,15 +94,50 @@ public class CalcDeliveryPathR1SystemTest {
         assertEquals("Feature", root.get("features").get(0).get("type").asText());
         assertEquals("LineString", root.get("features").get(0).get("geometry").get("type").asText());
 
+        // The endpoint itself only returns the flight path (asserted above) - it was never
+        // designed to include restricted areas in its response. For the human-readable artifact,
+        // add the restricted area as a second Feature so geojson.io shows both without anyone
+        // needing to paste the area's coordinates in separately.
+        ObjectNode areaFeature = MAPPER.createObjectNode();
+        areaFeature.put("type", "Feature");
+        ObjectNode areaProps = MAPPER.createObjectNode();
+        areaProps.put("name", area.name());
+        areaProps.put("type", "restricted-area");
+        // simplestyle-spec properties geojson.io renders directly, so the zone shows up red.
+        areaProps.put("stroke", "#ff0000");
+        areaProps.put("fill", "#ff0000");
+        areaProps.put("fill-opacity", 0.3);
+        areaFeature.set("properties", areaProps);
+        ObjectNode areaGeometry = MAPPER.createObjectNode();
+        areaGeometry.put("type", "Polygon");
+        ArrayNode ring = MAPPER.createArrayNode();
+        for (LngLat v : area.vertices()) {
+            ArrayNode coord = MAPPER.createArrayNode();
+            coord.add(v.lng());
+            coord.add(v.lat());
+            ring.add(coord);
+        }
+        ArrayNode rings = MAPPER.createArrayNode();
+        rings.add(ring);
+        areaGeometry.set("coordinates", rings);
+        areaFeature.set("geometry", areaGeometry);
+
+        ArrayNode combinedFeatures = ((ArrayNode) root.get("features")).deepCopy();
+        combinedFeatures.add(areaFeature);
+        ObjectNode combined = MAPPER.createObjectNode();
+        combined.put("type", "FeatureCollection");
+        combined.set("features", combinedFeatures);
+        String combinedGeoJson = MAPPER.writerWithDefaultPrettyPrinter().writeValueAsString(combined);
+
         Path outDir = Path.of("target", "manual-check");
         Files.createDirectories(outDir);
         Path outFile = outDir.resolve("r1-s1.geojson");
-        Files.writeString(outFile, geoJson);
-        System.out.println("R1-S1 (MANUAL CHECK NEEDED): GeoJSON written to " + outFile.toAbsolutePath()
-                + " - open it in geojson.io alongside restricted area 'george-square-block' "
-                + "(corners -3.1960,55.9455 to -3.1940,55.9465) and visually confirm the path "
-                + "goes around it, not through it. This is a manual judgement step per LO2 - "
-                + "passing the assertions above does not by itself confirm the path looks correct.");
+        Files.writeString(outFile, combinedGeoJson);
+        System.out.println("R1-S1 (MANUAL CHECK NEEDED): GeoJSON (flight path + restricted area) written to "
+                + outFile.toAbsolutePath() + " - open it directly in geojson.io and visually confirm the "
+                + "path goes around the 'george-square-block' area, not through it. This is a manual "
+                + "judgement step per LO2 - passing the assertions above does not by itself confirm the "
+                + "path looks correct.");
     }
 
     /**

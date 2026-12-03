@@ -132,7 +132,7 @@ public class DroneFaultInjectionR2Test {
     }
 
     @Test
-    @DisplayName("R2-I10c: ILP service returns malformed JSON -> 200 with a defined (empty) result")
+    @DisplayName("R2-I10c: ILP service returns malformed JSON, service replies 200 with a defined empty result")
     void malformedJson_returns200WithDefinedResult() throws Exception {
         mockServer.expect(ExpectedCount.manyTimes(), requestTo(BASE_URL + "/drones-for-service-points"))
                 .andRespond(withSuccess("{ this is not valid json [[[", MediaType.APPLICATION_JSON));
