@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR1SystemTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.33 s -- in uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR1SystemTest

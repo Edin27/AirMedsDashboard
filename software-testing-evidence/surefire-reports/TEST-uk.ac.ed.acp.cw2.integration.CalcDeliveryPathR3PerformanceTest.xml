@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3PerformanceTest" time="2.52" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/test-classes:/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/classes:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.4.3/spring-boot-starter-web-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter/3.4.3/spring-boot-starter-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot/3.4.3/spring-boot-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.4.3/spring-boot-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.4.3/spring-boot-starter-logging-3.4.3.jar:/home/runner/.m2/repository/ch/qos/logback/logback-classic/1.5.16/logback-classic-1.5.16.jar:/home/runner/.m2/repository/ch/qos/logback/logback-core/1.5.16/logback-core-1.5.16.jar:/home/runner/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar:/home/runner/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar:/home/runner/.m2/repository/org/slf4j/jul-to-slf4j/2.0.16/jul-to-slf4j-2.0.16.jar:/home/runner/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/runner/.m2/repository/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.4.3/spring-boot-starter-json-3.4.3.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.2/jackson-datatype-jdk8-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.18.2/jackson-module-parameter-names-2.18.2.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.4.3/spring-boot-starter-tomcat-3.4.3.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.36/tomcat-embed-core-10.1.36.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.36/tomcat-embed-websocket-10.1.36.jar:/home/runner/.m2/repository/org/springframework/spring-web/6.2.3/spring-web-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-beans/6.2.3/spring-beans-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-webmvc/6.2.3/spring-webmvc-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-context/6.2.3/spring-context-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-expression/6.2.3/spring-expression-6.2.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.4.3/spring-boot-starter-test-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-test/3.4.3/spring-boot-test-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.4.3/spring-boot-test-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/home/runner/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/home/runner/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/home/runner/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/home/runner/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/home/runner/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/home/runner/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/.m2/repository/org/assertj/assertj-core/3.26.3/assertj-core-3.26.3.jar:/home/runner/.m2/repository/net/bytebuddy/byte-buddy/1.15.11/byte-buddy-1.15.11.jar:/home/runner/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/home/runner/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/runner/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/runner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/runner/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.11/byte-buddy-agent-1.15.11.jar:/home/runner/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/runner/.m2/repository/org/mockito/mockito-junit-jupiter/5.14.2/mockito-junit-jupiter-5.14.2.jar:/home/runner/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/home/runner/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/runner/.m2/repository/org/springframework/spring-core/6.2.3/spring-core-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-jcl/6.2.3/spring-jcl-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-test/6.2.3/spring-test-6.2.3.jar:/home/runner/.m2/repository/org/xmlunit/xmlunit-core/2.10.0/xmlunit-core-2.10.0.jar:/home/runner/.m2/repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/runner/.m2/repository/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.4.1/spring-boot-starter-actuator-3.4.1.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.4.3/spring-boot-actuator-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-actuator/3.4.3/spring-boot-actuator-3.4.3.jar:/home/runner/.m2/repository/io/micrometer/micrometer-observation/1.14.4/micrometer-observation-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-commons/1.14.4/micrometer-commons-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-jakarta9/1.14.4/micrometer-jakarta9-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-core/1.14.4/micrometer-core-1.14.4.jar:/home/runner/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/home/runner/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.4.2/spring-boot-starter-validation-3.4.2.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.36/tomcat-embed-el-10.1.36.jar:/home/runner/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.2.Final/hibernate-validator-8.0.2.Final.jar:/home/runner/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/runner/.m2/repository/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.jar:/home/runner/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.4.2/spring-boot-starter-aop-3.4.2.jar:/home/runner/.m2/repository/org/springframework/spring-aop/6.2.3/spring-aop-6.2.3.jar:/home/runner/.m2/repository/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-ui/2.8.5/springdoc-openapi-starter-webmvc-ui-2.8.5.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-api/2.8.5/springdoc-openapi-starter-webmvc-api-2.8.5.jar:/home/runner/.m2/repository/org/webjars/swagger-ui/5.18.3/swagger-ui-5.18.3.jar:/home/runner/.m2/repository/org/webjars/webjars-locator-lite/1.0.1/webjars-locator-lite-1.0.1.jar:/home/runner/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-api/2.8.5/springdoc-openapi-starter-webflux-api-2.8.5.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.8.5/springdoc-openapi-starter-common-2.8.5.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.28/swagger-core-jakarta-2.2.28.jar:/home/runner/.m2/repository/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.28/swagger-annotations-jakarta-2.2.28.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.28/swagger-models-jakarta-2.2.28.jar:/home/runner/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar:/home/runner/.m2/repository/org/springframework/spring-webflux/6.2.3/spring-webflux-6.2.3.jar:/home/runner/.m2/repository/io/projectreactor/reactor-core/3.7.3/reactor-core-3.7.3.jar:/home/runner/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="catalina.useNaming" value="false"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="org.jboss.logging.provider" value="slf4j"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="APPLICATION_NAME" value="IlpTutorial_1"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/temurin-21-jdk-amd64/lib"/>
+    <property name="sun.java.command" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/surefire/surefirebooter-20261203012419209_3.jar /home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/surefire 2026-12-03T01-24-19_051-jvmRun1 surefire-20261203012419209_1tmp surefire_0-20261203012419209_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/test-classes:/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/classes:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.4.3/spring-boot-starter-web-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter/3.4.3/spring-boot-starter-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot/3.4.3/spring-boot-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.4.3/spring-boot-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.4.3/spring-boot-starter-logging-3.4.3.jar:/home/runner/.m2/repository/ch/qos/logback/logback-classic/1.5.16/logback-classic-1.5.16.jar:/home/runner/.m2/repository/ch/qos/logback/logback-core/1.5.16/logback-core-1.5.16.jar:/home/runner/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar:/home/runner/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar:/home/runner/.m2/repository/org/slf4j/jul-to-slf4j/2.0.16/jul-to-slf4j-2.0.16.jar:/home/runner/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/runner/.m2/repository/org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.4.3/spring-boot-starter-json-3.4.3.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.18.2/jackson-databind-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.18.2/jackson-annotations-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.18.2/jackson-core-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.2/jackson-datatype-jdk8-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.2/jackson-datatype-jsr310-2.18.2.jar:/home/runner/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.18.2/jackson-module-parameter-names-2.18.2.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.4.3/spring-boot-starter-tomcat-3.4.3.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.36/tomcat-embed-core-10.1.36.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.36/tomcat-embed-websocket-10.1.36.jar:/home/runner/.m2/repository/org/springframework/spring-web/6.2.3/spring-web-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-beans/6.2.3/spring-beans-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-webmvc/6.2.3/spring-webmvc-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-context/6.2.3/spring-context-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-expression/6.2.3/spring-expression-6.2.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.4.3/spring-boot-starter-test-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-test/3.4.3/spring-boot-test-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.4.3/spring-boot-test-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/home/runner/.m2/repository/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar:/home/runner/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar:/home/runner/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar:/home/runner/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/home/runner/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/home/runner/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/home/runner/.m2/repository/org/assertj/assertj-core/3.26.3/assertj-core-3.26.3.jar:/home/runner/.m2/repository/net/bytebuddy/byte-buddy/1.15.11/byte-buddy-1.15.11.jar:/home/runner/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/home/runner/.m2/repository/org/hamcrest/hamcrest/2.2/hamcrest-2.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/runner/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/runner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/runner/.m2/repository/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar:/home/runner/.m2/repository/net/bytebuddy/byte-buddy-agent/1.15.11/byte-buddy-agent-1.15.11.jar:/home/runner/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/home/runner/.m2/repository/org/mockito/mockito-junit-jupiter/5.14.2/mockito-junit-jupiter-5.14.2.jar:/home/runner/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/home/runner/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/home/runner/.m2/repository/org/springframework/spring-core/6.2.3/spring-core-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-jcl/6.2.3/spring-jcl-6.2.3.jar:/home/runner/.m2/repository/org/springframework/spring-test/6.2.3/spring-test-6.2.3.jar:/home/runner/.m2/repository/org/xmlunit/xmlunit-core/2.10.0/xmlunit-core-2.10.0.jar:/home/runner/.m2/repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar:/home/runner/.m2/repository/org/projectlombok/lombok/1.18.36/lombok-1.18.36.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.4.1/spring-boot-starter-actuator-3.4.1.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.4.3/spring-boot-actuator-autoconfigure-3.4.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-actuator/3.4.3/spring-boot-actuator-3.4.3.jar:/home/runner/.m2/repository/io/micrometer/micrometer-observation/1.14.4/micrometer-observation-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-commons/1.14.4/micrometer-commons-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-jakarta9/1.14.4/micrometer-jakarta9-1.14.4.jar:/home/runner/.m2/repository/io/micrometer/micrometer-core/1.14.4/micrometer-core-1.14.4.jar:/home/runner/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/home/runner/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-validation/3.4.2/spring-boot-starter-validation-3.4.2.jar:/home/runner/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.36/tomcat-embed-el-10.1.36.jar:/home/runner/.m2/repository/org/hibernate/validator/hibernate-validator/8.0.2.Final/hibernate-validator-8.0.2.Final.jar:/home/runner/.m2/repository/jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar:/home/runner/.m2/repository/org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.jar:/home/runner/.m2/repository/com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar:/home/runner/.m2/repository/org/springframework/boot/spring-boot-starter-aop/3.4.2/spring-boot-starter-aop-3.4.2.jar:/home/runner/.m2/repository/org/springframework/spring-aop/6.2.3/spring-aop-6.2.3.jar:/home/runner/.m2/repository/org/aspectj/aspectjweaver/1.9.22.1/aspectjweaver-1.9.22.1.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-ui/2.8.5/springdoc-openapi-starter-webmvc-ui-2.8.5.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webmvc-api/2.8.5/springdoc-openapi-starter-webmvc-api-2.8.5.jar:/home/runner/.m2/repository/org/webjars/swagger-ui/5.18.3/swagger-ui-5.18.3.jar:/home/runner/.m2/repository/org/webjars/webjars-locator-lite/1.0.1/webjars-locator-lite-1.0.1.jar:/home/runner/.m2/repository/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-webflux-api/2.8.5/springdoc-openapi-starter-webflux-api-2.8.5.jar:/home/runner/.m2/repository/org/springdoc/springdoc-openapi-starter-common/2.8.5/springdoc-openapi-starter-common-2.8.5.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-core-jakarta/2.2.28/swagger-core-jakarta-2.2.28.jar:/home/runner/.m2/repository/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-annotations-jakarta/2.2.28/swagger-annotations-jakarta-2.2.28.jar:/home/runner/.m2/repository/io/swagger/core/v3/swagger-models-jakarta/2.2.28/swagger-models-jakarta-2.2.28.jar:/home/runner/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.2/jackson-dataformat-yaml-2.18.2.jar:/home/runner/.m2/repository/org/springframework/spring-webflux/6.2.3/spring-webflux-6.2.3.jar:/home/runner/.m2/repository/io/projectreactor/reactor-core/3.7.3/reactor-core-3.7.3.jar:/home/runner/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/runner"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/temurin-21-jdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend/target/surefire/surefirebooter-20261203012419209_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-LTS"/>
+    <property name="user.name" value="runner"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-1020-azure"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-21.0.13.1+2"/>
+    <property name="localRepository" value="/home/runner/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="catalina.home" value="/tmp/tomcat.0.673860522224900704"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/home/runner/work/AirMedsDashboard/AirMedsDashboard/backend"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="groups" value="!contract"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="2538"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="catalina.base" value="/tmp/tomcat.0.673860522224900704"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="21.0.13.1+2-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[IlpTutorial_1] "/>
+  </properties>
+  <testcase name="performanceTiming_recordedAndWithinLimit" classname="uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3PerformanceTest" time="0.777">
+    <system-out><![CDATA[2026-12-03T01:24:32.791Z  INFO 2538 --- [IlpTutorial_1] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3PerformanceTest]: CalcDeliveryPathR3PerformanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T01:24:32.801Z  INFO 2538 --- [IlpTutorial_1] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration uk.ac.ed.acp.cw2.Application for test class uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3PerformanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.3)
+
+2026-12-03T01:24:32.841Z  INFO 2538 --- [IlpTutorial_1] [           main] .a.c.i.CalcDeliveryPathR3PerformanceTest : Starting CalcDeliveryPathR3PerformanceTest using Java 21.0.13.1 with PID 2538 (started by runner in /home/runner/work/AirMedsDashboard/AirMedsDashboard/backend)
+2026-12-03T01:24:32.841Z DEBUG 2538 --- [IlpTutorial_1] [           main] .a.c.i.CalcDeliveryPathR3PerformanceTest : Running with Spring Boot v3.4.3, Spring v6.2.3
+2026-12-03T01:24:32.841Z  INFO 2538 --- [IlpTutorial_1] [           main] .a.c.i.CalcDeliveryPathR3PerformanceTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T01:24:33.341Z  INFO 2538 --- [IlpTutorial_1] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-03T01:24:33.358Z  INFO 2538 --- [IlpTutorial_1] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T01:24:33.358Z  INFO 2538 --- [IlpTutorial_1] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.36]
+2026-12-03T01:24:33.410Z  INFO 2538 --- [IlpTutorial_1] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-03T01:24:33.410Z  INFO 2538 --- [IlpTutorial_1] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 568 ms
+2026-12-03T01:24:33.876Z  INFO 2538 --- [IlpTutorial_1] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-03T01:24:34.515Z  INFO 2538 --- [IlpTutorial_1] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 45313 (http) with context path '/'
+2026-12-03T01:24:34.524Z  INFO 2538 --- [IlpTutorial_1] [           main] .a.c.i.CalcDeliveryPathR3PerformanceTest : Started CalcDeliveryPathR3PerformanceTest in 1.72 seconds (process running for 15.213)
+2026-12-03T01:24:34.756Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T01:24:34.756Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T01:24:34.758Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-03T01:24:34.849Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:34.850Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:34.851Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.851Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.852Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1]
+2026-12-03T01:24:34.852Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:34.852Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Retrying 1 deliveries individually
+2026-12-03T01:24:34.852Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:34.852Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:34.853Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.853Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.853Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.854Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.854Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:34.854Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:34.854Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=1, totalElapsedMs=4, ilpWaitMs=0
+2026-12-03T01:24:34.854Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:34.922Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:34.922Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.923Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1]
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Retrying 1 deliveries individually
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:34.923Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:34.924Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.924Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.924Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.924Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.925Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:34.925Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:34.925Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=1, totalElapsedMs=2, ilpWaitMs=0
+2026-12-03T01:24:34.925Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:34.940Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:34.941Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.942Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1]
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : Retrying 1 deliveries individually
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:34.942Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:34.943Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.943Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.943Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.943Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.943Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:34.943Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:34.944Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=1, totalElapsedMs=2, ilpWaitMs=0
+2026-12-03T01:24:34.944Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-3] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:34.961Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:34.962Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:34.962Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:34.963Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:34.968Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Assigned 1 deliveries to drone D1 at service point 1. Remaining: 0
+2026-12-03T01:24:34.968Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:34.968Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:34.979Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 212 iterations
+2026-12-03T01:24:34.987Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 212 iterations
+2026-12-03T01:24:34.988Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=1, totalElapsedMs=26, ilpWaitMs=0
+2026-12-03T01:24:34.988Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-4] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 427.0, Total moves: 425
+2026-12-03T01:24:35.022Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.023Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.023Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.023Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.024Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1]
+2026-12-03T01:24:35.024Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.024Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : Retrying 1 deliveries individually
+2026-12-03T01:24:35.024Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.024Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.024Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.028Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.028Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.028Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.028Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.028Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.028Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=1, totalElapsedMs=5, ilpWaitMs=0
+2026-12-03T01:24:35.028Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-5] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:35.046Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.046Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.047Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.047Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.047Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Assigned 2 deliveries to drone D1 at service point 1. Remaining: 3
+2026-12-03T01:24:35.048Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.048Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.048Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 7, 12]
+2026-12-03T01:24:35.048Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.048Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.050Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 36 iterations
+2026-12-03T01:24:35.053Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 75 iterations
+2026-12-03T01:24:35.056Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 95 iterations
+2026-12-03T01:24:35.056Z  WARN 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Cost per delivery 105.0 exceeds max cost 75.88379292435799 for delivery 17
+2026-12-03T01:24:35.056Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Retrying 5 deliveries individually
+2026-12-03T01:24:35.056Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.056Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.057Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.057Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.057Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.058Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.058Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.058Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.058Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.058Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.058Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 12
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.059Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.059Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.060Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 12
+2026-12-03T01:24:35.060Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 17
+2026-12-03T01:24:35.060Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.060Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.060Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 17
+2026-12-03T01:24:35.060Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 4
+2026-12-03T01:24:35.060Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.061Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.061Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.061Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.061Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.062Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.062Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.062Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Trying delivery 4 with drone D1 from service point 1
+2026-12-03T01:24:35.066Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 96 iterations
+2026-12-03T01:24:35.070Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 96 iterations
+2026-12-03T01:24:35.070Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : Successfully handled delivery 4 with drone D1 from service point 1
+2026-12-03T01:24:35.070Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=5, totalElapsedMs=24, ilpWaitMs=0
+2026-12-03T01:24:35.070Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-6] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 195.0, Total moves: 193
+2026-12-03T01:24:35.089Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.090Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.090Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Assigned 2 deliveries to drone D1 at service point 1. Remaining: 3
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.091Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 5, 7]
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.091Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.094Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 65 iterations
+2026-12-03T01:24:35.096Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 82 iterations
+2026-12-03T01:24:35.101Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 147 iterations
+2026-12-03T01:24:35.102Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Retrying 3 deliveries individually
+2026-12-03T01:24:35.102Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.102Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.104Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.105Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.105Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.105Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.105Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.105Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.105Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 5
+2026-12-03T01:24:35.105Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.106Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.106Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 5
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.106Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.108Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.108Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.108Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=5, totalElapsedMs=18, ilpWaitMs=0
+2026-12-03T01:24:35.108Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-7] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 298.0, Total moves: 296
+2026-12-03T01:24:35.127Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.129Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.129Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.129Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.130Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Assigned 1 deliveries to drone D1 at service point 1. Remaining: 4
+2026-12-03T01:24:35.130Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.130Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.130Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 3, 4, 8]
+2026-12-03T01:24:35.131Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.131Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.137Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 206 iterations
+2026-12-03T01:24:35.144Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 206 iterations
+2026-12-03T01:24:35.144Z  WARN 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Cost per delivery 415.0 exceeds max cost 407.6562515828072 for delivery 6
+2026-12-03T01:24:35.144Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Retrying 5 deliveries individually
+2026-12-03T01:24:35.145Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.145Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.146Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.146Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.149Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.149Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.149Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.149Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.149Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 3
+2026-12-03T01:24:35.149Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.150Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.150Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 3
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 4
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.150Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.151Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.151Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.151Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.151Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.151Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 4
+2026-12-03T01:24:35.151Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 8
+2026-12-03T01:24:35.151Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.151Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.151Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 8
+2026-12-03T01:24:35.153Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 6
+2026-12-03T01:24:35.153Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.153Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.153Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 6
+2026-12-03T01:24:35.153Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=5, totalElapsedMs=25, ilpWaitMs=0
+2026-12-03T01:24:35.153Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-8] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:35.170Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.170Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.171Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.171Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.171Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Assigned 1 deliveries to drone D1 at service point 1. Remaining: 4
+2026-12-03T01:24:35.171Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.172Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.172Z ERROR 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [4, 5, 7, 9]
+2026-12-03T01:24:35.172Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.172Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.179Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 212 iterations
+2026-12-03T01:24:35.185Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 212 iterations
+2026-12-03T01:24:35.185Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Retrying 4 deliveries individually
+2026-12-03T01:24:35.185Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 4
+2026-12-03T01:24:35.185Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.186Z DEBUG 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.186Z ERROR 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 4
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 5
+2026-12-03T01:24:35.186Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.187Z DEBUG 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.187Z ERROR 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 5
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.187Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.188Z DEBUG 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.188Z ERROR 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 9
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.188Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.189Z DEBUG 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.189Z ERROR 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 9
+2026-12-03T01:24:35.189Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=5, totalElapsedMs=18, ilpWaitMs=0
+2026-12-03T01:24:35.189Z  INFO 2538 --- [IlpTutorial_1] [-auto-1-exec-10] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 427.0, Total moves: 425
+2026-12-03T01:24:35.208Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.210Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.210Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.211Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 6, 7, 8, 9]
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Retrying 5 deliveries individually
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.211Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.212Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.212Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 6
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.212Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.213Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=false, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.213Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 6
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.213Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.214Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.214Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.214Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.215Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.215Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.215Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 8
+2026-12-03T01:24:35.215Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.215Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.216Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.216Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.216Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.216Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.216Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 8
+2026-12-03T01:24:35.216Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 9
+2026-12-03T01:24:35.216Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.217Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.217Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 9
+2026-12-03T01:24:35.217Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=5, totalElapsedMs=8, ilpWaitMs=0
+2026-12-03T01:24:35.217Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-9] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 0.0, Total moves: 0
+2026-12-03T01:24:35.235Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.235Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.236Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.236Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.236Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Assigned 3 deliveries to drone D1 at service point 1. Remaining: 5
+2026-12-03T01:24:35.237Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.237Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.237Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 7, 12, 21, 26]
+2026-12-03T01:24:35.237Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.237Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.238Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 26 iterations
+2026-12-03T01:24:35.240Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 46 iterations
+2026-12-03T01:24:35.241Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 74 iterations
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 95 iterations
+2026-12-03T01:24:35.243Z  WARN 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Cost per delivery 82.0 exceeds max cost 75.88379292435799 for delivery 17
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Retrying 8 deliveries individually
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.243Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.244Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.244Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.244Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.244Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.245Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.245Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 12
+2026-12-03T01:24:35.245Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.245Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.245Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.245Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.246Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.246Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 12
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 21
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.246Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.246Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 21
+2026-12-03T01:24:35.246Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 26
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.247Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.247Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 26
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 18
+2026-12-03T01:24:35.247Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.248Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Trying delivery 18 with drone D1 from service point 1
+2026-12-03T01:24:35.249Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 26 iterations
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 26 iterations
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Successfully handled delivery 18 with drone D1 from service point 1
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 17
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.250Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.250Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 17
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 4
+2026-12-03T01:24:35.250Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.251Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.251Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.251Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.251Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.252Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.252Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.252Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Trying delivery 4 with drone D1 from service point 1
+2026-12-03T01:24:35.254Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 96 iterations
+2026-12-03T01:24:35.256Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 96 iterations
+2026-12-03T01:24:35.256Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : Successfully handled delivery 4 with drone D1 from service point 1
+2026-12-03T01:24:35.256Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=8, totalElapsedMs=21, ilpWaitMs=0
+2026-12-03T01:24:35.256Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-1] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 250.0, Total moves: 246
+R3-S8 extra (unjudged): 8 dispatches -> 39 ms, status=200 OK
+2026-12-03T01:24:35.277Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] u.a.e.a.cw2.controller.DroneController   : calcDeliveryPath endpoint called
+2026-12-03T01:24:35.277Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Starting calcDeliveryPath with FAST algorithm
+2026-12-03T01:24:35.277Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.278Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.278Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Assigned 4 deliveries to drone D1 at service point 1. Remaining: 8
+2026-12-03T01:24:35.278Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.278Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.279Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Cannot assign remaining deliveries with ids: [1, 7, 12, 21, 26, 30, 35, 43]
+2026-12-03T01:24:35.279Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Created drone assignments for date: null
+2026-12-03T01:24:35.279Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Calculating path for drone D1
+2026-12-03T01:24:35.279Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 26 iterations
+2026-12-03T01:24:35.280Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 11 iterations
+2026-12-03T01:24:35.281Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 37 iterations
+2026-12-03T01:24:35.282Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 74 iterations
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Pathfinding search ended after 95 iterations
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Retrying 8 deliveries individually
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 1
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.284Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.285Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.285Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 1
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 7
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.285Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.285Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 7
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 12
+2026-12-03T01:24:35.285Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.286Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.286Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 12
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 21
+2026-12-03T01:24:35.286Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.287Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.287Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 21
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 26
+2026-12-03T01:24:35.287Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.288Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=true; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.288Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 26
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 30
+2026-12-03T01:24:35.288Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.288Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.288Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 30
+2026-12-03T01:24:35.289Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 35
+2026-12-03T01:24:35.289Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.289Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: estimated cost per delivery exceeds maxCost
+2026-12-03T01:24:35.289Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 35
+2026-12-03T01:24:35.289Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : Attempting individual delivery for dispatch ID: 43
+2026-12-03T01:24:35.289Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving available Drones
+2026-12-03T01:24:35.289Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.290Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.290Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Retrieving drone details with id = D1
+2026-12-03T01:24:35.290Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Found drone details with id = D1
+2026-12-03T01:24:35.290Z DEBUG 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.DroneService    : Drone D1 rejected: cooling/heating mismatch (requires cooling=true, heating=false; drone has cooling=false, heating=false)
+2026-12-03T01:24:35.290Z ERROR 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : No compatible drones found for delivery ID: 43
+2026-12-03T01:24:35.290Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath timing: dispatches=12, totalElapsedMs=12, ilpWaitMs=0
+2026-12-03T01:24:35.290Z  INFO 2538 --- [IlpTutorial_1] [o-auto-1-exec-2] uk.ac.ed.acp.cw2.service.PathService     : calcDeliveryPath completed - Total cost: 249.0, Total moves: 247
+R3-S8 extra (unjudged): 12 dispatches -> 30 ms, status=200 OK
+R3-S8: dispatchCount=1 avgMs=96.4 p95Ms=360 allMs=[19, 20, 23, 60, 360]
+R3-S8: dispatchCount=5 avgMs=37.4 p95Ms=44 allMs=[26, 37, 37, 43, 44]
+]]></system-out>
+  </testcase>
+</testsuite>

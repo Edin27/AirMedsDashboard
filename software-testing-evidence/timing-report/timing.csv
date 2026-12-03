@@ -1,0 +1,16 @@
+scenario,dispatchCount,runIndex,elapsedMillis,httpStatus
+R3-S8,1,1,313,200
+R3-S8,1,2,56,200
+R3-S8,1,3,35,200
+R3-S8,1,4,34,200
+R3-S8,1,5,48,200
+R3-S8,5,1,49,200
+R3-S8,5,2,43,200
+R3-S8,5,3,72,200
+R3-S8,5,4,31,200
+R3-S8,5,5,29,200
+"Average, 5 Dispatches",,,44.8,
+"95th Percentile, 5 Dispatches",,,67.4,
+R3-S9,1,1,40,200
+R3-S10,1,1,2272,200
+Slowest R3-S9/S10 run,,,2272,
