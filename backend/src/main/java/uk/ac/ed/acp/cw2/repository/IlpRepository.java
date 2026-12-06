@@ -126,6 +126,7 @@ public class IlpRepository {
             RestrictedAreaRequest[] restrictedAreas = restTemplate.getForObject(url, RestrictedAreaRequest[].class);
 
             if (restrictedAreas == null) {
+                failureCount.incrementAndGet();
                 log.warn("No restricted area found");
                 return List.of();
             }

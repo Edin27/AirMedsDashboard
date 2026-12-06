@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
 /**
- * R3-U1..U3 from LO2 section 2.1.5: loop-boundary testing of findGreedyPath, checking FR14
+ * R3-U1 to U3 from LO2 section 2.1.5: loop-boundary testing of findGreedyPath, checking FR14
  * (the search must always finish, returning a route or an empty result, never hanging).
  */
 public class PathServiceR3UnitTest {

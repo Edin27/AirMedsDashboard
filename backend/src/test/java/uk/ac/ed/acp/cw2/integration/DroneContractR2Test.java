@@ -20,12 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
- * R2-I11 from LO2 section 2.1.4: an early contract check against the ILP service (whatever
- * ILP_ENDPOINT resolves to - the env var if set, otherwise the local mock-ilp-service that stands
- * in for the university's ILP-REST-Service now that it has been shut down permanently). Checks
- * that the data maps onto this project's DTOs with every required field populated. Tagged
- * "contract" and excluded from the normal offline build via pom.xml's surefire <excludedGroups> -
- * run explicitly with: mvnw.cmd test -Dgroups=contract -Dtest=DroneContractR2Test
+ * R2-I11 from LO2 section 2.1.4: an early contract check against the ILP service
  *
  * Requires mock-ilp-service/server.py to be running on localhost:9090 first (python server.py),
  * unless ILP_ENDPOINT is set to point at a real instance instead.
@@ -40,8 +35,7 @@ public class DroneContractR2Test {
         @Bean
         @Primary
         public String mockIlpEndpoint() {
-            // No trailing slash: IlpRepository appends "/drones" etc, and the mock server
-            // matches paths exactly, so a trailing slash here would 404 on a doubled "//".
+
             return System.getenv().getOrDefault("ILP_ENDPOINT", "http://localhost:9090");
         }
     }

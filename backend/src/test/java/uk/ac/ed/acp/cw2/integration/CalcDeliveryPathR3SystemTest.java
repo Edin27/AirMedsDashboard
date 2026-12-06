@@ -28,20 +28,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * R3-S1..S10 from LO2 section 2.1.5, exercised through the real /api/v1/calcDeliveryPath
+ * R3-S1 to S10 from LO2 section 2.1.5, exercised through the real /api/v1/calcDeliveryPath
  * endpoint with a stubbed IlpRepository.
- *
- * Confirmed by actually running this class (all 9 tests pass): LO3's fault F1 fix is real.
- * PathService.canDroneHandleDeliveriesQuick's x1.5 straight-line pre-filter still rejects a
- * delivery whose real move count exactly equals maxMoves (its estimate is always a strict
- * overestimate), so assignDeliveriesToDronesFast forms no assignment for it and
- * findBestAssignmentFast returns null - logged as "Cannot assign remaining deliveries". But
- * calDeliveryPath does not stop there: any dispatch not covered by an assignment is added to
- * needsIndividualRetry and re-run through attemptIndividualDelivery, which calls the REAL
- * pathfinder via calcCompletePathFast (not the x1.5 estimate) and accepts it whenever the real
- * move count is within maxMoves. That is the "rejected dispatches are now checked again with the
- * real path" fix LO3 describes - it lives in calDeliveryPath's needsIndividualRetry handling, not
- * inside assignDeliveriesToDronesFast itself.
+ * when a delivery's rough distance estimate makes it look like it won't fit the drone's move limit, the fast grouping
+ * step drops it, but calDeliveryPath then gives it a second chance by actually calculating its real route, and accepts
+ * it after all if the real route does fit
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -104,7 +95,7 @@ public class CalcDeliveryPathR3SystemTest {
 
         // canDroneHandleDeliveriesQuick's own estimate (ceil(1.5 * 2*k*STEP / STEP) + 1 = 16 here)
         // already exceeds maxMoves (11), so assignDeliveriesToDronesFast drops the delivery before
-        // calcCompletePathFast ever runs on it directly - but calDeliveryPath's
+        // calcCompletePathFast ever runs on it directly. But calDeliveryPath's
         // needsIndividualRetry/attemptIndividualDelivery path picks it back up and re-checks it
         // with the real pathfinder, which accepts it at exactly 11 moves (see class javadoc).
         assertTrue(allDeliveryIds(response).contains(1),
@@ -121,10 +112,7 @@ public class CalcDeliveryPathR3SystemTest {
         MedDispatchRec dispatch = IlpFixtures.dispatch(1, s1s2Delivery(), 1.0, false, false, null);
         CalcDeliveryPathResponse response = postCalcDeliveryPath(toJson(List.of(dispatch)));
 
-        // LO2 only asserts the trip is rejected and a single-delivery retry is attempted - not that
-        // the retry succeeds (and per the S1 finding above, with only one delivery the retry is the
-        // exact same scenario, so it cannot succeed either). This checks the one thing LO2 actually
-        // asserts here without assuming success.
+        // LO2 only asserts the trip is rejected and a single-delivery retry is attempted, not that the retry succeeds
         assertFalse(allDeliveryIds(response).contains(1),
                 "Expected the trip to be rejected at maxMoves one below the real move count; got dronePaths="
                         + response.dronePaths());
@@ -168,8 +156,7 @@ public class CalcDeliveryPathR3SystemTest {
 
         assertFalse(allDeliveryIds(response).contains(1),
                 "A single ungroupable over-budget delivery has no smaller trip to retry via the fallback "
-                        + "(queryAvailableDrones' cost pre-check uses the same estimate and also rejects it) - "
-                        + "it should simply be absent from dronePaths, got dronePaths=" + response.dronePaths());
+                        + ",got dronePaths=" + response.dronePaths());
     }
 
     @Test
@@ -201,8 +188,10 @@ public class CalcDeliveryPathR3SystemTest {
         MedDispatchRec dispatch = IlpFixtures.dispatch(1, delivery, 1.0, false, false, null);
         CalcDeliveryPathResponse response = postCalcDeliveryPath(toJson(List.of(dispatch)));
 
+        // Pass the service point location so PlanChecker also verifies the flight model LO3
+        // describes (leaves the service point, flies to the delivery, hovers once, flies back).
         PlanChecker.PlanCheckResult result = PlanChecker.check(
-                response, Map.of("D1", drone), Map.of(1, dispatch));
+                response, Map.of("D1", drone), Map.of(1, dispatch), IlpFixtures.SERVICE_POINT_LOCATION);
 
         assertTrue(result.valid(), () -> "Plan checker violations: " + result.violations());
     }
@@ -253,13 +242,7 @@ public class CalcDeliveryPathR3SystemTest {
     @Test
     @DisplayName("R3-S10: delivery fully enclosed by a restricted area (genuinely unreachable) -> finishes without hanging")
     void fullyEnclosedDelivery_finishesWithoutHanging() throws Exception {
-        // Deliberately a SMALL fully-enclosing wall (not a huge one): findGreedyPath's stuck-handling
-        // falls back to wandering + clearing its visited set once stuck, which for a large enclosure
-        // can mean an extremely long, CPU-bound, non-interruptible search before it ever reaches the
-        // iteration cap. assertTimeoutPreemptively only abandons the result - it cannot actually stop
-        // a tight non-blocking loop, so a true multi-minute run here would leave a live thread behind
-        // and could stall the whole Maven process from exiting. A small enclosure still genuinely
-        // tests "destination unreachable" (FR14/K5) while keeping the wander bounded and fast.
+
         LngLat enclosedDelivery = new LngLat(-3.1850, 55.9500);
         RestrictedAreaRequest enclosingWall = IlpFixtures.rectangle("enclosing", 301, -3.1853, 55.9497, -3.1847, 55.9503);
         Drone drone = IlpFixtures.drone("D1", 100.0, false, false, 1000, 1.0, 1.0, 1.0);

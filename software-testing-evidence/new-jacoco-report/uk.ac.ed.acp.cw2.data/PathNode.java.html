@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PathNode.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">backend</a> &gt; <a href="index.source.html" class="el_package">uk.ac.ed.acp.cw2.data</a> &gt; <span class="el_source">PathNode.java</span></div><h1>PathNode.java</h1><pre class="source lang-java linenums">package uk.ac.ed.acp.cw2.data;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import uk.ac.ed.acp.cw2.model.LngLat;
+
+import java.util.Objects;
+
+@Data
+@AllArgsConstructor
+public class PathNode implements Comparable&lt;PathNode&gt;{ // Comparable interface allow objects of a class to be compared to each other
+    private LngLat position;
+    private PathNode parent;
+    // Cost from start to this node
+    private double gCost;
+    // Straight-line cost from this node to destination
+    private double hCost;
+
+    public double getFCost(){
+<span class="nc" id="L20">        return gCost + hCost;</span>
+    }
+
+    @Override // Replace inherited behavior
+    public int compareTo(PathNode other){
+        // 0: if a == b; -ve: if a &lt; b; +ve: if a &gt; b
+<span class="nc" id="L26">        return Double.compare(this.getFCost(), other.getFCost());</span>
+    }
+
+    @Override
+    public boolean equals(Object obj){
+<span class="nc bnc" id="L31" title="All 2 branches missed.">        if (this == obj) return true;</span>
+<span class="nc bnc" id="L32" title="All 4 branches missed.">        if (obj == null || getClass() != obj.getClass()) return false;</span>
+<span class="nc" id="L33">        PathNode pathNode = (PathNode) obj;</span>
+<span class="nc" id="L34">        return Objects.equals(position, pathNode.position);</span>
+    }
+
+    @Override
+    public int hashCode(){
+        // Get a numeric representation of the contents of an object
+<span class="nc" id="L40">        return Objects.hash(position);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

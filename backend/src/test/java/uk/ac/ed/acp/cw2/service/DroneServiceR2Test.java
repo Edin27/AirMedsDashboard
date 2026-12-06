@@ -20,15 +20,16 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 /**
- * R2-I1..I8 from LO2 section 2.1.4: category-partition tests of DroneService.queryAvailableDrones
+ * R2-I1 to I8 from LO2 section 2.1.4: category-partition tests of DroneService.queryAvailableDrones
  * against a mocked IlpRepository (integration between DroneService's own filtering steps, no
- * Spring context needed). Categories: temperature need, drone temperature ability, total capacity
+ * Spring context needed).
+ *
+ * Categories: temperature need, drone temperature ability, total capacity
  * vs drone capacity, day of week, time of day, number of dispatches (AND rule).
  *
  * The service point location is deliberately close to the delivery points and every fixture drone
  * has a generous maxMoves/no maxCost on the dispatch, so the move/cost estimate step inside
- * queryAvailableDrones (fulfillMaxCostMoveDrones) never becomes the deciding factor - only the
- * category under test should decide inclusion/exclusion.
+ * queryAvailableDrones (fulfillMaxCostMoveDrones) never becomes the deciding factor.
  */
 public class DroneServiceR2Test {
 
@@ -205,9 +206,7 @@ public class DroneServiceR2Test {
 
     // The six tests below call the filter methods directly rather than through
     // queryAvailableDrones. Each targets a defensive branch (an ID the earlier pipeline stage
-    // already filtered out, or malformed ILP data) that the full pipeline can never actually reach
-    // in these tests, because every ID that survives one stage necessarily exists for the next
-    // (same mocked IlpRepository). Closes a JaCoCo branch-coverage gap on fulfillMaxCostMoveDrones,
+    // already filtered out, or malformed ILP data). Closes a JaCoCo branch-coverage gap on fulfillMaxCostMoveDrones,
     // fulfillCapacityDroneId and fulfillCoolHeatDroneId.
 
     @Test

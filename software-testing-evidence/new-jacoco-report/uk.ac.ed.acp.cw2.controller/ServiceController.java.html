@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ServiceController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">backend</a> &gt; <a href="index.source.html" class="el_package">uk.ac.ed.acp.cw2.controller</a> &gt; <span class="el_source">ServiceController.java</span></div><h1>ServiceController.java</h1><pre class="source lang-java linenums">package uk.ac.ed.acp.cw2.controller;
+
+import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import uk.ac.ed.acp.cw2.dto.LngLatPairRequest;
+import uk.ac.ed.acp.cw2.dto.IsInRegionRequest;
+import uk.ac.ed.acp.cw2.dto.NextPositionRequest;
+import uk.ac.ed.acp.cw2.model.LngLat;
+import uk.ac.ed.acp.cw2.service.GeometricService;
+
+import java.net.URL;
+
+/**
+ * Controller class that handles various HTTP endpoints for the application.
+ * Provides functionality for serving the index page, retrieving a static UUID,
+ * and managing key-value pairs through POST requests.
+ */
+@RestController()
+@RequestMapping(&quot;/api/v1&quot;)
+public class ServiceController {
+
+<span class="fc" id="L26">    private static final Logger logger = LoggerFactory.getLogger(ServiceController.class);</span>
+    private final GeometricService geometricService;
+
+<span class="fc" id="L29">    public ServiceController(GeometricService geometricService) {</span>
+<span class="fc" id="L30">        this.geometricService = geometricService;</span>
+<span class="fc" id="L31">    }</span>
+
+
+    @Value(&quot;${ilp.service.url}&quot;)
+    public URL serviceUrl;
+
+
+    @GetMapping(&quot;/&quot;)
+    public String index() {
+<span class="nc" id="L40">        return &quot;&lt;html&gt;&lt;body&gt;&quot; +</span>
+                &quot;&lt;h1&gt;Welcome from ILP&lt;/h1&gt;&quot; +
+                &quot;&lt;h4&gt;ILP-REST-Service-URL:&lt;/h4&gt; &lt;a href=\&quot;&quot; + serviceUrl + &quot;\&quot; target=\&quot;_blank\&quot;&gt; &quot; + serviceUrl+ &quot; &lt;/a&gt;&quot; +
+                &quot;&lt;/body&gt;&lt;/html&gt;&quot;;
+    }
+
+    @GetMapping(&quot;/uid&quot;)
+    public String uid() {
+<span class="fc" id="L48">        return &quot;s2484263&quot;;</span>
+    }
+
+    @PostMapping(&quot;/distanceTo&quot;)
+    public ResponseEntity&lt;Double&gt; distanceTo(@RequestBody @Valid LngLatPairRequest lngLatPairRequest) {
+<span class="fc" id="L53">        logger.info(&quot;distanceTo endpoint called&quot;);</span>
+<span class="fc" id="L54">        return ResponseEntity.ok(geometricService.distanceTo(lngLatPairRequest));</span>
+    }
+
+    @PostMapping(&quot;/isCloseTo&quot;)
+    public ResponseEntity&lt;Boolean&gt; isCloseTo(@RequestBody @Valid LngLatPairRequest lngLatPairRequest) {
+<span class="fc" id="L59">        logger.info(&quot;isCloseTo endpoint called&quot;);</span>
+<span class="fc" id="L60">        return ResponseEntity.ok(geometricService.isCloseTo(lngLatPairRequest));</span>
+    }
+
+    @PostMapping(&quot;/nextPosition&quot;)
+    public ResponseEntity&lt;LngLat&gt; nextPosition(@RequestBody @Valid NextPositionRequest nextPositionRequest) {
+<span class="fc" id="L65">        logger.info(&quot;nextPosition endpoint called&quot;);</span>
+<span class="fc" id="L66">        return ResponseEntity.ok(geometricService.nextPosition(nextPositionRequest));</span>
+    }
+
+    @PostMapping(&quot;/isInRegion&quot;)
+    public ResponseEntity&lt;Boolean&gt; isInRegion(@RequestBody @Valid IsInRegionRequest isInRegionRequest) {
+<span class="fc" id="L71">        logger.info(&quot;isInRegion endpoint called&quot;);</span>
+<span class="fc" id="L72">        return  ResponseEntity.ok(geometricService.isInRegion(isInRegionRequest));</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

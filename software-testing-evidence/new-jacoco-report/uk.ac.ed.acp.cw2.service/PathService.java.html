@@ -1,0 +1,860 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PathService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">backend</a> &gt; <a href="index.source.html" class="el_package">uk.ac.ed.acp.cw2.service</a> &gt; <span class="el_source">PathService.java</span></div><h1>PathService.java</h1><pre class="source lang-java linenums">package uk.ac.ed.acp.cw2.service;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import uk.ac.ed.acp.cw2.data.DroneAssignment;
+import uk.ac.ed.acp.cw2.dto.*;
+import uk.ac.ed.acp.cw2.model.LngLat;
+import uk.ac.ed.acp.cw2.model.Region;
+import uk.ac.ed.acp.cw2.repository.IlpRepository;
+
+import java.time.LocalDate;
+import java.util.*;
+
+import static java.lang.Math.abs;
+import static java.lang.Math.ceil;
+
+<span class="fc" id="L18">@Slf4j</span>
+@Service
+public class PathService {
+    public static final double STEP = 0.00015;
+    public static final double TOLERANCE = 1e-12;
+
+    private final IlpRepository ilpRepository;
+    private final GeometricService geometricService;
+    private final DroneService droneService;
+
+    @Autowired
+<span class="fc" id="L29">    PathService(IlpRepository ilpRepository, GeometricService geometricService, DroneService droneService) {</span>
+<span class="fc" id="L30">        this.ilpRepository = ilpRepository;</span>
+<span class="fc" id="L31">        this.geometricService = geometricService;</span>
+<span class="fc" id="L32">        this.droneService = droneService;</span>
+<span class="fc" id="L33">    }</span>
+
+    private static class ServicePointWithDrone {
+        ServicePoint servicePoint;
+        DroneAtServicePoint droneAtServicePoint;
+
+<span class="fc" id="L39">        ServicePointWithDrone(ServicePoint sp, DroneAtServicePoint drone) {</span>
+<span class="fc" id="L40">            this.servicePoint = sp;</span>
+<span class="fc" id="L41">            this.droneAtServicePoint = drone;</span>
+<span class="fc" id="L42">        }</span>
+    }
+
+    // Add this helper method
+    private List&lt;ServicePointWithDrone&gt; findServicePointsWithDrone(String droneId, MedDispatchRec medDispatchRec) {
+<span class="fc" id="L47">        List&lt;ServicePointWithDrone&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L48">        List&lt;DronesForServicePoint&gt; dronesForServicePoints = ilpRepository.getDronesForServicePoint();</span>
+
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        for(DronesForServicePoint dronesForSP : dronesForServicePoints){</span>
+<span class="fc" id="L51">            ServicePoint servicePoint = findSPById(dronesForSP.servicePointId());</span>
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">            if(servicePoint == null){</span>
+<span class="nc" id="L53">                continue;</span>
+            }
+
+            // Find if this service point has the drone
+<span class="fc" id="L57">            DroneAtServicePoint droneAtSP = findDroneAtServicePoint(dronesForSP, droneId);</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">            if(droneAtSP != null){</span>
+                // Check if drone is available at the right time
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">                if(droneService.availableDroneForMedByDateTime(</span>
+<span class="fc" id="L61">                        Collections.singletonList(medDispatchRec), droneAtSP) != null){</span>
+<span class="fc" id="L62">                    result.add(new ServicePointWithDrone(servicePoint, droneAtSP));</span>
+                }
+            }
+<span class="fc" id="L65">        }</span>
+
+<span class="fc" id="L67">        return result;</span>
+    }
+
+
+    public Map&lt;LocalDate, List&lt;MedDispatchRec&gt;&gt; groupByDate(List&lt;MedDispatchRec&gt; medDispatchRecs) {
+<span class="fc" id="L72">        Map&lt;LocalDate, List&lt;MedDispatchRec&gt;&gt; grouped = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        for(MedDispatchRec medDispatchRec : medDispatchRecs){</span>
+<span class="fc" id="L74">            LocalDate date = medDispatchRec.date();</span>
+<span class="fc" id="L75">            grouped.computeIfAbsent(date, k -&gt; new ArrayList&lt;&gt;()).add(medDispatchRec);</span>
+<span class="fc" id="L76">        }</span>
+<span class="fc" id="L77">        return grouped;</span>
+    }
+
+    public ServicePoint findSPById(Integer id) {
+<span class="fc" id="L81">        List&lt;ServicePoint&gt; servicePoints = ilpRepository.getServicePoints();</span>
+<span class="fc" id="L82">        return servicePoints.stream()</span>
+<span class="fc" id="L83">                .filter(sp -&gt; sp.id().equals(id))</span>
+<span class="fc" id="L84">                .findFirst()</span>
+<span class="fc" id="L85">                .orElse(null);</span>
+    }
+
+    public DroneAtServicePoint findDroneAtServicePoint(DronesForServicePoint droneForSP, String droneId) {
+<span class="fc" id="L89">        return droneForSP.drones().stream()</span>
+<span class="fc" id="L90">                .filter(droneAtSP -&gt; droneAtSP.id().equals(droneId))</span>
+<span class="fc" id="L91">                .findFirst()</span>
+<span class="fc" id="L92">                .orElse(null);</span>
+    }
+
+
+    public boolean canDroneHandleDeliveriesQuick(
+            Drone drone,
+            DroneAtServicePoint droneAtSP,
+            ServicePoint servicePoint,
+            List&lt;MedDispatchRec&gt; medDispatchRecs
+    ){
+        // Check date and time availability
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">        if(droneService.availableDroneForMedByDateTime(medDispatchRecs, droneAtSP) == null){</span>
+<span class="nc" id="L104">            return false;</span>
+        }
+
+        // Check capacity
+<span class="fc" id="L108">        double totalCapacity = medDispatchRecs.stream()</span>
+<span class="fc" id="L109">                .mapToDouble(rec -&gt; rec.requirements().capacity())</span>
+<span class="fc" id="L110">                .sum();</span>
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">        if(totalCapacity &gt; drone.capability().capacity()){</span>
+<span class="nc" id="L112">            return false;</span>
+        }
+
+        // Check cooling and heating requirements
+<span class="fc" id="L116">        boolean reqCooling = medDispatchRecs.stream()</span>
+<span class="fc" id="L117">                .anyMatch(rec -&gt; Boolean.TRUE.equals(rec.requirements().cooling()));</span>
+
+<span class="fc" id="L119">        boolean reqHeating = medDispatchRecs.stream()</span>
+<span class="fc" id="L120">                .anyMatch(rec -&gt; Boolean.TRUE.equals(rec.requirements().heating()));</span>
+
+<span class="fc" id="L122">        boolean droneHasCooling = Boolean.TRUE.equals(drone.capability().cooling());</span>
+<span class="fc" id="L123">        boolean droneHasHeating = Boolean.TRUE.equals(drone.capability().heating());</span>
+
+<span class="fc bfc" id="L125" title="All 8 branches covered.">        if((reqCooling &amp;&amp; !droneHasCooling) || (reqHeating &amp;&amp; !droneHasHeating)){</span>
+<span class="fc" id="L126">            return false;</span>
+        }
+
+        //Use generous heuristic estimate instead of actual pathfinding
+<span class="fc" id="L130">        List&lt;LngLat&gt; deliveryLocations = medDispatchRecs.stream()</span>
+<span class="fc" id="L131">                .map(MedDispatchRec::delivery)</span>
+<span class="fc" id="L132">                .toList();</span>
+
+<span class="fc" id="L134">        LngLat servicePtLngLat = new LngLat(servicePoint.location().lng(), servicePoint.location().lat());</span>
+
+<span class="fc" id="L136">        double totalDistance = droneService.totalDistance(servicePtLngLat, deliveryLocations);</span>
+
+        // Add buffer because assume path might be longer due to obstacles
+<span class="fc" id="L139">        int estimatedMoves = (int) ceil((totalDistance / STEP)* 1.5) + medDispatchRecs.size();</span>
+
+<span class="fc bfc" id="L141" title="All 2 branches covered.">        if(estimatedMoves &gt; drone.capability().maxMoves()){</span>
+<span class="fc" id="L142">            return false;</span>
+        }
+
+<span class="fc" id="L145">        return true;</span>
+    }
+
+    // Greedy algorithm selection without repeated path validation
+    public List&lt;MedDispatchRec&gt; findLargestFeasibleSetFast(
+            Drone drone, DroneAtServicePoint droneAvailability,
+            ServicePoint servicePoint, List&lt;MedDispatchRec&gt; medDispatchRecs
+    ){
+<span class="fc" id="L153">        List&lt;MedDispatchRec&gt; selected = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L154">        List&lt;MedDispatchRec&gt; candidates = new ArrayList&lt;&gt;(medDispatchRecs);</span>
+
+        // Sort by distance from service point
+<span class="fc" id="L157">        LngLat spPos = new LngLat(servicePoint.location().lng(), servicePoint.location().lat());</span>
+<span class="fc" id="L158">        candidates.sort((a, b) -&gt; Double.compare(</span>
+<span class="fc" id="L159">                calcDistance(spPos, a.delivery()),</span>
+<span class="fc" id="L160">                calcDistance(spPos, b.delivery())</span>
+        ));
+
+        // Add deliveries greedily with only estimation checks
+<span class="fc bfc" id="L164" title="All 2 branches covered.">        for(MedDispatchRec delivery : candidates){</span>
+<span class="fc" id="L165">            List&lt;MedDispatchRec&gt; test = new ArrayList&lt;&gt;(selected);</span>
+<span class="fc" id="L166">            test.add(delivery);</span>
+
+            // Only use quick and estimated validation
+<span class="fc bfc" id="L169" title="All 2 branches covered.">            if(canDroneHandleDeliveriesQuick(drone, droneAvailability, servicePoint, test)){</span>
+<span class="fc" id="L170">                selected.add(delivery);</span>
+            }
+<span class="fc" id="L172">        }</span>
+<span class="fc" id="L173">        return selected;</span>
+    }
+
+    // Faster assignment finding
+    public DroneAssignment findBestAssignmentFast(List&lt;MedDispatchRec&gt; remainingDeliveries){
+<span class="fc" id="L178">        List&lt;DronesForServicePoint&gt; dronesForServicePoints = ilpRepository.getDronesForServicePoint();</span>
+
+<span class="fc" id="L180">        DroneAssignment bestAssignment = null;</span>
+<span class="fc" id="L181">        int maxDeliveriesHandled = 0;</span>
+
+<span class="fc bfc" id="L183" title="All 2 branches covered.">        for(DronesForServicePoint dronesForSP : dronesForServicePoints){</span>
+<span class="fc" id="L184">            ServicePoint servicePoint = findSPById(dronesForSP.servicePointId());</span>
+<span class="pc bpc" id="L185" title="1 of 2 branches missed.">            if(servicePoint == null){</span>
+<span class="nc" id="L186">                log.warn(&quot;ServicePoint with id {} not found&quot;, dronesForSP.servicePointId());</span>
+<span class="nc" id="L187">                continue;</span>
+            }
+
+<span class="fc bfc" id="L190" title="All 2 branches covered.">            for(DroneAtServicePoint droneAtSP : dronesForSP.drones()){</span>
+<span class="fc" id="L191">                String droneId = droneAtSP.id();</span>
+<span class="fc" id="L192">                Drone drone = droneService.droneDetailsById(droneId).orElse(null);</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">                if (drone == null){</span>
+<span class="nc" id="L194">                    log.warn(&quot;Drone with id {} not found&quot;, droneId);</span>
+<span class="nc" id="L195">                    continue;</span>
+                }
+
+                // Use fast feasibility check
+<span class="fc" id="L199">                List&lt;MedDispatchRec&gt; feasibleSet = findLargestFeasibleSetFast(</span>
+                        drone,
+                        droneAtSP,
+                        servicePoint,
+                        remainingDeliveries
+                );
+
+<span class="fc bfc" id="L206" title="All 2 branches covered.">                if(feasibleSet.size() &gt; maxDeliveriesHandled){</span>
+<span class="fc" id="L207">                    maxDeliveriesHandled = feasibleSet.size();</span>
+<span class="fc" id="L208">                    bestAssignment = new DroneAssignment(drone, servicePoint, feasibleSet);</span>
+                }
+<span class="fc" id="L210">            }</span>
+<span class="fc" id="L211">        }</span>
+<span class="fc" id="L212">        return bestAssignment;</span>
+    }
+
+    public List&lt;DroneAssignment&gt; assignDeliveriesToDronesFast(List&lt;MedDispatchRec&gt; deliveries){
+<span class="fc" id="L216">        List&lt;DroneAssignment&gt; assignments = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L217">        List&lt;MedDispatchRec&gt; remainingDeliveries = new ArrayList&lt;&gt;(deliveries);</span>
+
+<span class="fc bfc" id="L219" title="All 2 branches covered.">        while(!remainingDeliveries.isEmpty()){</span>
+<span class="fc" id="L220">            DroneAssignment bestAssignment = findBestAssignmentFast(remainingDeliveries);</span>
+<span class="pc bpc" id="L221" title="1 of 4 branches missed.">            if(bestAssignment == null || bestAssignment.getMedDispatchRecs().isEmpty()){</span>
+<span class="fc" id="L222">                log.error(&quot;Cannot assign remaining deliveries with ids: {}&quot;</span>
+<span class="fc" id="L223">                        , remainingDeliveries.stream().map(MedDispatchRec::id).toList());</span>
+<span class="fc" id="L224">                break;</span>
+            }
+<span class="fc" id="L226">            assignments.add(bestAssignment);</span>
+<span class="fc" id="L227">            remainingDeliveries.removeAll(bestAssignment.getMedDispatchRecs());</span>
+
+<span class="fc" id="L229">            log.info(&quot;Assigned {} deliveries to drone {} at service point {}. Remaining: {}&quot;,</span>
+<span class="fc" id="L230">                    bestAssignment.getMedDispatchRecs().size(),</span>
+<span class="fc" id="L231">                    bestAssignment.getDrone().id(),</span>
+<span class="fc" id="L232">                    bestAssignment.getServicePoint().id(),</span>
+<span class="fc" id="L233">                    remainingDeliveries.size());</span>
+<span class="fc" id="L234">        }</span>
+
+<span class="fc" id="L236">        return assignments;</span>
+    }
+
+
+    public double calcDistance(LngLat from, LngLat to){
+<span class="fc" id="L241">        return geometricService.distanceTo(new LngLatPairRequest(from, to));</span>
+    }
+
+    public boolean isValidMove(LngLat from, LngLat to, List&lt;RestrictedAreaRequest&gt; restrictedAreas){
+<span class="fc bfc" id="L245" title="All 2 branches covered.">        for(RestrictedAreaRequest restrictedArea: restrictedAreas){</span>
+<span class="fc" id="L246">            String name = restrictedArea.name();</span>
+<span class="fc" id="L247">            List&lt;LngLat&gt; vertices =  restrictedArea.vertices();</span>
+<span class="fc" id="L248">            Region region = new Region(name, vertices);</span>
+
+<span class="fc bfc" id="L250" title="All 2 branches covered.">            if (geometricService.isInRegion(new IsInRegionRequest(to, region))){</span>
+<span class="fc" id="L251">                return false;</span>
+            }
+
+<span class="fc bfc" id="L254" title="All 2 branches covered.">            if(lineSegmentCrossesRegion(from, to, vertices)){</span>
+<span class="fc" id="L255">                return false;</span>
+            }
+<span class="fc" id="L257">        }</span>
+<span class="fc" id="L258">        return true;</span>
+    }
+
+    public boolean lineSegmentCrossesRegion(LngLat from, LngLat to, List&lt;LngLat&gt; vertices) {
+<span class="fc" id="L262">        int n = vertices.size();</span>
+<span class="fc bfc" id="L263" title="All 2 branches covered.">        for(int i = 0; i &lt; n; i++){</span>
+<span class="fc" id="L264">            LngLat v1 = vertices.get(i);</span>
+<span class="fc" id="L265">            LngLat v2 = vertices.get((i + 1) % n);</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">            if(lineIntersect(from, to, v1, v2)){</span>
+<span class="fc" id="L267">                return true;</span>
+            }
+        }
+<span class="fc" id="L270">        return false;</span>
+    }
+
+    public boolean lineIntersect(LngLat from, LngLat to, LngLat v1, LngLat v2){
+<span class="fc" id="L274">        double orient1 = orientation(v1, from, to);</span>
+<span class="fc" id="L275">        double orient2 = orientation(v2, from, to);</span>
+<span class="fc" id="L276">        double orient3 = orientation(from, v1, v2);</span>
+<span class="fc" id="L277">        double orient4 = orientation(to, v1, v2);</span>
+
+<span class="fc bfc" id="L279" title="All 16 branches covered.">        if(((orient1 &gt; 0 &amp;&amp; orient2 &lt; 0) || (orient1 &lt; 0 &amp;&amp; orient2 &gt; 0)) &amp;&amp;</span>
+                ((orient3 &gt; 0 &amp;&amp; orient4 &lt; 0) || (orient3 &lt; 0 &amp;&amp; orient4 &gt; 0))) {
+<span class="fc" id="L281">            return true;</span>
+        }
+
+<span class="fc bfc" id="L284" title="All 4 branches covered.">        if(abs(orient1) &lt; TOLERANCE &amp;&amp; geometricService.isOnBorder(v1, from, to)) {return true;}</span>
+<span class="fc bfc" id="L285" title="All 4 branches covered.">        if(abs(orient2) &lt; TOLERANCE &amp;&amp; geometricService.isOnBorder(v2, from, to)) {return true;}</span>
+<span class="fc bfc" id="L286" title="All 4 branches covered.">        if(abs(orient3) &lt; TOLERANCE &amp;&amp; geometricService.isOnBorder(from, v1, v2)) {return true;}</span>
+<span class="fc bfc" id="L287" title="All 4 branches covered.">        if(abs(orient4) &lt; TOLERANCE &amp;&amp; geometricService.isOnBorder(to, v1, v2)) {return true;}</span>
+
+<span class="fc" id="L289">        return false;</span>
+    }
+
+    public double orientation(LngLat pt, LngLat linePt1, LngLat linePt2){
+<span class="fc" id="L293">        return (((linePt2.lat() - linePt1.lat()) * (pt.lng() - linePt1.lng())) -</span>
+<span class="fc" id="L294">                ((linePt2.lng() - linePt1.lng()) * (pt.lat() - linePt1.lat())));</span>
+    }
+
+    // Fast greedy pathfinding: always move toward goal, use simple obstacle avoidance
+    public List&lt;LngLat&gt; findGreedyPath(LngLat start, LngLat destination, List&lt;RestrictedAreaRequest&gt; restrictedAreas){
+<span class="fc" id="L299">        List&lt;LngLat&gt; path = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L300">        path.add(start);</span>
+
+<span class="fc" id="L302">        LngLat current = start;</span>
+<span class="fc" id="L303">        Set&lt;String&gt; visited = new HashSet&lt;&gt;();</span>
+        // Safety limit. Any reachable destination within the service area needs at most a
+        // few thousand moves even with heavy obstacle detours, so this is still a very
+        // generous ceiling - it exists to bound how long a genuinely unreachable destination
+        // can spin for (risk K5), not to cap legitimate long paths.
+<span class="fc" id="L308">        int maxIterations = 50000;</span>
+<span class="fc" id="L309">        int iterations = 0;</span>
+<span class="fc" id="L310">        boolean warnedNearLimit = false;</span>
+
+<span class="fc bfc" id="L312" title="All 4 branches covered.">        while(!geometricService.isCloseTo(new LngLatPairRequest(current, destination)) &amp;&amp; iterations &lt; maxIterations){</span>
+<span class="fc" id="L313">            iterations++;</span>
+
+<span class="fc bfc" id="L315" title="All 4 branches covered.">            if (!warnedNearLimit &amp;&amp; iterations &gt;= (int) (maxIterations * 0.8)) {</span>
+<span class="fc" id="L316">                log.warn(&quot;Pathfinding from {} to {} at {} iterations - over 80% of the {} limit&quot;,</span>
+<span class="fc" id="L317">                        start, destination, iterations, maxIterations);</span>
+<span class="fc" id="L318">                warnedNearLimit = true;</span>
+            }
+
+<span class="fc" id="L321">            String currentKey = positionKey(current);</span>
+<span class="fc" id="L322">            visited.add(currentKey);</span>
+
+            // Get all 16 directions
+<span class="fc" id="L325">            double[] angles = {0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5};</span>
+
+<span class="fc" id="L327">            LngLat bestNext = null;</span>
+<span class="fc" id="L328">            double bestDistance = Double.MAX_VALUE;</span>
+
+            // Find the direction that brings us closest to the goal
+<span class="fc bfc" id="L331" title="All 2 branches covered.">            for (double angle : angles) {</span>
+<span class="fc" id="L332">                LngLat candidate = geometricService.nextPosition(new NextPositionRequest(current, angle));</span>
+
+                // Skip if invalid move
+<span class="fc bfc" id="L335" title="All 2 branches covered.">                if (!isValidMove(current, candidate, restrictedAreas)){</span>
+<span class="fc" id="L336">                    continue;</span>
+                }
+
+                // Skip if visited recently
+<span class="fc" id="L340">                String candidateKey = positionKey(candidate);</span>
+<span class="fc bfc" id="L341" title="All 2 branches covered.">                if (visited.contains(candidateKey)){</span>
+<span class="fc" id="L342">                    continue;</span>
+                }
+
+<span class="fc" id="L345">                double distToGoal = calcDistance(candidate, destination);</span>
+<span class="fc bfc" id="L346" title="All 2 branches covered.">                if (distToGoal &lt; bestDistance){</span>
+<span class="fc" id="L347">                    bestDistance = distToGoal;</span>
+<span class="fc" id="L348">                    bestNext = candidate;</span>
+                }
+            }
+
+            // try any valid move even if visited if stuck
+<span class="pc bpc" id="L353" title="1 of 2 branches missed.">            if (bestNext == null){</span>
+<span class="nc bnc" id="L354" title="All 2 branches missed.">                for (double angle : angles) {</span>
+<span class="nc" id="L355">                    LngLat candidate = geometricService.nextPosition(new NextPositionRequest(current, angle));</span>
+<span class="nc bnc" id="L356" title="All 2 branches missed.">                    if (isValidMove(current, candidate, restrictedAreas)){</span>
+<span class="nc" id="L357">                        bestNext = candidate;</span>
+<span class="nc" id="L358">                        break;</span>
+                    }
+                }
+            }
+
+            // Clear some visited positions and try again if still stuck
+<span class="pc bpc" id="L364" title="3 of 4 branches missed.">            if (bestNext == null &amp;&amp; visited.size() &gt; 100){</span>
+<span class="nc" id="L365">                visited.clear();</span>
+<span class="nc" id="L366">                continue;</span>
+            }
+
+<span class="pc bpc" id="L369" title="1 of 2 branches missed.">            if (bestNext == null){</span>
+<span class="nc" id="L370">                log.warn(&quot;No path found from {} to {}&quot;, start, destination);</span>
+<span class="nc" id="L371">                log.info(&quot;Pathfinding search ended after {} iterations&quot;, iterations);</span>
+<span class="nc" id="L372">                return new ArrayList&lt;&gt;();</span>
+            }
+
+<span class="fc" id="L375">            current = bestNext;</span>
+<span class="fc" id="L376">            path.add(current);</span>
+<span class="fc" id="L377">        }</span>
+
+<span class="fc bfc" id="L379" title="All 2 branches covered.">        if (iterations &gt;= maxIterations){</span>
+<span class="fc" id="L380">            log.warn(&quot;Pathfinding exceeded max iterations&quot;);</span>
+<span class="fc" id="L381">            log.info(&quot;Pathfinding search ended after {} iterations&quot;, iterations);</span>
+<span class="fc" id="L382">            return new ArrayList&lt;&gt;();</span>
+        }
+
+<span class="fc" id="L385">        log.info(&quot;Pathfinding search ended after {} iterations&quot;, iterations);</span>
+<span class="fc" id="L386">        return path;</span>
+    }
+
+    private String positionKey(LngLat pos){
+<span class="fc" id="L390">        return String.format(&quot;%.6f,%.6f&quot;, pos.lng(), pos.lat());</span>
+    }
+
+    public String getPathKey(LngLat from, LngLat to){
+<span class="fc" id="L394">        return String.format(&quot;%.6f,%.6f-&gt;%.6f,%.6f&quot;,</span>
+<span class="fc" id="L395">                from.lng(), from.lat(), to.lng(), to.lat());</span>
+    }
+
+    public List&lt;LngLat&gt; findGreedyPathCached(LngLat start, LngLat destination){
+<span class="fc" id="L399">        long failuresBefore = ilpRepository.getFailureCount();</span>
+<span class="fc" id="L400">        List&lt;RestrictedAreaRequest&gt; restrictedAreas = ilpRepository.getRestrictedAreas();</span>
+
+        // Fail safe (FR10): if the no-fly zones could not be loaded, refuse to plan
+        // rather than plan as if there were no zones. An empty path makes
+        // calcCompletePathFast reject the trip, so the response is still HTTP 200 (FR16).
+<span class="fc bfc" id="L405" title="All 2 branches covered.">        if (ilpRepository.getFailureCount() &gt; failuresBefore) {</span>
+<span class="fc" id="L406">            log.error(&quot;No-fly zones could not be loaded, refusing to plan {} -&gt; {}&quot;, start, destination);</span>
+<span class="fc" id="L407">            return new ArrayList&lt;&gt;();</span>
+        }
+<span class="fc" id="L409">        return findGreedyPath(start, destination, restrictedAreas);</span>
+    }
+
+    // Calculate path with validation
+    private DroneAssignment calcCompletePathFast(DroneAssignment assignment){
+<span class="fc" id="L414">        Drone drone = assignment.getDrone();</span>
+<span class="fc" id="L415">        ServicePoint servicePoint = assignment.getServicePoint();</span>
+<span class="fc" id="L416">        List&lt;MedDispatchRec&gt; deliveries = assignment.getMedDispatchRecs();</span>
+
+<span class="fc" id="L418">        LngLat servicePointPos = new LngLat(</span>
+<span class="fc" id="L419">                servicePoint.location().lng(),</span>
+<span class="fc" id="L420">                servicePoint.location().lat()</span>
+        );
+
+<span class="fc" id="L423">        List&lt;MedDispatchRec&gt; orderedDeliveries = orderDelivery(servicePointPos, deliveries);</span>
+
+<span class="fc" id="L425">        Map&lt;String, List&lt;LngLat&gt;&gt; calculatedPaths = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L426">        LngLat currentPos = servicePointPos;</span>
+<span class="fc" id="L427">        int totalMoves = 0;</span>
+
+        // Calculate paths to each delivery
+<span class="fc bfc" id="L430" title="All 2 branches covered.">        for(MedDispatchRec delivery: orderedDeliveries){</span>
+<span class="fc" id="L431">            LngLat deliveryPos = delivery.delivery();</span>
+
+<span class="fc" id="L433">            String pathKey = getPathKey(currentPos, deliveryPos);</span>
+<span class="fc" id="L434">            List&lt;LngLat&gt; pathSegment = findGreedyPathCached(currentPos, deliveryPos);</span>
+<span class="fc" id="L435">            calculatedPaths.put(pathKey, pathSegment);</span>
+
+<span class="fc bfc" id="L437" title="All 2 branches covered.">            if(pathSegment.isEmpty()){</span>
+<span class="fc" id="L438">                log.error(&quot;No path found from {} to {}&quot;, currentPos, deliveryPos);</span>
+<span class="fc" id="L439">                return null;</span>
+            }
+
+<span class="fc" id="L442">            totalMoves += pathSegment.size() - 1;</span>
+<span class="fc" id="L443">            totalMoves += 1; // Hover</span>
+<span class="fc" id="L444">            currentPos = pathSegment.get(pathSegment.size() - 1);</span>
+<span class="fc" id="L445">        }</span>
+
+        // Return to service point
+<span class="fc" id="L448">        String returnKey = getPathKey(currentPos, servicePointPos);</span>
+<span class="fc" id="L449">        List&lt;LngLat&gt; returnPath = findGreedyPathCached(currentPos, servicePointPos);</span>
+<span class="fc" id="L450">        calculatedPaths.put(returnKey, returnPath);</span>
+
+<span class="pc bpc" id="L452" title="1 of 2 branches missed.">        if(returnPath.isEmpty()){</span>
+<span class="nc" id="L453">            log.error(&quot;No return path found from {} to {}&quot;, currentPos, servicePointPos);</span>
+<span class="nc" id="L454">            return null;</span>
+        }
+
+<span class="fc" id="L457">        totalMoves += returnPath.size() - 1;</span>
+
+        // Validate constraints total cost, total move
+<span class="fc" id="L460">        double totalCost = (totalMoves * drone.capability().costPerMove()) +</span>
+<span class="fc" id="L461">                drone.capability().costInitial() +</span>
+<span class="fc" id="L462">                drone.capability().costFinal();</span>
+
+<span class="fc bfc" id="L464" title="All 2 branches covered.">        if(totalMoves &gt; drone.capability().maxMoves()){</span>
+<span class="fc" id="L465">            log.warn(&quot;Total moves {} exceed drone maxMoves {}&quot;, totalMoves, drone.capability().maxMoves());</span>
+<span class="fc" id="L466">            return null;</span>
+        }
+
+        // Check cost per delivery
+<span class="fc" id="L470">        double costPerDelivery = totalCost / deliveries.size();</span>
+<span class="fc bfc" id="L471" title="All 2 branches covered.">        for(MedDispatchRec delivery: deliveries){</span>
+<span class="fc" id="L472">            Double maxCost = delivery.requirements().maxCost();</span>
+<span class="fc bfc" id="L473" title="All 4 branches covered.">            if(maxCost != null &amp;&amp; costPerDelivery &gt; maxCost){</span>
+<span class="fc" id="L474">                log.warn(&quot;Cost per delivery {} exceeds max cost {} for delivery {}&quot;,</span>
+<span class="fc" id="L475">                        costPerDelivery, maxCost, delivery.id());</span>
+<span class="fc" id="L476">                return null;</span>
+            }
+<span class="fc" id="L478">        }</span>
+
+<span class="fc" id="L480">        assignment.setTotalMoves(totalMoves);</span>
+<span class="fc" id="L481">        assignment.setTotalCost(totalCost);</span>
+<span class="fc" id="L482">        assignment.setCalculatedPaths(calculatedPaths);</span>
+
+<span class="fc" id="L484">        return assignment;</span>
+    }
+
+    public List&lt;MedDispatchRec&gt; orderDelivery(LngLat startPos, List&lt;MedDispatchRec&gt; deliveries){
+<span class="fc" id="L488">        List&lt;MedDispatchRec&gt; ordered = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L489">        Set&lt;MedDispatchRec&gt; unvisited = new HashSet&lt;&gt;(deliveries);</span>
+<span class="fc" id="L490">        LngLat currentPos = startPos;</span>
+
+<span class="fc bfc" id="L492" title="All 2 branches covered.">        while(!unvisited.isEmpty()){</span>
+<span class="fc" id="L493">            MedDispatchRec nearest = null;</span>
+<span class="fc" id="L494">            double minDistance = Double.MAX_VALUE;</span>
+
+<span class="fc bfc" id="L496" title="All 2 branches covered.">            for(MedDispatchRec medDispatchRec: unvisited){</span>
+<span class="fc" id="L497">                LngLat deliveryPos = medDispatchRec.delivery();</span>
+<span class="fc" id="L498">                double heuristicsDistance = calcDistance(currentPos, deliveryPos);</span>
+<span class="fc bfc" id="L499" title="All 2 branches covered.">                if(heuristicsDistance &lt; minDistance){</span>
+<span class="fc" id="L500">                    minDistance = heuristicsDistance;</span>
+<span class="fc" id="L501">                    nearest = medDispatchRec;</span>
+                }
+<span class="fc" id="L503">            }</span>
+
+<span class="fc" id="L505">            ordered.add(nearest);</span>
+<span class="fc" id="L506">            unvisited.remove(nearest);</span>
+<span class="fc" id="L507">            currentPos = nearest.delivery();</span>
+<span class="fc" id="L508">        }</span>
+<span class="fc" id="L509">        return ordered;</span>
+    }
+
+    public DronePath convertToDronePath(DroneAssignment assignment){
+<span class="fc" id="L513">        Drone drone = assignment.getDrone();</span>
+<span class="fc" id="L514">        ServicePoint servicePoint = assignment.getServicePoint();</span>
+<span class="fc" id="L515">        List&lt;MedDispatchRec&gt; deliveries = assignment.getMedDispatchRecs();</span>
+<span class="fc" id="L516">        Map&lt;String, List&lt;LngLat&gt;&gt; storedPaths = assignment.getCalculatedPaths();</span>
+
+<span class="fc" id="L518">        LngLat servicePointPos = new LngLat(</span>
+<span class="fc" id="L519">                servicePoint.location().lng(),</span>
+<span class="fc" id="L520">                servicePoint.location().lat()</span>
+        );
+
+<span class="fc" id="L523">        List&lt;MedDispatchRec&gt; orderedDeliveries = orderDelivery(servicePointPos, deliveries);</span>
+
+<span class="fc" id="L525">        List&lt;Delivery&gt; deliveryDTOs = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L526">        LngLat currentPos = servicePointPos;</span>
+
+<span class="fc bfc" id="L528" title="All 2 branches covered.">        for(MedDispatchRec medDispatch : orderedDeliveries){</span>
+<span class="fc" id="L529">            LngLat deliveryPos = medDispatch.delivery();</span>
+
+<span class="fc" id="L531">            String pathKey = getPathKey(currentPos, deliveryPos);</span>
+            List&lt;LngLat&gt; pathSegment;
+
+<span class="pc bpc" id="L534" title="2 of 4 branches missed.">            if(storedPaths != null &amp;&amp; storedPaths.containsKey(pathKey)){</span>
+<span class="fc" id="L535">                pathSegment = storedPaths.get(pathKey);</span>
+            }else{
+<span class="nc" id="L537">                pathSegment = findGreedyPathCached(currentPos, deliveryPos);</span>
+            }
+
+<span class="fc" id="L540">            List&lt;LngLat&gt; flightPath = new ArrayList&lt;&gt;(pathSegment);</span>
+<span class="fc" id="L541">            currentPos = pathSegment.get(pathSegment.size() - 1);</span>
+
+            // Add hover
+<span class="fc" id="L544">            flightPath.add(currentPos);</span>
+
+<span class="fc" id="L546">            Delivery deliveryDTO = new Delivery(medDispatch.id(), flightPath);</span>
+<span class="fc" id="L547">            deliveryDTOs.add(deliveryDTO);</span>
+<span class="fc" id="L548">        }</span>
+
+        // Return path
+<span class="fc" id="L551">        String returnKey = getPathKey(currentPos, servicePointPos);</span>
+        List&lt;LngLat&gt; returnPath;
+
+<span class="pc bpc" id="L554" title="2 of 4 branches missed.">        if(storedPaths != null &amp;&amp; storedPaths.containsKey(returnKey)){</span>
+<span class="fc" id="L555">            returnPath = storedPaths.get(returnKey);</span>
+        }else{
+<span class="nc" id="L557">            returnPath = findGreedyPathCached(currentPos, servicePointPos);</span>
+        }
+
+<span class="fc" id="L560">        Delivery returnDelivery = new Delivery(null, returnPath);</span>
+<span class="fc" id="L561">        deliveryDTOs.add(returnDelivery);</span>
+
+<span class="fc" id="L563">        return new DronePath(drone.id(), deliveryDTOs);</span>
+    }
+
+<span class="fc" id="L566">    private record IndividualDeliveryOutcome(boolean handled, DronePath dronePath, double cost, int moves) {</span>
+        static IndividualDeliveryOutcome notHandled() {
+<span class="fc" id="L568">            return new IndividualDeliveryOutcome(false, null, 0.0, 0);</span>
+        }
+    }
+
+    // Retries a single dispatch on its own, across every compatible drone/service point,
+    // using the real path calculation. Used both for dispatches a grouped trip couldn't
+    // fit and for dispatches the fast heuristic rejected before a trip ever formed.
+    private IndividualDeliveryOutcome attemptIndividualDelivery(MedDispatchRec medDispatchRec) {
+<span class="fc" id="L576">        List&lt;MedDispatchRec&gt; singleDeliveryList = Collections.singletonList(medDispatchRec);</span>
+<span class="fc" id="L577">        List&lt;String&gt; compatibleDrones = droneService.queryAvailableDrones(singleDeliveryList);</span>
+
+<span class="fc bfc" id="L579" title="All 2 branches covered.">        if (compatibleDrones.isEmpty()) {</span>
+<span class="fc" id="L580">            log.error(&quot;No compatible drones found for delivery ID: {}&quot;, medDispatchRec.id());</span>
+<span class="fc" id="L581">            return IndividualDeliveryOutcome.notHandled();</span>
+        }
+
+<span class="fc bfc" id="L584" title="All 2 branches covered.">        for (String droneId : compatibleDrones) {</span>
+            // Find all service points that have this drone
+<span class="fc" id="L586">            List&lt;ServicePointWithDrone&gt; servicePointsForDrone = findServicePointsWithDrone(droneId, medDispatchRec);</span>
+
+<span class="pc bpc" id="L588" title="1 of 2 branches missed.">            if (servicePointsForDrone.isEmpty()) {</span>
+<span class="nc" id="L589">                log.warn(&quot;No service points found for drone ID: {}&quot;, droneId);</span>
+<span class="nc" id="L590">                continue;</span>
+            }
+
+            // Sort service points by distance from delivery location
+<span class="fc" id="L594">            LngLat deliveryLocation = medDispatchRec.delivery();</span>
+<span class="fc" id="L595">            servicePointsForDrone.sort((sp1, sp2) -&gt; {</span>
+<span class="nc" id="L596">                double dist1 = calcDistance(</span>
+<span class="nc" id="L597">                        new LngLat(sp1.servicePoint.location().lng(), sp1.servicePoint.location().lat()),</span>
+                        deliveryLocation
+                );
+<span class="nc" id="L600">                double dist2 = calcDistance(</span>
+<span class="nc" id="L601">                        new LngLat(sp2.servicePoint.location().lng(), sp2.servicePoint.location().lat()),</span>
+                        deliveryLocation
+                );
+<span class="nc" id="L604">                return Double.compare(dist1, dist2);</span>
+            });
+
+            // Try each service point with this drone
+<span class="fc bfc" id="L608" title="All 2 branches covered.">            for (ServicePointWithDrone spWithDrone : servicePointsForDrone) {</span>
+<span class="fc" id="L609">                ServicePoint servicePoint = spWithDrone.servicePoint;</span>
+
+                // Get drone details
+<span class="fc" id="L612">                Optional&lt;Drone&gt; droneOpt = droneService.droneDetailsById(droneId);</span>
+<span class="pc bpc" id="L613" title="1 of 2 branches missed.">                if (!droneOpt.isPresent()) {</span>
+<span class="nc" id="L614">                    log.warn(&quot;Drone details not found for ID: {}&quot;, droneId);</span>
+<span class="nc" id="L615">                    continue;</span>
+                }
+<span class="fc" id="L617">                Drone drone = droneOpt.get();</span>
+
+<span class="fc" id="L619">                log.info(&quot;Trying delivery {} with drone {} from service point {}&quot;,</span>
+<span class="fc" id="L620">                        medDispatchRec.id(), droneId, servicePoint.id());</span>
+
+                // Create assignment and try actual path calculation
+<span class="fc" id="L623">                DroneAssignment singleDeliveryAssignment = new DroneAssignment(</span>
+                        drone,
+                        servicePoint,
+                        singleDeliveryList
+                );
+
+<span class="fc" id="L629">                DroneAssignment completeAssignment = calcCompletePathFast(singleDeliveryAssignment);</span>
+
+<span class="fc bfc" id="L631" title="All 2 branches covered.">                if (completeAssignment != null) {</span>
+<span class="fc" id="L632">                    log.info(&quot;Successfully handled delivery {} with drone {} from service point {}&quot;,</span>
+<span class="fc" id="L633">                            medDispatchRec.id(), droneId, servicePoint.id());</span>
+<span class="fc" id="L634">                    return new IndividualDeliveryOutcome(</span>
+                            true,
+<span class="fc" id="L636">                            convertToDronePath(completeAssignment),</span>
+<span class="fc" id="L637">                            completeAssignment.getTotalCost(),</span>
+<span class="fc" id="L638">                            (int) ceil(completeAssignment.getTotalMoves())</span>
+                    );
+                } else {
+<span class="fc" id="L641">                    log.warn(&quot;Failed to create path for delivery {} with drone {} from service point {}&quot;,</span>
+<span class="fc" id="L642">                            medDispatchRec.id(), droneId, servicePoint.id());</span>
+                }
+<span class="fc" id="L644">            }</span>
+<span class="fc" id="L645">        }</span>
+
+<span class="fc" id="L647">        log.error(&quot;Could not find any valid path for delivery ID: {}&quot;, medDispatchRec.id());</span>
+<span class="fc" id="L648">        return IndividualDeliveryOutcome.notHandled();</span>
+    }
+
+    public CalcDeliveryPathResponse calDeliveryPath(List&lt;MedDispatchRec&gt; medDispatchRecs){
+<span class="fc" id="L652">        long requestStartNanos = System.nanoTime();</span>
+<span class="fc" id="L653">        long ilpWaitNanosBefore = ilpRepository.getTotalWaitNanos();</span>
+<span class="fc" id="L654">        log.info(&quot;Starting calcDeliveryPath with FAST algorithm&quot;);</span>
+
+<span class="fc" id="L656">        Map&lt;LocalDate, List&lt;MedDispatchRec&gt;&gt; groupByDate = groupByDate(medDispatchRecs);</span>
+
+<span class="fc" id="L658">        List&lt;DroneAssignment&gt; allAssignments = new ArrayList&lt;&gt;();</span>
+
+        // Dispatches that need to be retried on their own with the real path calculation,
+        // either because the fast x1.5 move/cost estimate rejected them before any trip
+        // ever formed, or because a trip they were grouped into failed the real check.
+<span class="fc" id="L663">        List&lt;MedDispatchRec&gt; needsIndividualRetry = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L665" title="All 2 branches covered.">        for(Map.Entry&lt;LocalDate, List&lt;MedDispatchRec&gt;&gt; entry : groupByDate.entrySet()){</span>
+<span class="fc" id="L666">            LocalDate date = entry.getKey();</span>
+<span class="fc" id="L667">            List&lt;MedDispatchRec&gt; dailyDeliveries = entry.getValue();</span>
+<span class="fc" id="L668">            List&lt;DroneAssignment&gt; dailyAssignments = assignDeliveriesToDronesFast(dailyDeliveries);</span>
+<span class="fc" id="L669">            allAssignments.addAll(dailyAssignments);</span>
+
+<span class="fc" id="L671">            Set&lt;Integer&gt; assignedIds = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L672" title="All 2 branches covered.">            for (DroneAssignment assignment : dailyAssignments) {</span>
+<span class="fc bfc" id="L673" title="All 2 branches covered.">                for (MedDispatchRec rec : assignment.getMedDispatchRecs()) {</span>
+<span class="fc" id="L674">                    assignedIds.add(rec.id());</span>
+<span class="fc" id="L675">                }</span>
+<span class="fc" id="L676">            }</span>
+<span class="fc bfc" id="L677" title="All 2 branches covered.">            for (MedDispatchRec medDispatchRec : dailyDeliveries) {</span>
+<span class="fc bfc" id="L678" title="All 2 branches covered.">                if (!assignedIds.contains(medDispatchRec.id())) {</span>
+<span class="fc" id="L679">                    needsIndividualRetry.add(medDispatchRec);</span>
+                }
+<span class="fc" id="L681">            }</span>
+
+<span class="fc" id="L683">            log.info(&quot;Created drone assignments for date: {}&quot;, date);</span>
+<span class="fc" id="L684">        }</span>
+
+<span class="fc" id="L686">        List&lt;DronePath&gt; dronePaths = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L687">        double totalCost = 0.0;</span>
+<span class="fc" id="L688">        int totalMoves = 0;</span>
+
+<span class="fc bfc" id="L690" title="All 2 branches covered.">        for(DroneAssignment assignment: allAssignments){</span>
+<span class="fc" id="L691">            log.info(&quot;Calculating path for drone {}&quot;, assignment.getDrone().id());</span>
+
+<span class="fc" id="L693">            DroneAssignment completeAssignment = calcCompletePathFast(assignment);</span>
+
+<span class="fc bfc" id="L695" title="All 2 branches covered.">            if (completeAssignment == null){</span>
+<span class="fc" id="L696">                needsIndividualRetry.addAll(assignment.getMedDispatchRecs());</span>
+<span class="fc" id="L697">                continue;</span>
+            }
+
+<span class="fc" id="L700">            totalCost += completeAssignment.getTotalCost();</span>
+<span class="fc" id="L701">            totalMoves += (int) ceil(completeAssignment.getTotalMoves());</span>
+
+<span class="fc" id="L703">            DronePath dronePath = convertToDronePath(completeAssignment);</span>
+<span class="fc" id="L704">            dronePaths.add(dronePath);</span>
+<span class="fc" id="L705">        }</span>
+
+<span class="fc bfc" id="L707" title="All 2 branches covered.">        if(!needsIndividualRetry.isEmpty()){</span>
+<span class="fc" id="L708">            log.info(&quot;Retrying {} deliveries individually&quot;, needsIndividualRetry.size());</span>
+
+<span class="fc bfc" id="L710" title="All 2 branches covered.">            for(MedDispatchRec medDispatchRec : needsIndividualRetry){</span>
+<span class="fc" id="L711">                log.info(&quot;Attempting individual delivery for dispatch ID: {}&quot;, medDispatchRec.id());</span>
+
+<span class="fc" id="L713">                IndividualDeliveryOutcome outcome = attemptIndividualDelivery(medDispatchRec);</span>
+<span class="fc bfc" id="L714" title="All 2 branches covered.">                if (outcome.handled()) {</span>
+<span class="fc" id="L715">                    totalCost += outcome.cost();</span>
+<span class="fc" id="L716">                    totalMoves += outcome.moves();</span>
+<span class="fc" id="L717">                    dronePaths.add(outcome.dronePath());</span>
+                }
+<span class="fc" id="L719">            }</span>
+        }
+
+<span class="fc" id="L722">        long totalElapsedMs = (System.nanoTime() - requestStartNanos) / 1_000_000;</span>
+<span class="fc" id="L723">        long ilpWaitMs = (ilpRepository.getTotalWaitNanos() - ilpWaitNanosBefore) / 1_000_000;</span>
+<span class="fc" id="L724">        log.info(&quot;calcDeliveryPath timing: dispatches={}, totalElapsedMs={}, ilpWaitMs={}&quot;,</span>
+<span class="fc" id="L725">                medDispatchRecs.size(), totalElapsedMs, ilpWaitMs);</span>
+<span class="fc" id="L726">        log.info(&quot;calcDeliveryPath completed - Total cost: {}, Total moves: {}&quot;, totalCost, totalMoves);</span>
+<span class="fc" id="L727">        return new CalcDeliveryPathResponse(totalCost, totalMoves, dronePaths);</span>
+    }
+
+
+    public String calcDeliveryPathAsGeoJson(List&lt;MedDispatchRec&gt; medDispatchRecs) {
+<span class="fc" id="L732">        log.info(&quot;Starting calcDeliveryPathAsGeoJson with {} deliveries&quot;, medDispatchRecs.size());</span>
+
+<span class="fc" id="L734">        CalcDeliveryPathResponse calcDeliveryPathResponse = calDeliveryPath(medDispatchRecs);</span>
+
+<span class="pc bpc" id="L736" title="2 of 4 branches missed.">        if (calcDeliveryPathResponse.dronePaths() == null || calcDeliveryPathResponse.dronePaths().isEmpty()) {</span>
+<span class="nc" id="L737">            log.warn(&quot;No drone paths found, returning empty GeoJSON&quot;);</span>
+<span class="nc" id="L738">            return createEmptyGeoJson();</span>
+        }
+
+        // Build GeoJSON FeatureCollection
+<span class="fc" id="L742">        StringBuilder geoJson = new StringBuilder();</span>
+<span class="fc" id="L743">        geoJson.append(&quot;{\n&quot;);</span>
+<span class="fc" id="L744">        geoJson.append(&quot;  \&quot;type\&quot;: \&quot;FeatureCollection\&quot;,\n&quot;);</span>
+<span class="fc" id="L745">        geoJson.append(&quot;  \&quot;features\&quot;: [\n&quot;);</span>
+
+<span class="fc" id="L747">        List&lt;String&gt; features = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L748">        int featureCount = 0;</span>
+
+        // Process each drone path
+<span class="fc bfc" id="L751" title="All 2 branches covered.">        for (DronePath dronePath : calcDeliveryPathResponse.dronePaths()) {</span>
+<span class="fc" id="L752">            log.info(&quot;Processing drone path for drone: {}&quot;, dronePath.droneId());</span>
+
+            // Extract the complete path from all delivery segments
+<span class="fc" id="L755">            List&lt;LngLat&gt; completePath = extractCompletePathFromDronePath(dronePath);</span>
+
+            // Create a Feature for this path
+<span class="pc bpc" id="L758" title="1 of 2 branches missed.">            if (!completePath.isEmpty()) {</span>
+<span class="fc" id="L759">                String feature = createGeoJsonFeature(dronePath.droneId(), completePath, featureCount++);</span>
+<span class="fc" id="L760">                features.add(feature);</span>
+<span class="fc" id="L761">                log.info(&quot;Created GeoJSON feature with {} coordinates&quot;, completePath.size());</span>
+            }
+<span class="fc" id="L763">        }</span>
+
+        // Join all features
+<span class="pc bpc" id="L766" title="1 of 2 branches missed.">        if (!features.isEmpty()) {</span>
+<span class="fc" id="L767">            geoJson.append(String.join(&quot;,\n&quot;, features));</span>
+<span class="fc" id="L768">            geoJson.append(&quot;\n&quot;);</span>
+        }
+
+<span class="fc" id="L771">        geoJson.append(&quot;  ]\n&quot;);</span>
+<span class="fc" id="L772">        geoJson.append(&quot;}&quot;);</span>
+
+<span class="fc" id="L774">        log.info(&quot;GeoJSON generation completed with {} features&quot;, features.size());</span>
+<span class="fc" id="L775">        return geoJson.toString();</span>
+    }
+
+    // Extract the complete path from a DronePath by combining all delivery segments.
+    private List&lt;LngLat&gt; extractCompletePathFromDronePath(DronePath dronePath) {
+<span class="fc" id="L780">        List&lt;LngLat&gt; completePath = new ArrayList&lt;&gt;();</span>
+
+<span class="pc bpc" id="L782" title="2 of 4 branches missed.">        if (dronePath.deliveries() == null || dronePath.deliveries().isEmpty()) {</span>
+<span class="nc" id="L783">            return completePath;</span>
+        }
+
+        // Combine all delivery segments into one continuous path
+<span class="fc bfc" id="L787" title="All 2 branches covered.">        for (Delivery delivery : dronePath.deliveries()) {</span>
+<span class="pc bpc" id="L788" title="2 of 4 branches missed.">            if (delivery.flightPath() != null &amp;&amp; !delivery.flightPath().isEmpty()) {</span>
+
+                // Skip the first point if identical to the last point in completePath
+<span class="fc" id="L791">                int startIndex = 0;</span>
+<span class="fc bfc" id="L792" title="All 2 branches covered.">                if (!completePath.isEmpty()) {</span>
+<span class="fc" id="L793">                    LngLat lastPoint = completePath.get(completePath.size() - 1);</span>
+<span class="fc" id="L794">                    LngLat firstPoint = delivery.flightPath().get(0);</span>
+<span class="pc bpc" id="L795" title="1 of 2 branches missed.">                    if (arePointsEqual(lastPoint, firstPoint)) {</span>
+<span class="fc" id="L796">                        startIndex = 1; // Skip the duplicate point</span>
+                    }
+                }
+
+                // Add points from this segment
+<span class="fc bfc" id="L801" title="All 2 branches covered.">                for (int i = startIndex; i &lt; delivery.flightPath().size(); i++) {</span>
+<span class="fc" id="L802">                    completePath.add(delivery.flightPath().get(i));</span>
+                }
+            }
+<span class="fc" id="L805">        }</span>
+
+<span class="fc" id="L807">        return completePath;</span>
+    }
+
+    // Check if two LngLat points are equal within tolerance
+    private boolean arePointsEqual(LngLat p1, LngLat p2) {
+<span class="pc bpc" id="L812" title="1 of 2 branches missed.">        return Math.abs(p1.lng() - p2.lng()) &lt; TOLERANCE &amp;&amp;</span>
+<span class="pc bpc" id="L813" title="1 of 2 branches missed.">                Math.abs(p1.lat() - p2.lat()) &lt; TOLERANCE;</span>
+    }
+
+    // Create GeoJSON Feature for a flight path
+    private String createGeoJsonFeature(String droneId, List&lt;LngLat&gt; path, int featureIndex) {
+<span class="fc" id="L818">        StringBuilder feature = new StringBuilder();</span>
+
+<span class="fc" id="L820">        feature.append(&quot;    {\n&quot;);</span>
+<span class="fc" id="L821">        feature.append(&quot;      \&quot;type\&quot;: \&quot;Feature\&quot;,\n&quot;);</span>
+<span class="fc" id="L822">        feature.append(&quot;      \&quot;geometry\&quot;: {\n&quot;);</span>
+<span class="fc" id="L823">        feature.append(&quot;        \&quot;type\&quot;: \&quot;LineString\&quot;,\n&quot;);</span>
+<span class="fc" id="L824">        feature.append(&quot;        \&quot;coordinates\&quot;: [\n&quot;);</span>
+
+        // Add coordinates
+<span class="fc" id="L827">        List&lt;String&gt; coordinates = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L828" title="All 2 branches covered.">        for (LngLat point : path) {</span>
+            // Use sufficient precision for coordinates (16 decimal places)
+<span class="fc" id="L830">            String coord = String.format(&quot;          [%.16f, %.16f]&quot;, point.lng(), point.lat());</span>
+<span class="fc" id="L831">            coordinates.add(coord);</span>
+<span class="fc" id="L832">        }</span>
+
+<span class="fc" id="L834">        feature.append(String.join(&quot;,\n&quot;, coordinates));</span>
+<span class="fc" id="L835">        feature.append(&quot;\n        ]\n&quot;);</span>
+<span class="fc" id="L836">        feature.append(&quot;      },\n&quot;);</span>
+<span class="fc" id="L837">        feature.append(&quot;      \&quot;properties\&quot;: {\n&quot;);</span>
+<span class="fc" id="L838">        feature.append(&quot;        \&quot;name\&quot;: \&quot;Flight Path\&quot;,\n&quot;);</span>
+<span class="fc" id="L839">        feature.append(&quot;        \&quot;type\&quot;: \&quot;flight-path\&quot;,\n&quot;);</span>
+<span class="fc" id="L840">        feature.append(String.format(&quot;        \&quot;droneId\&quot;: \&quot;%s\&quot;\n&quot;, droneId));</span>
+<span class="fc" id="L841">        feature.append(&quot;      }\n&quot;);</span>
+<span class="fc" id="L842">        feature.append(&quot;    }&quot;);</span>
+
+<span class="fc" id="L844">        return feature.toString();</span>
+    }
+
+    // Get a color for a feature
+    private String getColorForFeature(int index) {
+<span class="nc" id="L849">        String[] colors = {&quot;7f7f7f&quot;, &quot;ff7f0e&quot;, &quot;2ca02c&quot;, &quot;d62728&quot;, &quot;9467bd&quot;,</span>
+                &quot;8c564b&quot;, &quot;e377c2&quot;, &quot;1f77b4&quot;, &quot;7f7f7f&quot;, &quot;bcbd22&quot;, &quot;17becf&quot;};
+<span class="nc" id="L851">        return colors[index % colors.length];</span>
+    }
+
+    // Create empty GeoJSON FeatureCollection
+    private String createEmptyGeoJson() {
+<span class="nc" id="L856">        return &quot;{\n  \&quot;type\&quot;: \&quot;FeatureCollection\&quot;,\n  \&quot;features\&quot;: []\n}&quot;;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

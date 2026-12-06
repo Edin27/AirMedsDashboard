@@ -33,8 +33,8 @@ import static org.mockito.Mockito.when;
 
 /**
  * R3-S8 from LO2 section 2.1.5 (MQ1): "The service must respond to endpoint calls within 30
- * seconds. calcDeliveryPath is measured with up to 5 dispatches per request." This needs a real
- * HTTP round trip (not MockMvc, which bypasses the network/servlet-container stack entirely), so
+ * seconds. calcDeliveryPath is measured with up to 5 dispatches per request."
+ * This needs a real HTTP round trip (not MockMvc, which bypasses the network stack entirely), so
  * it runs in its own class with webEnvironment = RANDOM_PORT and a real TestRestTemplate.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -76,14 +76,15 @@ public class CalcDeliveryPathR3PerformanceTest {
             timesByCount.put(dispatchCount, times);
         }
 
-        // Extra, unjudged data points above the 5-dispatch MQ1 scope, purely recorded for reference.
+        // These two runs (8 and 12 dispatches) go beyond MQ1's 5-dispatch scope, so nothing here
+        // is asserted.
         for (int dispatchCount : new int[]{8, 12}) {
             List<MedDispatchRec> batch = buildDispatchBatch(dispatchCount, 0);
             long start = System.nanoTime();
             ResponseEntity<String> resp = postViaRealHttp(batch);
             long elapsedMs = (System.nanoTime() - start) / 1_000_000;
             rows.add(new long[]{dispatchCount, 0, elapsedMs});
-            System.out.println("R3-S8 extra (unjudged): " + dispatchCount + " dispatches -> " + elapsedMs
+            System.out.println("R3-S8 extra: " + dispatchCount + " dispatches -> " + elapsedMs
                     + " ms, status=" + resp.getStatusCode());
         }
 

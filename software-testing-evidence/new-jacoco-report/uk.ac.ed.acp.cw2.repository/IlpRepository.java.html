@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IlpRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">backend</a> &gt; <a href="index.source.html" class="el_package">uk.ac.ed.acp.cw2.repository</a> &gt; <span class="el_source">IlpRepository.java</span></div><h1>IlpRepository.java</h1><pre class="source lang-java linenums">package uk.ac.ed.acp.cw2.repository;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
+import uk.ac.ed.acp.cw2.dto.Drone;
+import uk.ac.ed.acp.cw2.dto.DronesForServicePoint;
+import uk.ac.ed.acp.cw2.dto.RestrictedAreaRequest;
+import uk.ac.ed.acp.cw2.dto.ServicePoint;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * Repository layer for fetching data from the ILP REST service.
+ * Handles all external API calls to get drone and service point data.
+ */
+<span class="fc" id="L21">@Slf4j</span>
+@Repository
+public class IlpRepository {
+    private final String ilpEndPoint;
+    private final RestTemplate restTemplate;
+
+    // Running count of failed ILP calls across all endpoints, and total time spent waiting on
+    // the ILP service - lets callers tell &quot;service down&quot; (count &gt; 0) apart from &quot;legitimately no
+    // data&quot; (count == 0, empty list), and lets calcDeliveryPath report ILP wait time per request.
+<span class="fc" id="L30">    private final AtomicLong failureCount = new AtomicLong();</span>
+<span class="fc" id="L31">    private final AtomicLong totalWaitNanos = new AtomicLong();</span>
+
+    @Autowired
+<span class="fc" id="L34">    public IlpRepository(String ilpEndPoint, RestTemplate restTemplate) {</span>
+<span class="fc" id="L35">        this.ilpEndPoint = ilpEndPoint;</span>
+<span class="fc" id="L36">        this.restTemplate = restTemplate;</span>
+<span class="fc" id="L37">    }</span>
+
+    public long getFailureCount() {
+<span class="fc" id="L40">        return failureCount.get();</span>
+    }
+
+    public long getTotalWaitNanos() {
+<span class="nc" id="L44">        return totalWaitNanos.get();</span>
+    }
+
+    public List&lt;Drone&gt; getAllDrones() {
+<span class="fc" id="L48">        String url = ilpEndPoint + &quot;/drones&quot;;</span>
+<span class="fc" id="L49">        long start = System.nanoTime();</span>
+        try {
+<span class="fc" id="L51">            log.info(&quot;Fetching drones info from : {}&quot;, url);</span>
+
+<span class="fc" id="L53">            Drone[] drones = restTemplate.getForObject(url, Drone[].class);</span>
+
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">            if (drones == null) {</span>
+<span class="nc" id="L56">                log.warn(&quot;No drones found&quot;);</span>
+<span class="nc" id="L57">                return List.of();</span>
+            }
+
+<span class="fc" id="L60">            log.info(&quot;Successfully fetched {} drones&quot;, drones.length);</span>
+<span class="fc" id="L61">            return Arrays.asList(drones);</span>
+
+<span class="fc" id="L63">        } catch (RestClientException e) {</span>
+<span class="fc" id="L64">            failureCount.incrementAndGet();</span>
+<span class="fc" id="L65">            log.warn(&quot;Error fetching drones info from : {}&quot;, ilpEndPoint, e);</span>
+<span class="fc" id="L66">            return List.of();</span>
+        } finally {
+<span class="fc" id="L68">            totalWaitNanos.addAndGet(System.nanoTime() - start);</span>
+        }
+    }
+
+    public List&lt;DronesForServicePoint&gt; getDronesForServicePoint() {
+<span class="fc" id="L73">        String url = ilpEndPoint + &quot;/drones-for-service-points&quot;;</span>
+<span class="fc" id="L74">        long start = System.nanoTime();</span>
+        try {
+<span class="fc" id="L76">            log.info(&quot;Fetching drones for service points from : {}&quot;, url);</span>
+
+<span class="fc" id="L78">            DronesForServicePoint[] dronesForServicePoints = restTemplate.getForObject(url, DronesForServicePoint[].class);</span>
+
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">            if (dronesForServicePoints == null) {</span>
+<span class="nc" id="L81">                log.warn(&quot;No drones for service points found&quot;);</span>
+<span class="nc" id="L82">                return List.of();</span>
+            }
+<span class="fc" id="L84">            log.info(&quot;Successfully fetched drones for service points&quot;);</span>
+<span class="fc" id="L85">            return Arrays.asList(dronesForServicePoints);</span>
+
+<span class="fc" id="L87">        } catch (RestClientException e) {</span>
+<span class="fc" id="L88">            failureCount.incrementAndGet();</span>
+<span class="fc" id="L89">            log.warn(&quot;Error fetching drones for service points from : {}&quot;, ilpEndPoint, e);</span>
+<span class="fc" id="L90">            return List.of();</span>
+        } finally {
+<span class="fc" id="L92">            totalWaitNanos.addAndGet(System.nanoTime() - start);</span>
+        }
+    }
+
+    public List&lt;ServicePoint&gt; getServicePoints() {
+<span class="fc" id="L97">        String url = ilpEndPoint + &quot;/service-points&quot;;</span>
+<span class="fc" id="L98">        long start = System.nanoTime();</span>
+        try {
+<span class="fc" id="L100">            log.info(&quot;Fetching service points from : {}&quot;, url);</span>
+
+<span class="fc" id="L102">            ServicePoint[] servicePoints = restTemplate.getForObject(url, ServicePoint[].class);</span>
+
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">            if (servicePoints == null) {</span>
+<span class="nc" id="L105">                log.warn(&quot;No service point found&quot;);</span>
+<span class="nc" id="L106">                return List.of();</span>
+            }
+<span class="fc" id="L108">            log.info(&quot;Successfully fetched service points&quot;);</span>
+<span class="fc" id="L109">            return Arrays.asList(servicePoints);</span>
+
+<span class="nc" id="L111">        } catch (RestClientException e) {</span>
+<span class="nc" id="L112">            failureCount.incrementAndGet();</span>
+<span class="nc" id="L113">            log.warn(&quot;Error fetching service points from : {}&quot;, ilpEndPoint, e);</span>
+<span class="nc" id="L114">            return List.of();</span>
+        } finally {
+<span class="fc" id="L116">            totalWaitNanos.addAndGet(System.nanoTime() - start);</span>
+        }
+    }
+
+    public List&lt;RestrictedAreaRequest&gt; getRestrictedAreas() {
+<span class="fc" id="L121">        String url = ilpEndPoint + &quot;/restricted-areas&quot;;</span>
+<span class="fc" id="L122">        long start = System.nanoTime();</span>
+        try {
+<span class="fc" id="L124">            log.info(&quot;Fetching restricted areas from : {}&quot;, url);</span>
+
+<span class="fc" id="L126">            RestrictedAreaRequest[] restrictedAreas = restTemplate.getForObject(url, RestrictedAreaRequest[].class);</span>
+
+<span class="fc bfc" id="L128" title="All 2 branches covered.">            if (restrictedAreas == null) {</span>
+<span class="fc" id="L129">                failureCount.incrementAndGet();</span>
+<span class="fc" id="L130">                log.warn(&quot;No restricted area found&quot;);</span>
+<span class="fc" id="L131">                return List.of();</span>
+            }
+<span class="fc" id="L133">            log.info(&quot;Successfully fetched restricted areas&quot;);</span>
+<span class="fc" id="L134">            return Arrays.asList(restrictedAreas);</span>
+
+<span class="fc" id="L136">        } catch (RestClientException e) {</span>
+<span class="fc" id="L137">            failureCount.incrementAndGet();</span>
+<span class="fc" id="L138">            log.warn(&quot;Error fetching restricted areas from : {}&quot;, ilpEndPoint, e);</span>
+<span class="fc" id="L139">            return List.of();</span>
+        } finally {
+<span class="fc" id="L141">            totalWaitNanos.addAndGet(System.nanoTime() - start);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

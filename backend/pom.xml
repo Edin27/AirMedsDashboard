@@ -148,6 +148,50 @@
                     </execution>
                 </executions>
             </plugin>
+
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.18.2</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>1.2.2</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <!-- The code covered by the LO2 test plan -->
+                    <targetClasses>
+                        <param>uk.ac.ed.acp.cw2.service.PathService*</param>
+                        <param>uk.ac.ed.acp.cw2.service.DroneService</param>
+                        <param>uk.ac.ed.acp.cw2.service.GeometricService</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>uk.ac.ed.acp.cw2.*</param>
+                    </targetTests>
+                    <!-- /query endpoints were outside the LO2 plan, same scope as the coverage figures -->
+                    <excludedMethods>
+                        <param>queryAsPath</param>
+                        <param>queryGreater</param>
+                        <param>query</param>
+                        <param>dronesWithCooling</param>
+                    </excludedMethods>
+                    <!-- Too slow to rerun for every mutant, or needs a live service -->
+                    <excludedTestClasses>
+                        <param>*CalcDeliveryPathR1SystemTest</param>
+                        <param>*CalcDeliveryPathR3PerformanceTest</param>
+                        <param>*DroneContractR2Test</param>
+                    </excludedTestClasses>
+                    <threads>4</threads>
+                    <timeoutConstant>8000</timeoutConstant>
+                    <outputFormats>
+                        <param>HTML</param>
+                        <param>CSV</param>
+                    </outputFormats>
+                    <timestampedReports>false</timestampedReports>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 

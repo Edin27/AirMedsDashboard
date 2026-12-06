@@ -65,10 +65,7 @@ public class CalcDeliveryPathR1SystemTest {
     /**
      * R1-S1 is explicitly a MANUAL visual check in LO2. This test automates everything that CAN
      * be automated (the request succeeds, the output is syntactically valid GeoJSON with the
-     * expected feature count), then writes a combined FeatureCollection - the endpoint's own
-     * flight-path feature plus the restricted area as a second feature - to
-     * target/manual-check/r1-s1.geojson, so a human can open that one file directly in geojson.io.
-     * It does not and cannot automate the "does this look right" judgement itself.
+     * expected feature count)
      */
     @Test
     @DisplayName("R1-S1: calcDeliveryPathAsGeoJson produces valid GeoJSON for manual visual inspection (MANUAL CHECK - see target/manual-check/r1-s1.geojson)")
@@ -94,16 +91,15 @@ public class CalcDeliveryPathR1SystemTest {
         assertEquals("Feature", root.get("features").get(0).get("type").asText());
         assertEquals("LineString", root.get("features").get(0).get("geometry").get("type").asText());
 
-        // The endpoint itself only returns the flight path (asserted above) - it was never
+        // The endpoint itself only returns the flight path (asserted above), it was never
         // designed to include restricted areas in its response. For the human-readable artifact,
-        // add the restricted area as a second Feature so geojson.io shows both without anyone
-        // needing to paste the area's coordinates in separately.
+        // add the restricted area as a second Feature so geojson.io shows both.
         ObjectNode areaFeature = MAPPER.createObjectNode();
         areaFeature.put("type", "Feature");
         ObjectNode areaProps = MAPPER.createObjectNode();
         areaProps.put("name", area.name());
         areaProps.put("type", "restricted-area");
-        // simplestyle-spec properties geojson.io renders directly, so the zone shows up red.
+
         areaProps.put("stroke", "#ff0000");
         areaProps.put("fill", "#ff0000");
         areaProps.put("fill-opacity", 0.3);
@@ -134,31 +130,20 @@ public class CalcDeliveryPathR1SystemTest {
         Path outFile = outDir.resolve("r1-s1.geojson");
         Files.writeString(outFile, combinedGeoJson);
         System.out.println("R1-S1 (MANUAL CHECK NEEDED): GeoJSON (flight path + restricted area) written to "
-                + outFile.toAbsolutePath() + " - open it directly in geojson.io and visually confirm the "
-                + "path goes around the 'george-square-block' area, not through it. This is a manual "
-                + "judgement step per LO2 - passing the assertions above does not by itself confirm the "
-                + "path looks correct.");
+                + outFile.toAbsolutePath());
     }
 
     /**
      * R1-S2: 1000 random requests (1-5 dispatches each, fixed seed 42), every returned flight path
-     * validated by the independent PathValidator oracle. Statistical test per LO2/LO3 - "zero
-     * failures in 1000" is the target; this measures real wall-clock time and the real failure
-     * count rather than assuming either.
+     * validated by the independent PathValidator oracle.
      */
     @Test
     @DisplayName("R1-S2: 1000 random requests -> zero invalid moves across every returned path")
     void thousandRandomRequests_zeroInvalidMoves() throws Exception {
         Drone drone = IlpFixtures.drone("D1", 100.0, true, true, 1000, 1.0, 1.0, 1.0);
-        // IMPORTANT: uShapedObstacle() sits entirely west of RandomDispatchGenerator's bounding box
-        // (its eastmost edge is lng -3.1920, the box starts at -3.1900), so no random destination
-        // can ever land inside it or be fully enclosed by it. That's deliberate: measured
-        // separately (see PathServiceR1Test's R1-U9), a genuinely unreachable destination costs
-        // ~187s via findGreedyPath's 10,000,000-iteration safety cap. An obstacle that overlapped
-        // the random box - even by a few percent of its area - would risk trapping a chunk of the
-        // ~5000 individual delivery points generated across 1000 batches and blow this test's
-        // runtime out to hours. Do not add an obstacle here that overlaps lng[-3.19,-3.16] x
-        // lat[55.94,55.95] without re-checking that risk.
+        // The U-shaped obstacle is deliberately kept outside the random bounding box so no randomly generated
+        // destination can ever land inside or be enclosed by it, because a genuinely unreachable destination is
+        // extremely slow and could blow this 1000 batch test's runtime out to hours.
         List<RestrictedAreaRequest> areas = List.copyOf(IlpFixtures.uShapedObstacle());
         stub(List.of(drone), List.of(IlpFixtures.droneAtServicePoint("D1", everyDayAllHours())), areas);
 

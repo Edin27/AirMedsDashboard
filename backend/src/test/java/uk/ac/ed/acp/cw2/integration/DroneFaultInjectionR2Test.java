@@ -34,11 +34,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * malformed body, or a drone missing its capability field must all still yield a defined 200 with
  * no unhandled exception - never a 5xx/4xx and never an "Unexpected error" bubbling out of
  * GlobalExceptionHandler's generic handler.
- *
- * The ilpEndpoint bean normally reads System.getenv("ILP_ENDPOINT") with a hardcoded live-URL
- * fallback, which can't be overridden per-test via an env var, so FakeIlpEndpointConfig below
- * replaces it with a @Primary bean pointing at a fixed dummy URL that MockRestServiceServer
- * intercepts.
  */
 @SpringBootTest
 @AutoConfigureMockMvc

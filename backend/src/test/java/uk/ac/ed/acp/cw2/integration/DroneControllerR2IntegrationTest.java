@@ -29,11 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  *   D-MON   cooling=true  heating=true  capacity=10.0 available Monday 09:00-17:00 only
  *
  * Request below: capacity=4.0, no cooling/heating required, no date/time, no maxCost. Since
- * date/time are null, DroneService.availableDroneForMedByDateTime treats every drone's
- * availability as a match (dateMatches/timeMatches short-circuit true on null); since cooling/
- * heating aren't required, every drone passes that filter; since maxCost is null, the move/cost
- * estimate never rejects anyone. The only discriminator left is capacity, so only D-SMALL
- * (capacity 3.0 < 4.0) is excluded.
+ * The only discriminator is capacity, so only D-SMALL (capacity 3.0 < 4.0) is excluded.
  */
 @SpringBootTest
 @AutoConfigureMockMvc

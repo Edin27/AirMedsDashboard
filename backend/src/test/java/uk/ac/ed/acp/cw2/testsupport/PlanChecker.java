@@ -15,6 +15,11 @@ import java.util.Map;
  * Independent oracle for R3-S6: re-derives moves and cost directly from the raw flight-path
  * coordinates in a CalcDeliveryPathResponse, without calling any PathService method, and
  * checks the result against what the service reported and against maxMoves/maxCost.
+ *
+ * Also checks the flight model LO3 describes (leave the service point, fly to a delivery, hover
+ * once, then fly to the next delivery or back to where it started) when a service point location
+ * is given - see the 4-argument overload. The 3-argument overload skips this (used by callers,
+ * such as OracleSelfTest, that build a synthetic single-leg path with no real round trip).
  */
 public final class PlanChecker {
 
@@ -26,6 +31,15 @@ public final class PlanChecker {
             CalcDeliveryPathResponse response,
             Map<String, Drone> dronesById,
             Map<Integer, MedDispatchRec> dispatchesById
+    ) {
+        return check(response, dronesById, dispatchesById, null);
+    }
+
+    public static PlanCheckResult check(
+            CalcDeliveryPathResponse response,
+            Map<String, Drone> dronesById,
+            Map<Integer, MedDispatchRec> dispatchesById,
+            LngLat servicePointLocation
     ) {
         List<String> violations = new ArrayList<>();
         int grandTotalMoves = 0;
@@ -40,6 +54,10 @@ public final class PlanChecker {
 
             int droneMoves = 0;
             List<Integer> realDeliveryIds = new ArrayList<>();
+            // Tracks where the previous leg ended, to check the model: each leg must start
+            // where the last one left off, each real delivery must end with a hover (its last
+            // two points identical), and the whole plan must return to the service point.
+            LngLat expectedLegStart = servicePointLocation;
             for (Delivery d : dp.deliveries()) {
                 List<LngLat> fp = d.flightPath();
                 if (fp == null || fp.size() < 2) {
@@ -50,6 +68,27 @@ public final class PlanChecker {
                 if (d.deliveryId() != null) {
                     realDeliveryIds.add(d.deliveryId());
                 }
+
+                if (servicePointLocation != null) {
+                    if (expectedLegStart != null && !fp.get(0).equals(expectedLegStart)) {
+                        violations.add("Drone " + dp.droneId() + " delivery " + d.deliveryId()
+                                + " starts at " + fp.get(0) + ", not where the previous leg ended ("
+                                + expectedLegStart + ") - model violated");
+                    }
+                    boolean isReturnLeg = d.deliveryId() == null;
+                    if (!isReturnLeg && !fp.get(fp.size() - 1).equals(fp.get(fp.size() - 2))) {
+                        violations.add("Drone " + dp.droneId() + " delivery " + d.deliveryId()
+                                + " does not end with a hover (last two points differ) - model violated");
+                    }
+                    expectedLegStart = fp.get(fp.size() - 1);
+                }
+            }
+
+            if (servicePointLocation != null && expectedLegStart != null
+                    && !expectedLegStart.equals(servicePointLocation)) {
+                violations.add("Drone " + dp.droneId() + " plan ends at " + expectedLegStart
+                        + " instead of returning to the service point " + servicePointLocation
+                        + " - model violated");
             }
 
             double droneCost = droneMoves * drone.capability().costPerMove()

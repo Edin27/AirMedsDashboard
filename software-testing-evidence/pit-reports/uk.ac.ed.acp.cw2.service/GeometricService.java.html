@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>GeometricService.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package uk.ac.ed.acp.cw2.service;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import org.springframework.stereotype.Service;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import uk.ac.ed.acp.cw2.dto.IsInRegionRequest;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import uk.ac.ed.acp.cw2.dto.NextPositionRequest;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import uk.ac.ed.acp.cw2.dto.LngLatPairRequest;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import uk.ac.ed.acp.cw2.model.LngLat;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import static java.lang.Math.*;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import static java.lang.Math.cos;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import static java.lang.Math.sin;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>@Service</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class GeometricService {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final double STEP = 0.00015;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    //TOLERANCE is a small deviation allowed to avoid rounding errors in calculations with double-precision numbers</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final double TOLERANCE = 1e-12;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Calculate Euclidean distance between two positions</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public double distanceTo(LngLatPairRequest positions){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        LngLat position1 = positions.position1();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        LngLat position2 = positions.position2();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_29'/>
+29
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_29'>1</a>
+<span>
+
+1. distanceTo : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double lngDiff = position1.lng() - position2.lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_30'>1</a>
+<span>
+
+1. distanceTo : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double latDiff = position1.lat() - position2.lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_32'/>
+32
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_32'>2</a>
+<span>
+
+1. distanceTo : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+2. distanceTo : replaced double return with 0.0d for uk/ac/ed/acp/cw2/service/GeometricService::distanceTo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return sqrt(pow(lngDiff, 2) + pow(latDiff, 2));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Check if 2 positions are close to each other (ie: Euclidean distance &#60; 0.00015)</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean isCloseTo(LngLatPairRequest positions){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_39'/>
+39
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_39'>3</a>
+<span>
+
+1. isCloseTo : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. isCloseTo : negated conditional &rarr; KILLED<br/>
+
+3. isCloseTo : replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isCloseTo &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return distanceTo(positions) &#60; STEP - TOLERANCE;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Calculate the next position from a starting point,</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * an angle where 0 deg means go East, 90 means go North etc.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * and a step of 0.00015</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public LngLat nextPosition(NextPositionRequest nextPositionRequest){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lng = nextPositionRequest.start().lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lat = nextPositionRequest.start().lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double angle = toRadians(nextPositionRequest.angle());</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_52'/>
+52
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_52'>2</a>
+<span>
+
+1. nextPosition : Replaced double multiplication with division &rarr; KILLED<br/>
+
+2. nextPosition : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double nextlng = STEP * cos(angle) + lng;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_53'/>
+53
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_53'>2</a>
+<span>
+
+1. nextPosition : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+2. nextPosition : Replaced double multiplication with division &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double nextlat = STEP * sin(angle) + lat;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_55'/>
+55
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_55'>1</a>
+<span>
+
+1. nextPosition : replaced return value with null for uk/ac/ed/acp/cw2/service/GeometricService::nextPosition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new LngLat(nextlng, nextlat);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Check if a point is on a line segment</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean isOnBorder(LngLat position, LngLat ver1, LngLat ver2) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lng = position.lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lat = position.lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lng1 = ver1.lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lat1 = ver1.lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lng2 = ver2.lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lat2 = ver2.lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        //Check if the gradient of line from ver1 to position is same as gradient of line from ver2 to ver1.</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        //Should output zero if same gradient and hence parallel and the 3 points are on the same line</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_71'/>
+71
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_71'>7</a>
+<span>
+
+1. isOnBorder : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+2. isOnBorder : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+3. isOnBorder : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+4. isOnBorder : Replaced double multiplication with division &rarr; KILLED<br/>
+
+5. isOnBorder : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+6. isOnBorder : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+7. isOnBorder : Replaced double multiplication with division &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double checkGradients = (lat2 - lat1) * (lng - lng1) - (lat - lat1) * (lng2 - lng1);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_72'/>
+72
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_72'>2</a>
+<span>
+
+1. isOnBorder : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. isOnBorder : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (abs(checkGradients) &#62; TOLERANCE){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_73'>1</a>
+<span>
+
+1. isOnBorder : replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isOnBorder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return false;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        //Check if position is between segment bounds</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_77'/>
+77
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_77'>3</a>
+<span>
+
+1. isOnBorder : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. isOnBorder : negated conditional &rarr; KILLED<br/>
+
+3. isOnBorder : replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isOnBorder &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return  (lng &#60;= max(lng1, lng2)) &#38;&#38;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_78'/>
+78
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_78'>2</a>
+<span>
+
+1. isOnBorder : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. isOnBorder : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                (lng &#62;= min(lng1, lng2)) &#38;&#38;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_79'/>
+79
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_79'>2</a>
+<span>
+
+1. isOnBorder : negated conditional &rarr; KILLED<br/>
+
+2. isOnBorder : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                (lat &#60;= max(lat1, lat2)) &#38;&#38;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_80'/>
+80
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_80'>2</a>
+<span>
+
+1. isOnBorder : changed conditional boundary &rarr; KILLED<br/>
+
+2. isOnBorder : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                (lat &#62;= min(lat1, lat2));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_82'/>
+82
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_82'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_83'/>
+83
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_83'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Check if a point is in a region and on the border of the region</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean isInRegion(IsInRegionRequest isInRegionRequest){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        List &#60;LngLat&#62; vertices = isInRegionRequest.region().vertices();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_90'/>
+90
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_90'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        LngLat pos = isInRegionRequest.position();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lng = pos.lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_92'/>
+92
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_92'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double lat = pos.lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_93'/>
+93
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_93'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        boolean inRegion = false;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int n = vertices.size();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_96'/>
+96
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_96'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // Use ray casting algorithm</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // to check how many times a ray from position to infinitely right intersects with the polygon boundary</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_98'/>
+98
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_98'>3</a>
+<span>
+
+1. isInRegion : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+2. isInRegion : negated conditional &rarr; KILLED<br/>
+
+3. isInRegion : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        for(int ver1 = 0 ; ver1 &#60; n-1; ver1++ ){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_99'/>
+99
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_99'>1</a>
+<span>
+
+1. isInRegion : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            int ver2 = ver1 + 1;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_100'/>
+100
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_100'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Double lng1 = vertices.get(ver1).lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_101'/>
+101
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_101'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Double lat1 = vertices.get(ver1).lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_102'/>
+102
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_102'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Double lng2 = vertices.get(ver2).lng();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_103'/>
+103
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_103'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            Double lat2 = vertices.get(ver2).lat();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_104'/>
+104
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_104'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_105'/>
+105
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_105'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            //Check if position is on vertex</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_106'/>
+106
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_106'>2</a>
+<span>
+
+1. isInRegion : negated conditional &rarr; KILLED<br/>
+
+2. isInRegion : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if(pos.equals(vertices.get(ver1)) || pos.equals(vertices.get(ver2))){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_107'/>
+107
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_107'>1</a>
+<span>
+
+1. isInRegion : replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                return true;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_108'/>
+108
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_108'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_109'/>
+109
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_109'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_110'/>
+110
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_110'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            //Check if position is on border</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_111'/>
+111
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_111'>1</a>
+<span>
+
+1. isInRegion : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if(isOnBorder(pos, vertices.get(ver1), vertices.get(ver2))){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_112'/>
+112
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_112'>1</a>
+<span>
+
+1. isInRegion : replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                return true;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_113'/>
+113
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_113'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_114'/>
+114
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_114'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_115'/>
+115
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_115'>5</a>
+<span>
+
+1. isInRegion : changed conditional boundary &rarr; SURVIVED<br/>
+
+2. isInRegion : changed conditional boundary &rarr; SURVIVED<br/>
+
+3. isInRegion : negated conditional &rarr; KILLED<br/>
+
+4. isInRegion : negated conditional &rarr; KILLED<br/>
+
+5. isInRegion : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            boolean intersect = (lat &#62; lat1 != lat &#62; lat2) &#38;&#38;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_116'/>
+116
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_116'>8</a>
+<span>
+
+1. isInRegion : negated conditional &rarr; SURVIVED<br/>
+
+2. isInRegion : Replaced double subtraction with addition &rarr; SURVIVED<br/>
+
+3. isInRegion : Replaced double addition with subtraction &rarr; SURVIVED<br/>
+
+4. isInRegion : Replaced double multiplication with division &rarr; SURVIVED<br/>
+
+5. isInRegion : Replaced double subtraction with addition &rarr; SURVIVED<br/>
+
+6. isInRegion : changed conditional boundary &rarr; SURVIVED<br/>
+
+7. isInRegion : Replaced double division with multiplication &rarr; KILLED<br/>
+
+8. isInRegion : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>                    (lng &#60; ((lng2 - lng1) * (lat - lat1) / (lat2 - lat1)) + lng1);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_117'/>
+117
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_117'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_118'/>
+118
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_118'>1</a>
+<span>
+
+1. isInRegion : negated conditional &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            if(intersect){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_119'/>
+119
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_119'>1</a>
+<span>
+
+1. isInRegion : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                inRegion = !inRegion;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_120'/>
+120
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_120'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_121'/>
+121
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_121'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_122'/>
+122
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_122'>2</a>
+<span>
+
+1. isInRegion : replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED<br/>
+
+2. isInRegion : replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return  inRegion;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_123'/>
+123
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_123'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_124'/>
+124
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_124'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@ceeb762_125'/>
+125
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_125'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_29'>29</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_29'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>distanceTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceSamePosition()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>distanceTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceSamePosition()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_32'>32</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_32'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>distanceTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceBetween2Positions()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>distanceTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceBetween2Positions()]</span></span> replaced double return with 0.0d for uk/ac/ed/acp/cw2/service/GeometricService::distanceTo &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isCloseTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:positionsAtBoundaryReturnFalse()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isCloseTo<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:positionsAtBoundaryReturnFalse()]</span></span> replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isCloseTo &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isCloseTo<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isCloseTo,-methodDesc=(Luk/ac/ed/acp/cw2/dto/LngLatPairRequest;)Z],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isCloseTo,-methodDesc=(Luk/ac/ed/acp/cw2/dto/LngLatPairRequest;)Z],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isCloseTo,-methodDesc=(Luk/ac/ed/acp/cw2/dto/LngLatPairRequest;)Z],-indexes=[8],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:positionsAtBoundaryReturnFalse()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:greatDistanceReturnsFalse()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:smallDistanceReturnsTrue()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_startAlreadyAtGoal()]</li> <li>uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest]/[method:testIsCloseToEnd2End_DuplicatedKey()]</li> <li>uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest]/[method:testIsCloseToEnd2End_ValidInput()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalOneStepAway()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:pathValidator_everyFlightPathValid()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:planChecker_zeroViolationsOnSuccessfulPlan()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:costExactlyAtLimit_accepted()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:nullMaxCost_costLimitNotApplied()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:movesOneOverLimit_tripRejectedThenRetried()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:costJustAboveLimit_dropped()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:movesExactlyAtLimit_tripAccepted()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_52'>52</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_52'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>nextPosition<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>nextPosition<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_53'>53</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_53'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>nextPosition<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>nextPosition<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_55'>55</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_55'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>nextPosition<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()]</span></span> replaced return value with null for uk/ac/ed/acp/cw2/service/GeometricService::nextPosition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_71'>71</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_71'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_72'>72</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_72'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[61],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[61],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[61],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_throughVertex()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_collinearOverlap()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_toOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_ValidInput()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isOnBorder &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_77'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</span></span> replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isOnBorder &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[74],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[74],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[74],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_throughVertex()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_collinearOverlap()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_toOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_78'>78</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_78'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[82],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[82],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isOnBorder,-methodDesc=(Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;Luk/ac/ed/acp/cw2/model/LngLat;)Z],-indexes=[82],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_throughVertex()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_collinearOverlap()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_toOnEdgeBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_79'>79</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_79'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_80'>80</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_80'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isOnBorder<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_98'>98</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_98'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_99'>99</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_99'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_106'>106</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_106'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_107'>107</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_107'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</span></span> replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_111'>111</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_111'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_112'>112</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_112'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</span></span> replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_115'>115</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_115'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[127],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[127],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[127],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_ValidInput()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[139],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[139],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[139],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_ValidInput()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_116'>116</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_116'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</span></span> Replaced double division with multiplication &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> negated conditional &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> Replaced double subtraction with addition &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[165],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[165],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[165],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> Replaced double addition with subtraction &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>5.<span><b>5</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> Replaced double multiplication with division &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[160],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[160],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[160],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>6.<span><b>6</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> Replaced double subtraction with addition &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[155],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[155],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[155],-mutator=org.pitest.mutationtest.engine.gregor.mutators.MathMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>7.<span><b>7</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[171],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>8.<span><b>8</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_118'>118</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_118'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>none</span></span> negated conditional &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[183],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[183],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=uk.ac.ed.acp.cw2.service.GeometricService,-method=isInRegion,-methodDesc=(Luk/ac/ed/acp/cw2/dto/IsInRegionRequest;)Z],-indexes=[183],-mutator=org.pitest.mutationtest.engine.gregor.mutators.NegateConditionalsMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()]</li> <li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()]</li> <li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_ValidInput()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()]</li> <li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()]</li> <li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()]</li> <li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_119'>119</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_119'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@ceeb762_122'>122</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@ceeb762_122'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()]</span></span> replaced boolean return with false for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>isInRegion<br/><b>Killed by : </b>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()]</span></span> replaced boolean return with true for uk/ac/ed/acp/cw2/service/GeometricService::isInRegion &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+
+<li class='mutator'>EMPTY_RETURNS</li>
+
+<li class='mutator'>FALSE_RETURNS</li>
+
+<li class='mutator'>INCREMENTS</li>
+
+<li class='mutator'>INVERT_NEGS</li>
+
+<li class='mutator'>MATH</li>
+
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+
+<li class='mutator'>NULL_RETURNS</li>
+
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+
+<li class='mutator'>TRUE_RETURNS</li>
+
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsWithinRegion()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsNotOnLineSegment()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheBorder()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_endpointInside()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_clipsCorner()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_detoursAroundRectangle()] (2 ms)</li><li>uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.RestrictedAreasFaultInjectionTest]/[method:control_zonesLoaded_pathAvoidsZone()] (6 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:farUnreachableDelivery_returnsWithin30Seconds()] (105 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalBehindUShapedObstacle_alwaysTerminates()] (280 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:findGreedyPath_goalInsideRestrictedArea_returnsEmptyWithinTimeLimit()] (783 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:fullyEnclosedDelivery_finishesWithoutHanging()] (1575 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOnTheVertex()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:pointIsOutsideRegion()] (0 ms)</li><li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_DuplicatedKey()] (5 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:isValidMove_fullyOutside()] (0 ms)</li><li>uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsInRegionIntegrationTest]/[method:testInRegionEnd2End_ValidInput()] (14 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_throughVertex()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_collinearOverlap()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_fromOnEdgeBorder()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR1Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR1Test]/[method:lineIntersect_toOnEdgeBorder()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:nextPosition()] (0 ms)</li><li>uk.ac.ed.acp.cw2.integration.NextPositionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.NextPositionIntegrationTest]/[method:testNextPositionEnd2End_ValidInput()] (4 ms)</li><li>uk.ac.ed.acp.cw2.integration.NextPositionIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.NextPositionIntegrationTest]/[method:testNextPositionEnd2End_DuplicatedKey()] (8 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_goalOneStepAway()] (1 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:pathValidator_everyFlightPathValid()] (12 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:planChecker_zeroViolationsOnSuccessfulPlan()] (12 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:costExactlyAtLimit_accepted()] (13 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:nullMaxCost_costLimitNotApplied()] (16 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:movesOneOverLimit_tripRejectedThenRetried()] (9 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:costJustAboveLimit_dropped()] (15 ms)</li><li>uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.CalcDeliveryPathR3SystemTest]/[method:movesExactlyAtLimit_tripAccepted()] (144 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceSamePosition()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:distanceBetween2Positions()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:positionsAtBoundaryReturnFalse()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:greatDistanceReturnsFalse()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.GeometricServiceTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.GeometricServiceTest]/[method:smallDistanceReturnsTrue()] (0 ms)</li><li>uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest]/[method:testDistanceToEnd2End_SamePosition()] (4 ms)</li><li>uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest]/[method:testDistanceToEnd2End_DuplicatedKey()] (4 ms)</li><li>uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest]/[method:testIsCloseToEnd2End_DuplicatedKey()] (5 ms)</li><li>uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.PathServiceR3UnitTest]/[method:findGreedyPath_startAlreadyAtGoal()] (1 ms)</li><li>uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.IsCloseToIntegrationTest]/[method:testIsCloseToEnd2End_ValidInput()] (6 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:capacityJustAbove_excluded()] (1 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:noTemperatureRequirement_anyMatchingDroneIncluded()] (0 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:coolingNeeded_noDroneHasCooling_excluded()] (1 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:capacityExactlyEqual_included()] (2 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:heatingAndCoolingNeeded_droneWithBoth_included()] (1 ms)</li><li>uk.ac.ed.acp.cw2.service.DroneServiceR2Test.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.service.DroneServiceR2Test]/[method:exactlyAtWindowEnd_included()] (2 ms)</li><li>uk.ac.ed.acp.cw2.integration.DroneControllerR2IntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.DroneControllerR2IntegrationTest]/[method:queryAvailableDrones_stubbedFleet_returnsExpectedIds()] (12 ms)</li><li>uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest.[engine:junit-jupiter]/[class:uk.ac.ed.acp.cw2.integration.DistanceToIntegrationTest]/[method:testDistanceToEnd2End_ValidInput()] (53 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.18.2
+
+</body>
+</html>

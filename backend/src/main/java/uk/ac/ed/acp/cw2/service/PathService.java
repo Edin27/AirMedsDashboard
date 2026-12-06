@@ -396,10 +396,17 @@ public class PathService {
     }
 
     public List<LngLat> findGreedyPathCached(LngLat start, LngLat destination){
-
+        long failuresBefore = ilpRepository.getFailureCount();
         List<RestrictedAreaRequest> restrictedAreas = ilpRepository.getRestrictedAreas();
-        return findGreedyPath(start, destination, restrictedAreas);
 
+        // Fail safe (FR10): if the no-fly zones could not be loaded, refuse to plan
+        // rather than plan as if there were no zones. An empty path makes
+        // calcCompletePathFast reject the trip, so the response is still HTTP 200 (FR16).
+        if (ilpRepository.getFailureCount() > failuresBefore) {
+            log.error("No-fly zones could not be loaded, refusing to plan {} -> {}", start, destination);
+            return new ArrayList<>();
+        }
+        return findGreedyPath(start, destination, restrictedAreas);
     }
 
     // Calculate path with validation

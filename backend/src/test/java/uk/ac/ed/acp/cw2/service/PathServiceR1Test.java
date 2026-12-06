@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
 /**
- * R1-U1..U9 from LO2 section 2.1.3: PathService.isValidMove rejects a move whose end point is
+ * R1-U1 to U9 from LO2 section 2.1.3: PathService.isValidMove rejects a move whose end point is
  * inside a restricted area, or whose segment crosses one. Unit level: no Spring context needed,
  * these three methods only need a real GeometricService.
  */
@@ -33,7 +33,7 @@ public class PathServiceR1Test {
             new LngLat(0.0, 0.0)
     );
 
-    // --- lineIntersect: R1-U1 .. R1-U4 ---
+    // --- lineIntersect: R1-U1 to R1-U4 ---
 
     @Test
     @DisplayName("R1-U1: segment that clearly crosses one edge -> true")
@@ -107,7 +107,7 @@ public class PathServiceR1Test {
         assertTrue(pathService.lineIntersect(from, to, v1, v2));
     }
 
-    // --- isValidMove: R1-U5 .. R1-U7 ---
+    // --- isValidMove: R1-U5 to R1-U7 ---
 
     @Test
     @DisplayName("R1-U5: both ends outside, segment clips a corner -> false")
@@ -176,13 +176,6 @@ public class PathServiceR1Test {
         );
         LngLat destination = new LngLat(-3.1935, 55.9460); // centre of the zone above
 
-        // LO2 only asks for "within the time limit" without naming a number for this unit-level
-        // test (that strict 30s target is MQ1's, for the full calcDeliveryPath endpoint, tested at
-        // system level in R3-S9/R3-S10). findGreedyPath's safety cap is 50,000 iterations (not the
-        // 10,000,000 an earlier draft assumed), so an unreachable destination like this one now
-        // finishes in well under a minute - the generous bound below just keeps this test from
-        // being flaky on a slow CI runner, while still enforcing "finishes, no exception, no
-        // endless loop" (FR14).
         List<LngLat> path = assertTimeout(Duration.ofMinutes(1),
                 () -> pathService.findGreedyPath(start, destination, areas));
 
